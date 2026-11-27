@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصنع الابتكار | نحوّل فكرتك إلى منتج حقيقي في الرياض</title>
+<meta name="description" content="مصنع الابتكار في الرياض. بحث وتطوير وتصميم هندسي وإلكترونيات وبرمجة وتصنيع نماذج أولية تحت سقف واحد من الفكرة إلى المنتج">
+<meta property="og:title" content="مصنع الابتكار | نحوّل فكرتك إلى منتج حقيقي">
+<meta property="og:description" content="من أول رسمة على الورق لين تمسك منتجك بيدك. احجز موعدك الآن">
+<meta property="og:image" content="images/infa/hero-robot-arm.webp">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+:root{--font-main:'IBM Plex Sans Arabic'}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:#f6f5f2}
+.site-head{position:sticky;top:0;z-index:50;background:rgba(246,245,242,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06)}
+.site-head__in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:24px}
+.site-head__logo img{height:22px;display:block}
+.site-head nav{display:flex;gap:22px;margin-inline-start:auto;font:600 15px 'IBM Plex Sans Arabic'}
+.site-head nav a{color:#1d1d1f;text-decoration:none;opacity:.8;transition:opacity .2s}
+.site-head nav a:hover{opacity:1}
+.site-head__cta{background:#1d1d1f;color:#fff!important;opacity:1!important;padding:9px 18px;border-radius:999px}
+.site-foot{background:#1d1d1f;color:#b8b8bd;padding:48px 20px 28px;font:15px/1.9 'IBM Plex Sans Arabic'}
+.site-foot__in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.site-foot h4{color:#fff;margin:0 0 10px;font-size:16px}
+.site-foot a{color:#b8b8bd;text-decoration:none;display:block}
+.site-foot a:hover{color:#e39b2d}
+.site-foot__copy{max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px solid #333;font-size:13px}
+.wa-float{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@media(max-width:860px){.site-head nav a:not(.site-head__cta){display:none}.site-foot__in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="site-head__in">
+  <a class="site-head__logo" href="./"><img src="logo.png" alt="مصنع الابتكار"></a>
+  <nav>
+    <a href="#infa-services">خدماتنا</a>
+    <a href="#infa-paths">ابدأ مشروعك</a>
+    <a href="#infa-ksa">التصنيع المحلي</a>
+    <a href="https://infa-ksa.com/ar">المتجر</a>
+    <a class="site-head__cta" href="#infa-book">احجز موعد</a>
+  </nav>
+</div></header>
+<main>
+<div class="infa">
+
+  
+  <section class="infa-hero">
+    <div class="infa-hero__bg"></div>
+    <div class="infa-grid-lines"></div>
+    <div class="infa-wrap infa-hero__grid">
+      <div>
+        <span class="infa-eyebrow" data-reveal>مصنع الابتكار · الرياض</span>
+        <h1 data-reveal data-delay="100">نحوّل <em>فكرتك</em><br>إلى منتج حقيقي</h1>
+        <p class="infa-hero__sub" data-reveal data-delay="200">بحث وتطوير، وتصميم هندسي، وإلكترونيات، وبرمجة، وتصنيع. كل هذا تحت سقف واحد، من أول رسمة على الورق لين تمسك منتجك بيدك.</p>
+        <div class="infa-hero__cta" data-reveal data-delay="300">
+          <a class="infa-btn infa-btn--main" href="#infa-paths">ابدأ مشروعك <i>←</i></a>
+          <a class="infa-btn infa-btn--ghost" href="#infa-book">احجز موعد</a>
+        </div>
+        <div class="infa-hero__team" data-reveal data-delay="400">
+          <div class="infa-avatars"><span>⚙️</span><span>🕹️</span><span>💻</span><span>🎨</span></div>
+          <p><b>فريق كبير</b> من المبرمجين والمهندسين والمصممين</p>
+        </div>
+      </div>
+      <div class="infa-hero__media" data-reveal="zoom" data-delay="200">
+        <div class="infa-photo"><img src="images/infa/hero-robot-arm.webp" alt="ذراع روبوت صناعية بيضاء" fetchpriority="high"></div>
+        <span class="infa-chip" style="top:8%;inset-inline-end:-2%"><i>🖨️</i>طباعة 3D</span>
+        <span class="infa-chip" style="top:38%;inset-inline-start:-6%"><i>🔌</i>تصميم PCB</span>
+        <span class="infa-chip" style="bottom:20%;inset-inline-end:-4%"><i>📡</i>إنترنت الأشياء</span>
+        <span class="infa-chip" style="bottom:4%;inset-inline-start:8%"><i>💻</i>برمجة وتطبيقات</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="infa-marquee" aria-hidden="true">
+    <div class="infa-marquee__track">
+      
+      <span>Raspberry Pi 5</span><span>Raspberry Pi Pico</span><span>ESP32-S3</span><span>ESP32-C6</span><span>ESP32 الصناعي</span><span>Arduino Uno R4</span><span>Arduino Opta</span><span>STM32</span><span>Teensy</span><span>NVIDIA Jetson</span><span>Python</span><span>C / C++</span><span>Flutter</span><span>CNC</span><span>القص بالليزر</span><span>الطباعة ثلاثية الأبعاد</span><span>تصميم PCB</span><span>SolidWorks</span><span>Fusion 360</span><span>Raspberry Pi 5</span><span>Raspberry Pi Pico</span><span>ESP32-S3</span><span>ESP32-C6</span><span>ESP32 الصناعي</span><span>Arduino Uno R4</span><span>Arduino Opta</span><span>STM32</span><span>Teensy</span><span>NVIDIA Jetson</span><span>Python</span><span>C / C++</span><span>Flutter</span><span>CNC</span><span>القص بالليزر</span><span>الطباعة ثلاثية الأبعاد</span><span>تصميم PCB</span><span>SolidWorks</span><span>Fusion 360</span>
+    </div>
+  </div>
+
+  
+  <section class="infa-sec">
+    <div class="infa-wrap">
+      <div class="infa-head" data-reveal>
+        <span class="infa-eyebrow">كيف نشتغل</span>
+        <h2 class="infa-title">من الفكرة إلى المنتج، بست خطوات واضحة</h2>
+        <p class="infa-lead">ما نبدأ بالتصنيع على طول. نثبت إن فكرتك تشتغل أول، وبعدها نبني عليها بأقل تكلفة ممكنة.</p>
+      </div>
+      <div class="infa-process">
+        <div class="infa-process__media">
+          <div class="infa-photo is-active"><img src="images/infa/team-sketch.webp" alt="مهندس يرسم مخطط الفكرة" loading="lazy"></div>
+          <div class="infa-photo"><img src="images/infa/iot-bench.webp" alt="تجارب إلكترونية على طاولة المعمل" loading="lazy"></div>
+          <div class="infa-photo"><img src="images/infa/print-close.webp" alt="طباعة ثلاثية الأبعاد لقطعة" loading="lazy"></div>
+          <div class="infa-photo"><img src="images/infa/pcb-tweezers.webp" alt="تركيب قطع إلكترونية على لوحة" loading="lazy"></div>
+          <div class="infa-photo"><img src="images/infa/team-bench.webp" alt="فريق يختبر النموذج الأولي" loading="lazy"></div>
+          <div class="infa-photo"><img src="images/infa/cnc-mill.webp" alt="تصنيع بآلة CNC" loading="lazy"></div>
+          <span class="infa-process__count">1 / 6</span>
+        </div>
+        <ol class="infa-steps">
+          <li class="infa-step is-active">
+            <h3>نفهم فكرتك</h3>
+            <p>جلسة مع مختص في مجالك. نسمع الفكرة، ونحدد المشكلة اللي تحلها، والهدف منها، والطريق الأنسب لها.</p>
+            <div class="infa-tags"><span class="infa-tag">جلسة استشارة</span><span class="infa-tag">🔒 اتفاقية عدم إفصاح</span></div>
+          </li>
+          <li class="infa-step">
+            <h3>بحث وتطوير وإثبات المفهوم</h3>
+            <p>نبني تجارب صغيرة ونقيس نتائجها، عشان نثبت إن الفكرة ممكنة تقنياً قبل ما تصرف على التصنيع. ونختار أسهل وأوفر طريق للتنفيذ.</p>
+            <div class="infa-tags"><span class="infa-tag">Proof of Concept</span><span class="infa-tag">تجارب عملية</span></div>
+          </li>
+          <li class="infa-step">
+            <h3>التصميم الهندسي</h3>
+            <p>نصمم المجسمات والقطع ثلاثية الأبعاد بدقة، ونجهزها للطباعة أو التصنيع، مع شكل نهائي يليق بمنتجك.</p>
+            <div class="infa-tags"><span class="infa-tag">تصميم 3D</span><span class="infa-tag">تصميم منتجات</span></div>
+          </li>
+          <li class="infa-step">
+            <h3>الإلكترونيات والبرمجة</h3>
+            <p>نختار القطع والمتحكمات المناسبة، ونصمم الدوائر ولوحات PCB، ونكتب البرمجة اللي تشغّل كل شي، من البوردة لين تطبيق الجوال.</p>
+            <div class="infa-tags"><span class="infa-tag">PCB</span><span class="infa-tag">ESP32 · Raspberry Pi · Arduino</span><span class="infa-tag">تطبيقات</span></div>
+          </li>
+          <li class="infa-step">
+            <h3>النموذج الأولي والاختبار</h3>
+            <p>نجمّع أول نسخة حقيقية ونختبرها في ظروف استخدامها الفعلية، ونعدّل لين تشتغل مثل ما تبي بالضبط.</p>
+            <div class="infa-tags"><span class="infa-tag">نموذج يشتغل</span><span class="infa-tag">🛡️ ضمان القطع</span></div>
+          </li>
+          <li class="infa-step">
+            <h3>التصنيع والتسليم</h3>
+            <p>نصنّع منتجك بالطباعة ثلاثية الأبعاد والـCNC والقص بالليزر، ونسلمك نموذج جاهز للعرض أو للمسابقة أو للمستثمر.</p>
+            <div class="infa-tags"><span class="infa-tag">CNC</span><span class="infa-tag">ليزر</span><span class="infa-tag">طباعة 3D</span></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="infa-sec infa-sec--white">
+    <div class="infa-wrap">
+      <div class="infa-head infa-head--center" data-reveal>
+        <span class="infa-eyebrow">خدماتنا</span>
+        <h2 class="infa-title">كل اللي يحتاجه ابتكارك، في مكان واحد</h2>
+        <p class="infa-lead">من القطعة الميكانيكية لين التطبيق اللي يتحكم فيها. فريق واحد يفهم الصورة كاملة.</p>
+      </div>
+      <div class="infa-bento" id="infa-services">
+        <a class="infa-card infa-card--w8 infa-card--tall" href="https://infa-ksa.com/ar/prototyping-riyadh/page-2100812474" data-reveal>
+          <div class="infa-photo"><img src="images/infa/team-bench.webp" alt="تصنيع النماذج الأولية" loading="lazy"></div>
+          <span class="infa-card__ico">🛠️</span>
+          <h3>تحويل الأفكار وتصنيع النماذج الأولية</h3>
+          <p>من فكرة على ورق إلى نموذج يشتغل تقدر تعرضه وتجربه وتشارك فيه. نتولى كل المراحل عنك.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+        <a class="infa-card infa-card--w4" href="https://infa-ksa.com/ar/3d-printing-riyadh/page-558984591" data-reveal data-delay="100">
+          <div class="infa-photo"><img src="images/infa/print-yellow.webp" alt="الطباعة ثلاثية الأبعاد" loading="lazy"></div>
+          <span class="infa-card__ico">🖨️</span>
+          <h3>التصميم والطباعة 3D</h3>
+          <p>تصميم مجسمات دقيقة وطباعتها بخامات متعددة.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+        <a class="infa-card infa-card--w4" href="https://infa-ksa.com/ar/pcb-electronics-design/page-2111128494" data-reveal data-delay="150">
+          <div class="infa-photo"><img src="images/infa/pcb-green.webp" alt="الإلكترونيات وتصميم PCB" loading="lazy"></div>
+          <span class="infa-card__ico">🔌</span>
+          <h3>الإلكترونيات وتصميم PCB</h3>
+          <p>دوائر ولوحات مطبوعة مصممة لمشروعك بالضبط.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+        <a class="infa-card infa-card--w6" href="https://infa-ksa.com/ar/mobile-apps-development/page-712624034" data-reveal>
+          <div class="infa-photo"><img src="images/infa/code-laptop.webp" alt="تطوير تطبيقات الجوال والبرامج" loading="lazy"></div>
+          <span class="infa-card__ico">📱</span>
+          <h3>تطبيقات الجوال وبرامج الكمبيوتر</h3>
+          <p>تطبيقات iOS وAndroid، وبرامج سطح المكتب، ولوحات تحكم ويب لمنتجك أو لشركتك.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+        <a class="infa-card infa-card--w6" href="https://infa-ksa.com/ar/iot-solutions/page-1445135788" data-reveal data-delay="100">
+          <div class="infa-photo"><img src="images/infa/iot-city.webp" alt="إنترنت الأشياء" loading="lazy"></div>
+          <span class="infa-card__ico">📡</span>
+          <h3>حلول إنترنت الأشياء (IoT)</h3>
+          <p>أجهزة ذكية متصلة تجمع البيانات وتتحكم فيها عن بُعد، للبيوت والمزارع والمصانع.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+        <a class="infa-card infa-card--w4" href="https://infa-ksa.com/ar/ai-projects/page-537404589" data-reveal>
+          <div class="infa-photo"><img src="images/infa/ai-wave.webp" alt="مشاريع الذكاء الاصطناعي" loading="lazy"></div>
+          <span class="infa-card__ico">🧠</span>
+          <h3>مشاريع الذكاء الاصطناعي</h3>
+          <p>رؤية حاسوبية، وتحليل بيانات، وأنظمة ذكية مدمجة في منتجك.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+        <a class="infa-card infa-card--w4" href="https://infa-ksa.com/ar/robotics-workshop-riyadh/page-378037639" data-reveal data-delay="100">
+          <div class="infa-photo"><img src="images/infa/robot-blue.webp" alt="الروبوتات والأتمتة" loading="lazy"></div>
+          <span class="infa-card__ico">🤖</span>
+          <h3>الروبوتات والأتمتة</h3>
+          <p>أذرع وأنظمة حركة وأتمتة بمحركات وحساسات.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+        <a class="infa-card infa-card--w4" href="https://infa-ksa.com/ar/hackathon-preparation-riyadh/page-1717384854" data-reveal data-delay="150">
+          <div class="infa-photo"><img src="images/infa/team-lab.webp" alt="التجهيز للمسابقات" loading="lazy"></div>
+          <span class="infa-card__ico">🏆</span>
+          <h3>الورش والتجهيز للمسابقات</h3>
+          <p>ورش عملية، وتجهيز للهاكاثونات والمعارض المحلية والدولية.</p>
+          <span class="infa-card__more">اعرف أكثر ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  <section class="infa-sec" id="infa-paths">
+    <div class="infa-wrap infa-paths">
+      <div class="infa-head infa-head--center" data-reveal>
+        <span class="infa-eyebrow">ابدأ مشروعك</span>
+        <h2 class="infa-title">وين وصلت بمشروعك؟</h2>
+        <p class="infa-lead">اختر وضعك، ونوريك طريقك بالضبط وتكلفته.</p>
+      </div>
+      <input type="radio" name="infa-path" id="infa-p1">
+      <input type="radio" name="infa-path" id="infa-p2" checked>
+      <input type="radio" name="infa-path" id="infa-p3">
+      <input type="radio" name="infa-path" id="infa-p4">
+      <div class="infa-paths__tabs" data-reveal>
+        <label class="infa-paths__tab" for="infa-p1"><span class="e">📦</span><b>عندي مشروع جاهز</b><small>تصميم 3D + كود + أسماء القطع</small></label>
+        <label class="infa-paths__tab" for="infa-p2"><span class="e">💡</span><b>عندي فكرة</b><small>أو جزء من المخطط بس</small></label>
+        <label class="infa-paths__tab" for="infa-p3"><span class="e">🎓</span><b>مشروع طلابي</b><small>أبي أحد يراجعه ويوجهني</small></label>
+        <label class="infa-paths__tab" for="infa-p4"><span class="e">📚</span><b>أبي أتعلم</b><small>ورش ودورات عملية</small></label>
+      </div>
+      <div class="infa-paths__panels">
+
+        <div class="infa-paths__panel pp1">
+          <div>
+            <h3>📦 مشروعك جاهز؟ ننفّذه مباشرة</h3>
+            <p class="infa-lead">إذا عندك الثلاثة كاملة: تصميم 3D، وكود برمجي، وأسماء القطع الإلكترونية.</p>
+            <ol class="infa-mini-steps">
+              <li><span class="n">1</span><div><b>احجز تنفيذ مشروع جاهز</b><p>نراجع ملفاتك مع الفريق المختص.</p><span class="infa-price">200 ر.س</span></div></li>
+              <li><span class="n">2</span><div><b>عرض سعر التصنيع</b><p>تكلفة واضحة ومدة تسليم متوقعة.</p></div></li>
+              <li><span class="n">3</span><div><b>نصنّع منتجك</b><p>بعد موافقتك نبدأ التصنيع والتجميع.</p></div></li>
+            </ol>
+            <p class="infa-lead" style="font-size:14px">رسوم الحجز غير مستردة ولا تشمل التصنيع. التنفيذ حسب ملفاتك، وأي تعديل عليها يكون على حسابك.</p>
+            <div class="infa-panel-cta">
+              <a class="infa-btn infa-btn--main" href="https://infa-ksa.com/ar/حجز-موعد/p1228906244">احجز تنفيذ مشروع جاهز</a>
+            </div>
+          </div>
+          <div class="infa-photo"><img src="images/infa/print-row.webp" alt="طابعات ثلاثية الأبعاد تعمل" loading="lazy"></div>
+        </div>
+
+        <div class="infa-paths__panel pp2">
+          <div>
+            <h3>💡 عندك فكرة؟ نسوي لك كل شي</h3>
+            <p class="infa-lead">ما تحتاج تعرف وش القطع ولا كيف تتبرمج. ابدأ بجلسة استشارة مع مختص في مجال فكرتك:</p>
+            <div class="infa-fields">
+              <a class="infa-field" href="https://infa-ksa.com/ar/حجز-موعد-استشارة-ابتكار-هندسي-ميكانيكي/p1187970055"><b>⚙️ ميكانيكي</b><small>تروس وحركة بدون كهرباء</small><em>500 ر.س / ساعة</em></a>
+              <a class="infa-field" href="https://infa-ksa.com/ar/حجز-موعد-استشارة-تصميم-منتج-خاص/p453295621"><b>🎨 تصميم منتج</b><small>قطع فنية وزينة ومنتجات شخصية</small><em>1000 ر.س / ساعة</em></a>
+              <a class="infa-field" href="https://infa-ksa.com/ar/حجز-موعد-استشارة-ابتكار-كهربائي-الكتروني-برمجي/p1012750594"><b>🕹️ إلكتروني وبرمجي</b><small>محركات وحساسات وشاشات وتطبيقات</small><em>1000 ر.س / ساعة</em></a>
+              <a class="infa-field" href="https://infa-ksa.com/ar/حجز-موعد-استشارة-ابتكار-طبي/p1951775559"><b>🩺 طبي</b><small>للمختصين والمرضى وكبار السن</small><em>1500 ر.س / ساعة</em></a>
+            </div>
+            <div class="infa-guarantee"><span style="font-size:26px">🛡️</span><p><b>ضماننا:</b> إذا القطع اللي اخترناها نحن طلعت غير مناسبة، نتحمل تكلفة استبدالها ونعيد التصميم والبرمجة بدون أي تكلفة عليك.</p></div>
+          </div>
+          <div class="infa-photo"><img src="images/infa/team-sketch.webp" alt="جلسة استشارة هندسية" loading="lazy"></div>
+        </div>
+
+        <div class="infa-paths__panel pp3">
+          <div>
+            <h3>🎓 مشروع طلابي؟ نراجعه معك</h3>
+            <p class="infa-lead">جلسة مع مختص تراجع فيها مشروعك الدراسي أو الابتكاري، بسعر خاص للطلاب.</p>
+            <ol class="infa-mini-steps">
+              <li><span class="n">1</span><div><b>احجز مناقشة مشروع طلابي</b><span class="infa-price">400 ر.س</span></div></li>
+              <li><span class="n">2</span><div><b>نناقش مشروعك بالتفصيل</b><p>الفكرة، والقطع والبدائل الأوفر، والبرمجة، والتصميم.</p></div></li>
+              <li><span class="n">3</span><div><b>تطلع بخطة واضحة</b><p>تعرف وش تعدّل وكيف تكمّل.</p></div></li>
+            </ol>
+            <div class="infa-panel-cta"><a class="infa-btn infa-btn--main" href="https://infa-ksa.com/ar/مناقشة-مشروع-خصم-خاص-للطلاب-فقط/p1073769051">احجز مناقشة مشروعك</a></div>
+          </div>
+          <div class="infa-photo"><img src="images/infa/arduino-kit.webp" alt="أدوات مشروع طلابي" loading="lazy"></div>
+        </div>
+
+        <div class="infa-paths__panel pp4">
+          <div>
+            <h3>📚 تبي تتعلم وتبني بيدك؟</h3>
+            <p class="infa-lead">ورش عملية تطلع منها بمشروع حقيقي. الموعد يتحدد بالتنسيق معك بعد الحجز.</p>
+            <div class="infa-fields">
+              <a class="infa-field" href="https://infa-ksa.com/ar/تصنيع-الروبوت-ميكاترونيكس-stem-تنسيق-مسبق/p527514498"><b>🤖 ورشة الروبوت</b><small>ميكاترونيكس وSTEM</small><em>4000 ر.س</em></a>
+              <a class="infa-field" href="https://infa-ksa.com/ar/انترنت-الأشياء-iot-تنسيق-مسبق/p1336308346"><b>📡 إنترنت الأشياء</b><small>أجهزة ذكية متصلة</small><em>4000 ر.س</em></a>
+              <a class="infa-field" href="https://infa-ksa.com/ar/التصنيع-الرقمي-الرسم-و-الطباعة-ثلاثية-الأبعاد-تنسيق-مسبق/p2144901548"><b>🖨️ الطباعة 3D</b><small>التصميم والتصنيع الرقمي</small><em>4000 ر.س</em></a>
+              <a class="infa-field" href="https://infa-ksa.com/ar/ورشة-اساسيات-المشروع-الأبتكاري/p451453546"><b>🏆 المشروع الابتكاري</b><small>للمسابقات والهاكاثونات</small><em>3000 ر.س</em></a>
+            </div>
+            <div class="infa-panel-cta"><a class="infa-btn infa-btn--ghost" href="https://infa-ksa.com/ar/حجز-دورة-تصميم-3d/p1033614847">📐 دورة التصميم ثلاثي الأبعاد · 3000 ر.س</a></div>
+          </div>
+          <div class="infa-photo"><img src="images/infa/solder-engineer.webp" alt="تعلم اللحام والإلكترونيات" loading="lazy"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  
+  <section class="infa-sec infa-sec--white">
+    <div class="infa-wrap">
+      <div class="infa-head" data-reveal>
+        <span class="infa-eyebrow">داخل المعمل</span>
+        <h2 class="infa-title">أدوات حقيقية، وشغل حقيقي</h2>
+        <p class="infa-lead">نصمم ونصنّع بأحدث التقنيات: طباعة ثلاثية الأبعاد، وتفريز CNC، وقص وحفر بالليزر، وتجميع إلكترونيات دقيق.</p>
+      </div>
+      <div class="infa-lab">
+        <figure data-reveal="zoom"><div class="infa-photo"><img src="images/infa/laser-sparks.webp" alt="قص بالليزر" loading="lazy"></div><figcaption>القص بالليزر</figcaption></figure>
+        <figure data-reveal data-delay="80"><div class="infa-photo"><img src="images/infa/print-yellow.webp" alt="طباعة ثلاثية الأبعاد" loading="lazy"></div><figcaption>طباعة 3D</figcaption></figure>
+        <figure data-reveal data-delay="160"><div class="infa-photo"><img src="images/infa/cnc-lathe.webp" alt="مخرطة CNC" loading="lazy"></div><figcaption>CNC</figcaption></figure>
+        <figure data-reveal data-delay="80"><div class="infa-photo"><img src="images/infa/solder-desk.webp" alt="لحام إلكترونيات" loading="lazy"></div><figcaption>لحام وتجميع</figcaption></figure>
+        <figure data-reveal data-delay="160"><div class="infa-photo"><img src="images/infa/pcb-dark.webp" alt="لوحة PCB" loading="lazy"></div><figcaption>لوحات PCB</figcaption></figure>
+        <figure data-reveal data-delay="240"><div class="infa-photo"><img src="images/infa/code-python.webp" alt="برمجة Python" loading="lazy"></div><figcaption>برمجة Python</figcaption></figure>
+        <figure data-reveal data-delay="300"><div class="infa-photo"><img src="images/infa/laser-head.webp" alt="رأس قص ليزر صناعي" loading="lazy"></div><figcaption>تصنيع صناعي</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="infa-sec infa-sec--ink">
+    <div class="infa-wrap">
+      <div class="infa-head infa-head--center" data-reveal>
+        <span class="infa-eyebrow">المنصات اللي نشتغل عليها</span>
+        <h2 class="infa-title">نختار البوردة المناسبة لفكرتك، مو العكس</h2>
+        <p class="infa-lead">من متحكم صغير بقيمة بسيطة إلى حاسب مدمج يشغّل رؤية حاسوبية. نشتغل على كل العائلات المعروفة.</p>
+      </div>
+      <div class="infa-boards">
+        <div class="infa-board" data-reveal>
+          <div class="infa-photo"><img src="images/infa/rpi-angle.webp" alt="Raspberry Pi" loading="lazy"></div>
+          <div class="b"><h3>Raspberry Pi</h3><ul><li>Pi 5</li><li>Pi 4</li><li>Pi 400</li><li>Zero 2 W</li><li>Pico / Pico W</li><li>Compute Module</li></ul></div>
+        </div>
+        <div class="infa-board" data-reveal data-delay="100">
+          <div class="infa-photo"><img src="images/infa/esp32-hand.webp" alt="ESP32" loading="lazy"></div>
+          <div class="b"><h3>ESP32 و ESP</h3><ul><li>ESP32</li><li>ESP32-S3</li><li>ESP32-C3</li><li>ESP32-C6</li><li>ESP8266</li><li>ESP32 الصناعي (PLC)</li></ul></div>
+        </div>
+        <div class="infa-board" data-reveal data-delay="200">
+          <div class="infa-photo"><img src="images/infa/arduino-macro.webp" alt="Arduino" loading="lazy"></div>
+          <div class="b"><h3>Arduino</h3><ul><li>Uno R4</li><li>Nano</li><li>Mega</li><li>Leonardo</li><li>Portenta</li><li>Opta PLC</li></ul></div>
+        </div>
+        <div class="infa-board" data-reveal data-delay="300">
+          <div class="infa-photo"><img src="images/infa/pcb-tweezers.webp" alt="متحكمات متقدمة" loading="lazy"></div>
+          <div class="b"><h3>منصات متقدمة</h3><ul><li>STM32</li><li>Teensy</li><li>NVIDIA Jetson</li><li>BeagleBone</li><li>nRF52</li><li>PLC صناعي</li></ul></div>
+        </div>
+      </div>
+      <div class="infa-langs" data-reveal>
+        <span>Python</span><span>C / C++</span><span>MicroPython</span><span>JavaScript</span><span>Flutter</span><span>Kotlin</span><span>Swift</span><span>SolidWorks</span><span>Fusion 360</span><span>KiCad</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="infa-sec">
+    <div class="infa-wrap">
+      <div class="infa-promise">
+        <div data-reveal><span class="e">🔒</span><b>فكرتك محمية</b><p>اتفاقية عدم إفصاح (NDA) قبل أي تفاصيل.</p></div>
+        <div data-reveal data-delay="100"><span class="e">🛡️</span><b>ضمان القطع</b><p>إذا القطع اللي اخترناها ما ضبطت، نتحمل التكلفة.</p></div>
+        <div data-reveal data-delay="200"><span class="e">💰</span><b>أقل تكلفة ممكنة</b><p>نثبت الفكرة أول، ونصرف على اللي يحتاجه مشروعك بس.</p></div>
+        <div data-reveal data-delay="300"><span class="e">👤</span><b>مشرف ابتكار</b><p>شخص واحد يتابع معك من أول جلسة لين التسليم.</p></div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+
+<section class="infa-sec infa-ksa" id="infa-ksa">
+  <div class="infa-ksa__glow" aria-hidden="true"></div>
+  <div class="infa-wrap">
+    <div class="infa-ksa__card" data-reveal>
+      <div class="infa-ksa__text">
+        <span class="infa-ksa__badge"><i></i> قريباً · إعلان خاص</span>
+        <h2 class="infa-ksa__title">فكرة سعودية،<br>تُصنع في <em>السعودية</em>.</h2>
+        <p class="infa-ksa__lead">ليش تصنّع كمياتك في الصين وتنتظر الشحن شهور؟ بدأنا تفاهمات مع <b>مصانع وطنية</b> عشان نكمّل معك الطريق من النموذج الأولي إلى <b>منتج نهائي بالكميات</b>، مصنوع هنا داخل المملكة.</p>
+
+        <ol class="infa-ksa__chain">
+          <li><span>💡</span><b>الفكرة</b><small>سعودية</small></li>
+          <li><span>🛠️</span><b>التطوير والتنفيذ</b><small>مصنع الابتكار</small></li>
+          <li><span>🏭</span><b>التصنيع بالكميات</b><small>مصانع سعودية</small></li>
+          <li><span>🌍</span><b>السوق</b><small>المملكة والعالم</small></li>
+        </ol>
+      </div>
+
+      <div class="infa-ksa__side">
+        <div class="infa-photo infa-ksa__photo"><img src="images/infa/cnc-mill.webp" alt="تصنيع محلي بالكميات" loading="lazy"></div>
+        <div class="infa-ksa__box">
+          <p class="h">منتجك يطلع جاهز للسوق</p>
+          <ul>
+            <li>إنتاج بالكميات اللي تحتاجها</li>
+            <li>تغليف نهائي باسم علامتك</li>
+            <li>تشغيل واختبار قبل التسليم</li>
+            <li>تجهيز التراخيص والمتطلبات</li>
+            <li>جاهز للبيع محلياً وللتصدير</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="infa-ksa__foot" data-reveal data-delay="100">
+      <p><b>⏳ وين وصلنا؟</b> نحن الآن في مرحلة التفاهمات مع المصانع، والإعلان الرسمي قريب بإذن الله. سجّل اهتمامك من الحين وتكون من أول من نتواصل معهم.</p>
+      <div class="infa-ksa__cta">
+        <a class="infa-btn infa-btn--amber" href="https://wa.me/966595833167?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AC%D9%84%20%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85%D9%8A%20%D8%A8%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%20%D8%A8%D8%A7%D9%84%D9%83%D9%85%D9%8A%D8%A7%D8%AA%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9." target="_blank" rel="noopener">سجّل اهتمامك <i>←</i></a>
+        <a class="infa-btn infa-btn--ghost" href="#infa-book">احجز موعد</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  
+  
+<section class="infa-sec infa-sec--white" id="infa-faq">
+  <div class="infa-wrap infa-faq">
+    <div class="infa-faq__side" data-reveal>
+      <span class="infa-eyebrow">الأسئلة الشائعة</span>
+      <h2 class="infa-title">عندك سؤال؟ غالباً جوابه هنا</h2>
+      <p class="infa-lead">ما لقيت جوابك؟ كلمنا مباشرة وبنرد عليك.</p>
+      <div class="infa-hero__cta">
+        <a class="infa-btn infa-btn--main" href="https://wa.me/966595833167" target="_blank" rel="noopener">💬 كلمنا على الواتساب</a>
+      </div>
+    </div>
+    <div data-reveal data-delay="100">
+
+      <p class="infa-faq__group">💡 فكرتك والبحث والتطوير</p>
+      <details open>
+        <summary>وش يعني «البحث والتطوير» عندكم؟</summary>
+        <p>البحث والتطوير عندنا شغل عملي قائم على التجربة. ناخذ فكرتك ونبني منها نسخ تجريبية صغيرة، ونختبرها ونقيس نتائجها، ونعدّل لين نوصل لحل يشتغل. الهدف إننا نثبت إن فكرتك قابلة للتنفيذ قبل ما تصرف على التصنيع. <a href="https://infa-ksa.com/ar/research-and-proof-of-concept/page-246913440"><strong>اقرأ المزيد ←</strong></a></p>
+      </details>
+      <details>
+        <summary>وش هو «إثبات المفهوم» (Proof of Concept)؟</summary>
+        <p>هو أول دليل عملي إن فكرتك تشتغل فعلاً: نموذج مبسّط يركز على الوظيفة الأساسية بس، بدون الشكل النهائي. يجاوب على سؤال واحد: «هل الفكرة ممكنة؟»، وبعدها نطوّرها لنموذج أولي كامل.</p>
+      </details>
+      <details>
+        <summary>ما أدري إذا فكرتي ممكنة أصلاً، أقدر أجيكم؟</summary>
+        <p>أكيد، وهذا أفضل وقت تجينا فيه. في جلسة الاستشارة نقيّم فكرتك تقنياً ونقول لك بصراحة: هل هي ممكنة، ووش أسهل وأوفر طريق لتنفيذها، أو وش البديل الأفضل.</p>
+      </details>
+      <details>
+        <summary>كيف تخلّون التكلفة أقل ما يمكن؟</summary>
+        <p>نبدأ بالوظيفة الأساسية قبل الإضافات، ونختار قطع متوفرة وموثوقة بدل القطع النادرة، ونجرب على نسخ صغيرة قبل التصنيع الكامل. كذا تصرف على اللي يحتاجه مشروعك فعلاً.</p>
+      </details>
+      <details>
+        <summary>هل فكرتي تبقى ملكي؟</summary>
+        <p>نعم، فكرتك ملكك بالكامل. وتقدر تطلب اتفاقية عدم إفصاح (NDA) قبل ما تشاركنا أي تفاصيل.</p>
+      </details>
+
+      <p class="infa-faq__group">🛠️ الشغل والتنفيذ</p>
+      <details>
+        <summary>وش الخدمات اللي تقدمونها؟</summary>
+        <ul>
+          <li>تحويل الأفكار إلى منتجات وتصنيع النماذج الأولية.</li>
+          <li>التصميم ثلاثي الأبعاد والطباعة والـCNC والقص بالليزر.</li>
+          <li>الإلكترونيات وتصميم لوحات PCB.</li>
+          <li>تطبيقات الجوال وبرامج الكمبيوتر.</li>
+          <li>حلول إنترنت الأشياء ومشاريع الذكاء الاصطناعي.</li>
+          <li>الورش والدورات والتجهيز للمسابقات.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>مين اللي بيشتغل على مشروعي؟</summary>
+        <p>عندنا فريق كبير من المبرمجين والمهندسين والمصممين بتخصصات مختلفة: ميكانيكا، وإلكترونيات، وبرمجة، وتصميم منتجات. نختار لمشروعك المختصين اللي يناسبون مجاله، ويتابع معك مشرف ابتكار إذا طلبته.</p>
+      </details>
+      <details>
+        <summary>كم ياخذ تنفيذ المشروع؟</summary>
+        <p>تختلف المدة حسب حجم المشروع وتعقيده. بعد جلسة الاستشارة نعطيك مدة متوقعة واضحة مع عرض السعر، قبل ما نبدأ أي شي.</p>
+      </details>
+      <details>
+        <summary>وش الفرق بين «مشروع جاهز» و«فكرة»؟</summary>
+        <p><b>المشروع الجاهز</b> يعني عندك الثلاثة كاملة: تصميم 3D، وكود برمجي، وأسماء القطع، فتحجز تنفيذ مباشر بـ200 ر.س. <b>الفكرة</b> يعني ناقصك شي منها أو ما عندك شي، فتبدأ بجلسة استشارة ونسوي لك الباقي.</p>
+      </details>
+      <details>
+        <summary>وش يصير إذا القطع اللي اخترتوها ما ضبطت؟</summary>
+        <p>🛡️ نتحمل تكلفة استبدالها، ونعيد التصميم والبرمجة عليها بدون أي تكلفة إضافية عليك.</p>
+      </details>
+
+      <p class="infa-faq__group">🚀 البداية والتواصل</p>
+      <details>
+        <summary>كيف أبدأ العمل معكم؟</summary>
+        <p>اختر وضعك من قسم «وين وصلت بمشروعك؟»، واحجز جلستك من الموقع، أو عبّي نموذج الحجز أسفل الصفحة وتوصلنا تفاصيلك على الواتساب مباشرة. بعدها نرتب لك الموعد مع المختص المناسب.</p>
+      </details>
+      <details>
+        <summary>هل رسوم الاستشارة تشمل التصنيع؟</summary>
+        <p>لا. الاستشارة لفهم فكرتك وتحديد الطريق والتكلفة. التصنيع له عرض سعر منفصل وواضح قبل البدء.</p>
+      </details>
+      <details>
+        <summary>هل تشتغلون مع الشركات والجهات والمدارس؟</summary>
+        <p>نعم. نخدم الأفراد والشركات والجهات الحكومية والمدارس والجامعات، ونرتب ورش وبرامج خاصة للمجموعات.</p>
+      </details>
+      <details>
+        <summary>كيف أتواصل معكم؟ ووين مقركم؟</summary>
+        <p>واتساب 0595833167، أو البريد alkaf@infa-ksa.tech. مقرنا في الرياض ونخدم كل مناطق المملكة، وأغلب الجلسات تقدر تكون عن بُعد.</p>
+      </details>
+
+      <p class="infa-faq__group">💼 الاستثمار والملكية الفكرية</p>
+      <details>
+        <summary>كيف ألقى مستثمر لابتكاري؟</summary>
+        <p>المستثمر يدوّر على ثلاثة أشياء: نموذج يشتغل، وسوق واضح، وعرض مقنع. نساعدك تجهز نموذج أولي احترافي، ونرشدك لبرامج الدعم والحاضنات والمسابقات اللي تفتح لك باب المستثمرين. <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735"><strong>اقرأ الدليل كامل ←</strong></a></p>
+      </details>
+      <details>
+        <summary>تساعدوني في الملكية الفكرية وبراءة الاختراع؟</summary>
+        <p>نجهز لك النموذج والوثائق التقنية اللي تدعم طلب الملكية الفكرية، ونرشدك للخطوات والجهات المختصة.</p>
+      </details>
+      <details>
+        <summary>يفيدني النموذج الأولي في المسابقات والمعارض؟</summary>
+        <p>جداً. النموذج اللي يشتغل قدام لجنة التحكيم أقوى بكثير من فكرة على الورق، ونجهزك للمسابقات المحلية والدولية والهاكاثونات بالكامل.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+  
+  
+<section class="infa-sec infa-sec--ink" id="infa-book">
+  <div class="infa-wrap infa-book">
+    <div class="infa-book__info" data-reveal>
+      <span class="infa-eyebrow">احجز موعدك</span>
+      <h2 class="infa-title">خلنا نجلس ونسمع فكرتك</h2>
+      <p class="infa-lead">اختر الأيام والأوقات اللي تناسبك، وعبّي بياناتك. لما تضغط «أرسل» تنفتح لك محادثة واتساب جاهزة فيها كل التفاصيل، وفريق خدمة العملاء يأكد معك الموعد.</p>
+      <div class="infa-book__contacts">
+        <a href="https://wa.me/966595833167" target="_blank" rel="noopener"><i>💬</i>0595833167</a>
+        <a href="mailto:alkaf@infa-ksa.tech"><i>✉️</i>alkaf@infa-ksa.tech</a>
+        <a href="#infa-book"><i>📍</i>الرياض · جلسات حضورية وعن بُعد</a>
+      </div>
+      <div class="infa-photo"><img src="images/infa/team-lab.webp" alt="فريق مصنع الابتكار" loading="lazy"></div>
+    </div>
+
+    <form class="infa-form" id="infa-booking" novalidate data-reveal data-delay="100">
+      <div class="infa-form__row">
+        <label class="f">الاسم <span>*</span><input type="text" name="name" autocomplete="name" placeholder="اسمك أو اسم الجهة"></label>
+        <label class="f">الجوال <span>*</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
+      </div>
+      <label class="f">البريد الإلكتروني <span>*</span><input type="email" name="email" autocomplete="email" placeholder="name@example.com" dir="ltr"></label>
+      <div class="infa-form__row">
+        <label class="f">وين وصلت بمشروعك؟
+          <select name="stage">
+            <option>💡 عندي فكرة</option>
+            <option>📦 عندي مشروع جاهز</option>
+            <option>🎓 مشروع طلابي</option>
+            <option>📚 أبي ورشة أو دورة</option>
+            <option>🏢 مشروع لجهة أو شركة</option>
+          </select>
+        </label>
+        <label class="f">مجال المشروع
+          <select name="field">
+            <option>⚙️ ميكانيكي</option>
+            <option>🕹️ إلكتروني وبرمجي</option>
+            <option>🎨 تصميم منتج</option>
+            <option>🩺 طبي</option>
+            <option>📱 تطبيق جوال أو برنامج</option>
+            <option>📡 إنترنت الأشياء</option>
+            <option>🧠 ذكاء اصطناعي</option>
+            <option>🤔 ما أدري، ساعدوني</option>
+          </select>
+        </label>
+      </div>
+
+      <span class="f" style="display:block;margin-top:16px;font-weight:700;font-size:14px">الأيام المناسبة <span style="color:#c0392b">*</span></span>
+      <div class="infa-pills">
+        
+          <label><input type="checkbox" name="days" value="السبت"><span>السبت</span></label>
+        
+          <label><input type="checkbox" name="days" value="الأحد"><span>الأحد</span></label>
+        
+          <label><input type="checkbox" name="days" value="الإثنين"><span>الإثنين</span></label>
+        
+          <label><input type="checkbox" name="days" value="الثلاثاء"><span>الثلاثاء</span></label>
+        
+          <label><input type="checkbox" name="days" value="الأربعاء"><span>الأربعاء</span></label>
+        
+          <label><input type="checkbox" name="days" value="الخميس"><span>الخميس</span></label>
+        
+      </div>
+
+      <span class="f" style="display:block;margin-top:16px;font-weight:700;font-size:14px">الوقت المناسب <span style="color:#c0392b">*</span></span>
+      <div class="infa-pills">
+        <label><input type="checkbox" name="times" value="الصباح (9 - 12)"><span>☀️ الصباح 9 - 12</span></label>
+        <label><input type="checkbox" name="times" value="الظهر (12 - 4)"><span>🌤️ الظهر 12 - 4</span></label>
+        <label><input type="checkbox" name="times" value="المساء (4 - 9)"><span>🌙 المساء 4 - 9</span></label>
+      </div>
+
+      <label class="f">طريقة الاجتماع
+        <select name="mode">
+          <option>💻 عن بُعد (اجتماع أونلاين)</option>
+          <option>🏢 حضوري في الرياض</option>
+          <option>📞 مكالمة هاتفية</option>
+        </select>
+      </label>
+      <label class="f">نبذة عن مشروعك (اختياري)
+        <textarea name="details" placeholder="اكتب جوهر الفكرة بشكل مختصر، بدون تفاصيل سرية"></textarea>
+      </label>
+
+      <p class="infa-form__err" role="alert"></p>
+      <button class="infa-btn infa-btn--amber" type="submit">أرسل وحدد موعدي عبر الواتساب ←</button>
+      <p class="infa-form__note">🔒 بياناتك تنرسل لنا على الواتساب فقط، وما تنحفظ في أي مكان ثاني.</p>
+    </form>
+  </div>
+</section>
+
+
+</div>
+</main>
+<footer class="site-foot"><div class="site-foot__in">
+  <div><h4>مصنع الابتكار</h4><p>فريق كبير من المبرمجين والمهندسين والمصممين في الرياض. نحوّل فكرتك إلى منتج حقيقي، من البحث والتطوير لين التصنيع.</p></div>
+  <div><h4>خدماتنا</h4>
+    <a href="https://infa-ksa.com/ar/research-and-proof-of-concept/page-246913440">البحث والتطوير</a>
+    <a href="https://infa-ksa.com/ar/pcb-electronics-design/page-2111128494">الإلكترونيات وPCB</a>
+    <a href="https://infa-ksa.com/ar/mobile-apps-development/page-712624034">تطبيقات الجوال</a>
+    <a href="https://infa-ksa.com/ar/iot-solutions/page-1445135788">إنترنت الأشياء</a>
+    <a href="https://infa-ksa.com/ar/ai-projects/page-537404589">الذكاء الاصطناعي</a>
+  </div>
+  <div><h4>تواصل معنا</h4>
+    <a href="https://wa.me/966595833167">واتساب 0595833167</a>
+    <a href="https://infa-ksa.com/ar">المتجر</a>
+    <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735">جهّز ابتكارك للمستثمر</a>
+  </div>
+</div><div class="site-foot__copy">© مصنع الابتكار. جميع الحقوق محفوظة.</div></footer>
+<a class="wa-float" href="https://wa.me/966595833167" aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<script>/**
+ * INFA custom interactions: scroll reveal, process image sync, WhatsApp booking form.
+ * Loaded on every page; each feature no-ops when its markup is absent.
+ */
+const WHATSAPP_NUMBER = '966595833167';
+
+function revealOnScroll() {
+  const items = document.querySelectorAll('.infa [data-reveal]');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const delay = Number(entry.target.dataset.delay || 0);
+      setTimeout(() => entry.target.classList.add('is-in'), delay);
+      io.unobserve(entry.target);
+    });
+  }, {threshold: 0.15, rootMargin: '0px 0px -40px 0px'});
+  items.forEach(el => io.observe(el));
+}
+
+function syncProcessImages() {
+  const steps = document.querySelectorAll('.infa-step');
+  const photos = document.querySelectorAll('.infa-process__media .infa-photo');
+  const counter = document.querySelector('.infa-process__count');
+  if (!steps.length || !photos.length || !('IntersectionObserver' in window)) return;
+  const activate = index => {
+    steps.forEach((s, i) => s.classList.toggle('is-active', i === index));
+    photos.forEach((p, i) => p.classList.toggle('is-active', i === index));
+    if (counter) counter.textContent = `${index + 1} / ${steps.length}`;
+  };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) activate([...steps].indexOf(entry.target));
+    });
+  }, {rootMargin: '-45% 0px -45% 0px'});
+  steps.forEach(s => io.observe(s));
+  activate(0);
+}
+
+function checkedValues(form, name) {
+  return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+}
+
+function bookingForm() {
+  const form = document.getElementById('infa-booking');
+  if (!form) return;
+  const err = form.querySelector('.infa-form__err');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const val = name => (form.elements[name]?.value || '').trim();
+    const name = val('name');
+    const phone = val('phone').replace(/[^\d+]/g, '');
+    const email = val('email');
+    const days = checkedValues(form, 'days');
+    const times = checkedValues(form, 'times');
+
+    const problems = [];
+    if (!name) problems.push('الاسم');
+    if (phone.replace(/\D/g, '').length < 9) problems.push('رقم الجوال');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('البريد الإلكتروني');
+    if (!days.length) problems.push('اليوم المناسب');
+    if (!times.length) problems.push('الوقت المناسب');
+    if (problems.length) {
+      err.textContent = `فضلاً أكمل: ${problems.join('، ')}`;
+      err.classList.add('show');
+      return;
+    }
+    err.classList.remove('show');
+
+    const lines = [
+      'السلام عليكم، أبغى أحجز موعد مع مصنع الابتكار 👋',
+      '',
+      `👤 الاسم: ${name}`,
+      `📱 الجوال: ${phone}`,
+      `✉️ الإيميل: ${email}`,
+      `🧭 وضع المشروع: ${val('stage')}`,
+      `🗂️ مجال المشروع: ${val('field')}`,
+      `📅 الأيام المناسبة: ${days.join('، ')}`,
+      `🕒 الوقت المناسب: ${times.join('، ')}`,
+      `💬 طريقة الاجتماع: ${val('mode')}`,
+    ];
+    const details = val('details');
+    if (details) lines.push('', `📝 التفاصيل: ${details}`);
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  });
+}
+
+function init() {
+  revealOnScroll();
+  syncProcessImages();
+  bookingForm();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body></html>
