@@ -586,7 +586,7 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
     <div class="infa-ksa__foot" data-reveal data-delay="100">
       <p><b>⏳ وين وصلنا؟</b> نحن الآن في مرحلة التفاهمات مع المصانع، والإعلان الرسمي قريب بإذن الله. سجّل اهتمامك من الحين وتكون من أول من نتواصل معهم.</p>
       <div class="infa-ksa__cta">
-        <a class="infa-btn infa-btn--amber" href="https://wa.me/966595833167?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AC%D9%84%20%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85%D9%8A%20%D8%A8%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%20%D8%A8%D8%A7%D9%84%D9%83%D9%85%D9%8A%D8%A7%D8%AA%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9." target="_blank" rel="noopener">سجّل اهتمامك <i>←</i></a>
+        <a class="infa-btn infa-btn--amber" href="https://wa.me/966595833167?text=%E3%80%90%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85%20%D8%A8%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%E3%80%91%0A%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AC%D9%84%20%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85%D9%8A%20%D8%A8%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B5%D9%86%D9%8A%D8%B9%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A8%D8%A7%D9%84%D9%83%D9%85%D9%8A%D8%A7%D8%AA%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9." target="_blank" rel="noopener">سجّل اهتمامك <i>←</i></a>
         <a class="infa-btn infa-btn--ghost" href="#infa-book">احجز موعد</a>
       </div>
     </div>
@@ -874,6 +874,22 @@ function checkedValues(form, name) {
   return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
 }
 
+/**
+ * WhatsApp pre-filled links mangle emoji on some phones (they arrive as �),
+ * so messages use only plain text: brackets, divider lines and *bold* labels.
+ */
+const WA_LINE = '━━━━━━━━━━━━';
+const plain = text => String(text)
+  .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+const waField = (label, value) => `*${label}:* ${plain(value)}`;
+const waList = (label, values) => [`*${label}:*`, ...values.map(v => `• ${plain(v)}`)];
+const openWhatsApp = lines => {
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  window.open(url, '_blank', 'noopener');
+};
+
 function bookingForm() {
   const form = document.getElementById('infa-booking');
   if (!form) return;
@@ -901,22 +917,24 @@ function bookingForm() {
     err.classList.remove('show');
 
     const lines = [
-      'السلام عليكم، أبغى أحجز موعد مع مصنع الابتكار 👋',
-      '',
-      `👤 الاسم: ${name}`,
-      `📱 الجوال: ${phone}`,
-      `✉️ الإيميل: ${email}`,
-      `🧭 وضع المشروع: ${val('stage')}`,
-      `🗂️ مجال المشروع: ${val('field')}`,
-      `📅 الأيام المناسبة: ${days.join('، ')}`,
-      `🕒 الوقت المناسب: ${times.join('، ')}`,
-      `💬 طريقة الاجتماع: ${val('mode')}`,
+      '【طلب حجز موعد】',
+      'السلام عليكم، أبغى أحجز موعد مع مصنع الابتكار',
+      WA_LINE,
+      waField('الاسم', name),
+      waField('الجوال', phone),
+      waField('الإيميل', email),
+      WA_LINE,
+      waField('وضع المشروع', val('stage')),
+      waField('مجال المشروع', val('field')),
+      WA_LINE,
+      waField('الأيام المناسبة', days.join('، ')),
+      waField('الوقت المناسب', times.join('، ')),
+      waField('طريقة الاجتماع', val('mode')),
     ];
     const details = val('details');
-    if (details) lines.push('', `📝 التفاصيل: ${details}`);
+    if (details) lines.push(WA_LINE, '*نبذة عن المشروع:*', plain(details));
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener');
+    openWhatsApp(lines);
   });
 }
 
@@ -946,9 +964,9 @@ function investorForm() {
     const name = val('name');
     const phone = val('phone').replace(/[^\d+]/g, '');
     const email = val('email');
-    const chosen = all.checked ? ['✨ منفتح على كل المجالات'] : checkedValues(form, 'fields');
+    const chosen = all.checked ? ['منفتح على كل المجالات'] : checkedValues(form, 'fields');
     const otherText = other.checked ? val('other_field') : '';
-    if (otherText) chosen.push(`➕ ${otherText}`);
+    if (otherText) chosen.push(`مجال آخر: ${otherText}`);
     const stages = checkedValues(form, 'stages');
 
     const problems = [];
@@ -967,21 +985,23 @@ function investorForm() {
 
     const lines = [
       '【تسجيل اهتمام مستثمر】',
-      '',
-      `👤 الاسم: ${name}`,
-      `📱 الجوال: ${phone}`,
+      WA_LINE,
+      waField('الاسم', name),
+      waField('الجوال', phone),
     ];
-    if (email) lines.push(`✉️ الإيميل: ${email}`);
+    if (email) lines.push(waField('الإيميل', email));
     lines.push(
-      `🏷️ الصفة: ${val('role')}`,
-      `🎯 المجالات: ${chosen.join('، ')}`,
-      `🧭 المرحلة المفضلة: ${stages.join('، ')}`,
+      waField('الصفة', val('role')),
+      WA_LINE,
+      ...waList('المجالات', chosen),
+      '',
+      ...waList('المرحلة المفضلة', stages),
+      WA_LINE,
     );
-    if (val('size')) lines.push(`💰 حجم الاستثمار المتوقع: ${val('size')}`);
-    lines.push(`💬 طريقة التواصل المفضلة: ${val('contact')}`);
+    if (val('size')) lines.push(waField('حجم الاستثمار المتوقع', val('size')));
+    lines.push(waField('طريقة التواصل المفضلة', val('contact')));
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener');
+    openWhatsApp(lines);
   });
 }
 
