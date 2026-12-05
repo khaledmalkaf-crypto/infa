@@ -48,7 +48,15 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
 .wa-float svg{width:30px;height:30px;fill:#fff}
 .site-head__inv{color:#9a5f0a!important;opacity:1!important;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #e39b2d;background:#fbf1e0}
 .site-head__inv:hover{background:#e39b2d;color:#1d1d1f!important}
-@media(max-width:860px){.site-head nav a:not(.site-head__cta):not(.site-head__inv):not(.site-head__shop){display:none}.site-head__shop{font-size:13.5px;white-space:nowrap;opacity:1!important}.site-head nav{gap:8px;align-items:center}.site-head__inv,.site-head__cta{padding:7px 12px;font-size:13.5px;white-space:nowrap}.site-head__in{gap:10px;padding:10px 14px}.site-foot__in{grid-template-columns:1fr}}
+.site-head nav a.is-here{opacity:1;box-shadow:inset 0 -2px 0 #e39b2d}
+.site-head__menu{display:none;margin-inline-start:auto;width:44px;height:44px;border:0;border-radius:12px;background:#1d1d1f;cursor:pointer;position:relative}
+.site-head__menu span,.site-head__menu span::before,.site-head__menu span::after{position:absolute;inset-inline-start:12px;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s;content:""}
+.site-head__menu span{top:21px}.site-head__menu span::before{top:-6px;inset-inline-start:0}.site-head__menu span::after{top:6px;inset-inline-start:0}
+.site-head.is-open .site-head__menu span{background:transparent}.site-head.is-open .site-head__menu span::before{transform:translateY(6px) rotate(45deg)}.site-head.is-open .site-head__menu span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:860px){.site-head__menu{display:block}.site-head__in{gap:10px;padding:10px 14px;flex-wrap:wrap}
+.site-head nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:6px;padding:8px 0 6px}
+.site-head.is-open nav{display:flex}.site-head nav a{font-size:17px;padding:12px 14px;border-radius:14px;opacity:1;background:#fff}
+.site-head nav a.is-here{box-shadow:inset -3px 0 0 #e39b2d}.site-head__inv,.site-head__cta{text-align:center}.site-foot__in{grid-template-columns:1fr}}
 @media(max-width:380px){.site-head__logo img{height:17px}}
 .infa-ip .infa-promise{grid-template-columns:repeat(3,1fr)}
 .infa-ip__note,.infa-ip__cta{margin-top:22px;justify-content:center}
@@ -114,16 +122,19 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
 <body>
 <header class="site-head"><div class="site-head__in">
   <a class="site-head__logo" href="/"><img src="/logo.png" alt="معمل مصنع الابتكار"></a>
+  <button class="site-head__menu" type="button" aria-label="القائمة" aria-expanded="false"><span></span></button>
   <nav>
-    <a href="/#infa-services">خدماتنا</a>
-    <a href="/#infa-paths">ابدأ مشروعك</a>
-    <a href="/#infa-ip">الملكية الفكرية</a>
-    <a href="/#infa-ksa">التصنيع المحلي</a>
-    <a class="site-head__shop" href="/store/">المتجر</a>
-    <a class="site-head__inv" href="/#infa-investors">للمستثمرين</a>
+    <a href="/innovation/">الابتكار</a>
+    <a href="/academy/">الدورات</a>
+    <a href="/store/">المتجر</a>
+    <a class="site-head__inv" href="/investors/">للمستثمرين</a>
     <a class="site-head__cta" href="/#infa-book">احجز موعد</a>
   </nav>
 </div></header>
+<script>(function(){var h=document.querySelector('.site-head'),b=h&&h.querySelector('.site-head__menu');if(!b)return;
+var p=location.pathname;[].forEach.call(h.querySelectorAll('nav a'),function(a){var u=a.getAttribute('href');if(u.length>1&&u.slice(-1)==='/'&&p.indexOf(u)===0)a.classList.add('is-here');
+a.addEventListener('click',function(){h.classList.remove('is-open');b.setAttribute('aria-expanded','false');});});
+b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 <main><div class="infa">
 <section class="infa-sec st-hero"><div class="infa-wrap">
   <span class="infa-eyebrow" data-reveal>متجر المعمل</span>
@@ -172,11 +183,12 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
     <a href="https://infa-ksa.com/ar/mobile-apps-development/page-712624034">تطبيقات الجوال</a>
     <a href="https://infa-ksa.com/ar/iot-solutions/page-1445135788">إنترنت الأشياء</a>
     <a href="https://infa-ksa.com/ar/ai-projects/page-537404589">الذكاء الاصطناعي</a>
-    <a href="/#infa-ip">براءة الاختراع والمستثمر</a>
+    <a href="/investors/#infa-ip">براءة الاختراع والمستثمر</a>
   </div>
   <div><h4>تواصل معنا</h4>
     <a href="https://wa.me/966595833167">واتساب 0595833167</a>
-    <a href="/#infa-investors">للمستثمرين</a>
+    <a href="/investors/#infa-investors">للمستثمرين</a>
+    <a href="/academy/">الدورات والورش</a>
     <a href="/store/">متجر المعمل</a>
     <a href="https://infa-ksa.com/ar">الحجوزات والخدمات</a>
     <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735">جهّز ابتكارك للمستثمر</a>
