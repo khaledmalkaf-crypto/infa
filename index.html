@@ -190,7 +190,6 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
     <p class="ph__lead">فريق كبير من المبرمجين والمهندسين والمصممين، ومعه شبكة من أصحاب الخبرة: من أول رسمة على الورق لين تمسك منتجك بيدك.</p>
     <div class="ph__ctas"><a class="infa-btn infa-btn--amber" href="#infa-windows">اكتشف أقسامنا <i>←</i></a><a class="infa-btn infa-btn--ghost" href="#infa-book">احجز موعد</a></div>
   </div>
-  <button class="ph__gyro" type="button" hidden>حرّك جوالك ✦</button><span class="ph__hint">حرّك المؤشر أو إصبعك فوق الصورة</span>
 </section><section class="infa-sec win" id="infa-windows"><div class="infa-wrap">
   <div class="infa-head infa-head--center"><span class="infa-eyebrow">اختر وجهتك</span>
     <h2 class="infa-title">وش تبي تسوي اليوم؟</h2>
@@ -356,6 +355,7 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
   var face={x:parseFloat(hero.getAttribute('data-fx')||.5), y:parseFloat(hero.getAttribute('data-fy')||.3)};
   var W=0,H=0,cell=10,cols=0,rows=0,lum=null,run=true,raf=0,lastInput=-1e9;
   var p={x:.3,y:.4,tx:.3,ty:.4}, q={x:.3,y:.5};
+  var who={x:W<720?.5:.3, y:.35}; /* where the person's head is, set by place() */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function layout(){
@@ -369,7 +369,13 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
   function place(c,w,h,pad,t){
     /* pad: extra CSS px around the hero this canvas covers; k: canvas units per CSS px */
     var iw=src.videoWidth||src.naturalWidth, ih=src.videoHeight||src.naturalHeight; if(!iw||!W) return false;
-    var narrow=W<720, k=w/(W+2*pad), s=Math.max(W/iw,H/ih)*(vidSrc?(narrow?1.5:1.15):(narrow?.95:.82))*k;
+    var narrow=W<720, k=w/(W+2*pad);
+    if(vidSrc){ /* the whole clip as it is: fill the hero, no zoom on the face, no vignette */
+      var S=Math.max(W/iw,H/ih), vw=iw*S, vh=ih*S;
+      var x0=narrow? Math.min(0,Math.max(W-vw, W*.5-face.x*vw)) : 0, y0=(H-vh)/2;
+      who.x=(x0+face.x*vw)/W; who.y=(y0+face.y*vh)/H;
+      c.drawImage(src,(x0+pad)*k,(y0+pad)*k,vw*k,vh*k); return true; }
+    var s=Math.max(W/iw,H/ih)*(narrow?.95:.82)*k;
     var fxp=((narrow?.5:.3)*W+pad)*k, fyp=((narrow?.28:.36)*H+pad)*k;
     var a=0,sc=1,dx=0,dy=0;
     if(!vidSrc){ var T=t/1000;
@@ -396,14 +402,15 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
   function hueAt(dx,dy,R,t){ return (75+dy/R*-120+dx/R*35+Math.sin(t*.0003)*20+360)%360; }
   function frame(t){
     raf=0; if(!run||!ready) return;
-    var idle=t-lastInput>2600;
-    if(idle){ var cx=W<720?.5:.3, cy=W<720?.3:.4;
-      p.tx=cx+.11*Math.sin(t*.00042)+.05*Math.sin(t*.0011); p.ty=cy+.09*Math.sin(t*.00057+1); }
+    var idle=true; /* the light moves on its own, all the time */
+    if(idle){ /* the light travels over the whole figure: head, neck, shoulders and back up */
+      var cx=vidSrc?who.x:(W<720?.5:.3), cy=vidSrc?who.y+.18:(W<720?.3:.4);
+      p.tx=cx+.12*Math.sin(t*.00042)+.05*Math.sin(t*.0011); p.ty=cy+.2*Math.sin(t*.00031+1)+.04*Math.sin(t*.0009); }
     p.x+=(p.tx-p.x)*.08; p.y+=(p.ty-p.y)*.08; q.x+=(p.x-q.x)*.025; q.y+=(p.y-q.y)*.025;
     window.INFA_POINTER={x:p.x,y:p.y,active:!idle};
     bx.fillStyle='#000'; bx.fillRect(0,0,bgc.width,bgc.height); place(bx,bgc.width,bgc.height,40,t);
     sample(t); draw(t);
-    if(!reduce) raf=requestAnimationFrame(frame);
+    raf=requestAnimationFrame(frame);
   }
   function spot(px,py,R,amp,t){
     /* coloured light, only where the person is (masked by brightness) */
@@ -439,19 +446,6 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
     }
   }
   function kick(){ if(!raf&&run&&ready) raf=requestAnimationFrame(frame); }
-  function at(cx,cy){ var b=hero.getBoundingClientRect(); p.tx=(cx-b.left)/b.width; p.ty=(cy-b.top)/b.height; lastInput=performance.now(); kick(); }
-  hero.addEventListener('pointermove',function(e){ at(e.clientX,e.clientY); });
-  hero.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(t) at(t.clientX,t.clientY); },{passive:true});
-  function tilt(e){ if(e.gamma==null) return; p.tx=Math.min(.95,Math.max(.05,.5+e.gamma/50)); p.ty=Math.min(.95,Math.max(.05,.4+(e.beta-45)/70)); lastInput=performance.now(); kick(); }
-  var gyroBtn=hero.querySelector('.ph__gyro');
-  if(window.DeviceOrientationEvent){
-    var coarse=window.matchMedia&&matchMedia('(pointer: coarse)').matches;
-    if(typeof DeviceOrientationEvent.requestPermission==='function'){
-      if(coarse&&gyroBtn){ gyroBtn.hidden=false; gyroBtn.addEventListener('click',function(){
-        DeviceOrientationEvent.requestPermission().then(function(s){ if(s==='granted'){ addEventListener('deviceorientation',tilt); gyroBtn.hidden=true; } }).catch(function(){});
-      }); }
-    } else if('ontouchstart' in window){ addEventListener('deviceorientation',tilt); }
-  }
   function go(){ ready=true; layout(); kick(); }
   if(vidSrc){ src=document.createElement('video'); src.muted=true; src.loop=true; src.playsInline=true; src.setAttribute('playsinline',''); src.preload='auto';
     src.src=vidSrc+(src.canPlayType('video/webm; codecs="vp8"')?'.webm':'.mp4'); src.addEventListener('loadeddata',function(){ src.play().catch(function(){}); go(); }); }
