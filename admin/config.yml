@@ -1,0 +1,127 @@
+# INFA Lab control panel (Sveltia CMS).
+# Every save is a commit to the infa-theme repository; a GitHub Action then rebuilds
+# lab.infa-ksa.com (Arabic and English) and publishes it within about a minute.
+backend:
+  name: github
+  repo: khaledmalkaf-crypto/infa-theme
+  branch: main
+  commit_messages:
+    create: "Control panel: add {{collection}} «{{slug}}»"
+    update: "Control panel: update {{collection}} «{{slug}}»"
+    delete: "Control panel: delete {{collection}} «{{slug}}»"
+    uploadMedia: "Control panel: upload {{path}}"
+    deleteMedia: "Control panel: delete {{path}}"
+
+site_url: https://lab.infa-ksa.com
+display_url: https://lab.infa-ksa.com
+logo_url: https://lab.infa-ksa.com/logo.png
+
+media_folder: site/images/store
+public_folder: /images/store
+
+collections:
+  - name: products
+    label: "المنتجات (متجر المعمل)"
+    label_singular: "منتج"
+    description: "كل منتج له صفحة في المتجر بالعربي والإنجليزي. الصور تنحفظ في مجلد صور المتجر."
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    identifier_field: name_ar
+    summary: "{{name_ar}} · {{price}} ر.س"
+    sortable_fields: [order, name_ar, price]
+    preview_path: "store/{{fields.slug}}/"
+    fields:
+      - { name: published, label: "منشور في الموقع", widget: boolean, default: true }
+      - { name: order, label: "الترتيب (الأصغر يطلع أول)", widget: number, value_type: int, default: 10 }
+      - name: slug
+        label: "رابط الصفحة (حروف إنجليزية صغيرة وشرطة، مثل desk-lamp)"
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "حروف إنجليزية صغيرة وأرقام وشرطة بينها فقط"]
+      - name: collection
+        label: "القسم"
+        widget: select
+        default: infa
+        options:
+          - { label: "ابتكارات مبتكرين", value: inventors }
+          - { label: "منتجات المعمل", value: infa }
+          - { label: "تعاون مع فنانين", value: artists }
+      - { name: price, label: "السعر (ر.س)", widget: number, value_type: int, min: 0 }
+      - name: status
+        label: "الحالة"
+        widget: select
+        default: made
+        options:
+          - { label: "يُصنع عند الطلب", value: made }
+          - { label: "متوفر الآن", value: stock }
+      - { name: buy_url, label: "رابط الشراء في متجر سلة (اختياري، يظهر زر اشترِ الآن)", widget: string, required: false }
+      - { name: name_ar, label: "اسم المنتج (عربي)", widget: string }
+      - { name: name_en, label: "اسم المنتج (English)", widget: string }
+      - { name: tagline_ar, label: "وصف قصير (عربي)", widget: text }
+      - { name: tagline_en, label: "وصف قصير (English)", widget: text }
+      - { name: story_ar, label: "قصة المنتج (عربي)", widget: text, required: false }
+      - { name: story_en, label: "قصة المنتج (English)", widget: text, required: false }
+      - name: images
+        label: "الصور (الأولى هي الصورة الرئيسية)"
+        label_singular: "صورة"
+        widget: list
+        min: 1
+        fields:
+          - { name: image, label: "الصورة", widget: image }
+          - { name: alt_ar, label: "وصف الصورة (عربي)", widget: string }
+          - { name: alt_en, label: "وصف الصورة (English)", widget: string }
+      - name: features
+        label: "المميزات"
+        label_singular: "ميزة"
+        widget: list
+        required: false
+        summary: "{{fields.ar}}"
+        fields:
+          - { name: ar, label: "عربي", widget: string }
+          - { name: en, label: "English", widget: string }
+      - name: specs
+        label: "المواصفات"
+        label_singular: "مواصفة"
+        widget: list
+        required: false
+        summary: "{{fields.label_ar}}: {{fields.value_ar}}"
+        fields:
+          - { name: label_ar, label: "البند (عربي)، مثل المقاس", widget: string }
+          - { name: label_en, label: "البند (English), e.g. Size", widget: string }
+          - { name: value_ar, label: "القيمة (عربي)", widget: string }
+          - { name: value_en, label: "القيمة (English)", widget: string }
+
+  - name: courses
+    label: "الدورات والورش"
+    label_singular: "دورة"
+    description: "بطاقات صفحة الدورات. الحجز والدفع يتم في متجر سلة عبر الرابط."
+    folder: content/courses
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.id}}"
+    identifier_field: title_ar
+    summary: "{{icon}} {{title_ar}} · {{price}} ر.س"
+    sortable_fields: [order, title_ar, price]
+    media_folder: /public/images/infa
+    public_folder: /images/infa
+    fields:
+      - { name: published, label: "منشور في الموقع", widget: boolean, default: true }
+      - { name: order, label: "الترتيب (الأصغر يطلع أول)", widget: number, value_type: int, default: 10 }
+      - name: id
+        label: "معرّف (حروف إنجليزية صغيرة وشرطة، مثل drone-workshop)"
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "حروف إنجليزية صغيرة وأرقام وشرطة بينها فقط"]
+      - { name: image, label: "الصورة", widget: image }
+      - { name: icon, label: "رمز تعبيري (مثل 🤖)", widget: string, required: false }
+      - { name: title_ar, label: "اسم الدورة (عربي)", widget: string }
+      - { name: title_en, label: "اسم الدورة (English)", widget: string }
+      - { name: desc_ar, label: "وصف قصير (عربي)", widget: text }
+      - { name: desc_en, label: "وصف قصير (English)", widget: text }
+      - { name: price, label: "السعر (ر.س)", widget: number, value_type: int, min: 0 }
+      - { name: salla_url, label: "رابط الحجز في متجر سلة", widget: string }
+      - { name: partner_badge, label: "إظهار شارة الشريك (التجمع العربي للطباعة ثلاثية الأبعاد)", widget: boolean, default: false }
