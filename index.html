@@ -481,22 +481,31 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
       return URL.createObjectURL(new Blob([u],{type:'video/mp4'}));
     });
   }
+  /* when the device blocks autoplay (e.g. iPhone Low Power Mode), keep the still image and
+     start the clips on the first touch, click, scroll or key press */
+  var waiting=false;
+  function onGesture(){ if(waiting) return; waiting=true;
+    var evs=['touchstart','click','scroll','keydown'];
+    function go(){ evs.forEach(function(e){ removeEventListener(e,go,true); }); waiting=false;
+      var v=switched?loop:intro, p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+    evs.forEach(function(e){ addEventListener(e,go,{capture:true,passive:true}); }); }
   function toLoop(){ introDone=true; if(switched||!loopReady) return; switched=true; loop.currentTime=0; var p=loop.play();
-    function hide(){ intro.style.opacity='0'; } loop.addEventListener('playing',hide,{once:true}); if(p&&p.catch) p.catch(hide); }
+    function hide(){ intro.style.opacity='0'; } loop.addEventListener('playing',hide,{once:true}); if(p&&p.catch) p.catch(function(){ switched=false; onGesture(); }); }
   intro.addEventListener('ended',toLoop); intro.addEventListener('error',function(){ if(plain) toLoop(); else usePlain(); });
   hero.querySelector('.lh__media').addEventListener('contextmenu',function(e){ e.preventDefault(); });
-  [intro,loop].forEach(function(v){ v.addEventListener('dragstart',function(e){ e.preventDefault(); }); v.removeAttribute('controls'); });
+  [intro,loop].forEach(function(v){ v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('webkit-playsinline','');
+    v.addEventListener('dragstart',function(e){ e.preventDefault(); }); v.removeAttribute('controls'); });
   /* Safari (iPhone, iPad, Mac) and TV browsers often refuse in-memory video: if the intro has not
      started within a few seconds, switch both clips to the plain files */
   var plain=false, started=false;
   intro.addEventListener('playing',function(){ started=true; },{once:true});
   function usePlain(){ if(plain||started) return; plain=true;
     intro.src='/images/infa/lab/v0.mp4'; loop.src='/images/infa/lab/v1.mp4'; loopReady=true;
-    intro.load(); loop.load(); var p=intro.play(); if(p&&p.catch) p.catch(function(){ intro.style.opacity='0'; loop.play(); }); }
+    intro.load(); loop.load(); var p=intro.play(); if(p&&p.catch) p.catch(onGesture); }
   var webkit=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)||/Web0S|webOS|SmartTV|Tizen|NetCast/i.test(navigator.userAgent);
   if(webkit){ usePlain(); } else {
     setTimeout(usePlain,4000);
-    clip('/images/infa/lab/v0.bin').then(function(u){ if(plain) return; intro.src=u; var p=intro.play(); if(p&&p.catch) p.catch(usePlain); }).catch(usePlain);
+    clip('/images/infa/lab/v0.bin').then(function(u){ if(plain) return; intro.src=u; var p=intro.play(); if(p&&p.catch) p.catch(function(e){ if(e&&e.name==='NotAllowedError') onGesture(); else usePlain(); }); }).catch(usePlain);
     clip('/images/infa/lab/v1.bin').then(function(u){ if(plain) return; loop.src=u; loopReady=true; if(introDone) toLoop(); }).catch(function(){});
   }
 })();
