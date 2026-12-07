@@ -252,8 +252,8 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
 </style>
 <section class="lh">
   <div class="lh__media">
-    <video class="lh__loop" muted loop playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false"><source src="/images/infa/infa-robots-loop.mp4" type="video/mp4"></video>
-    <video class="lh__intro" autoplay muted playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false" poster="/images/infa/infa-intro-poster.jpg"><source src="/images/infa/infa-intro.mp4" type="video/mp4"></video>
+    <video class="lh__loop" muted loop playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false"></video>
+    <video class="lh__intro" autoplay muted playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false" poster="/images/infa/infa-intro-poster.jpg"></video>
     <div class="lh__shade"></div><div class="lh__tint"></div>
     <canvas class="lh__chars js-digits" aria-hidden="true"></canvas>
     <div class="lh__grain"></div>
@@ -421,14 +421,23 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
 <script>
 (function(){
   var hero=document.querySelector('.lh'); if(!hero) return;
-  var intro=hero.querySelector('.lh__intro'), loop=hero.querySelector('.lh__loop'), switched=false;
-  function toLoop(){ if(switched) return; switched=true; loop.currentTime=0; var p=loop.play();
+  var intro=hero.querySelector('.lh__intro'), loop=hero.querySelector('.lh__loop'), switched=false, introDone=false, loopReady=false;
+  /* the clips are INFA's own: they are stored scrambled and only decoded in memory here,
+     so there is no video file address for download tools to pick up */
+  var K="4e95dfc3c81e040bf84d97c4703b320f37caa25482a22a3430743e985e721318".match(/../g).map(function(h){ return parseInt(h,16); });
+  function clip(url){
+    return fetch(url,{cache:'force-cache'}).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){
+      var u=new Uint8Array(b), n=K.length; for(var i=0;i<u.length;i++) u[i]^=K[i%n]^((i>>>9)&255);
+      return URL.createObjectURL(new Blob([u],{type:'video/mp4'}));
+    });
+  }
+  function toLoop(){ introDone=true; if(switched||!loopReady) return; switched=true; loop.currentTime=0; var p=loop.play();
     function hide(){ intro.style.opacity='0'; } loop.addEventListener('playing',hide,{once:true}); if(p&&p.catch) p.catch(hide); }
   intro.addEventListener('ended',toLoop); intro.addEventListener('error',toLoop);
-  /* the clips are INFA's own: no save menu, no drag */
   hero.querySelector('.lh__media').addEventListener('contextmenu',function(e){ e.preventDefault(); });
   [intro,loop].forEach(function(v){ v.addEventListener('dragstart',function(e){ e.preventDefault(); }); v.removeAttribute('controls'); });
-  var p=intro.play(); if(p&&p.catch) p.catch(toLoop);
+  clip('/images/infa/lab/v0.bin').then(function(u){ intro.src=u; var p=intro.play(); if(p&&p.catch) p.catch(toLoop); }).catch(toLoop);
+  clip('/images/infa/lab/v1.bin').then(function(u){ loop.src=u; loopReady=true; if(introDone) toLoop(); }).catch(function(){});
 })();
 </script>
 <footer class="site-foot"><div class="site-foot__in">
