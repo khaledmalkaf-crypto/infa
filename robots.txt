@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /account/
+Disallow: /en/account/
 
 Sitemap: https://lab.infa-ksa.com/sitemap.xml

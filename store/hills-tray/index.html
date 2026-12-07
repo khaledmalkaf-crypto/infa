@@ -130,6 +130,11 @@ html .site-head nav a.is-here{box-shadow:inset 0 -2px 0 #3d6df2}
 .st-filters button{font:inherit;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .25s}
 .st-filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 26px}.st-bar .st-filters{margin:0}
+.st-sort{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute)}
+.st-sort select{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.st-flag{position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#3d6df2;color:#fff}
+.st-flag.is-new{background:#0a1430}
 .st-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s}
 .st-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .st-card__img{aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
@@ -239,6 +244,8 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
   [].forEach.call(document.querySelectorAll('.st-qty button'), function(b){ b.addEventListener('click', function(){ qty=Math.min(20, Math.max(1, qty+Number(b.dataset.step))); sync(); }); });
   [].forEach.call(document.querySelectorAll('.st-thumbs button'), function(b, i, all){ b.addEventListener('click', function(){ main.src=b.dataset.src; main.alt=b.dataset.alt; [].forEach.call(all, function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); }); });
   sync();
+  window.INFA_PRODUCT='hills-tray';
+  buy.addEventListener('click', function(){ if(window.INFA_TRACK) window.INFA_TRACK.order(qty); });
 })();
 </script></main>
 <footer class="site-foot"><div class="site-foot__in">
@@ -256,6 +263,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <a href="/investors/#infa-investors">للمستثمرين</a>
     <a href="/academy/">الدورات والورش</a>
     <a href="/store/">متجر المعمل</a>
+    <a href="/account/">بوابة الشركاء</a>
     <a href="https://infa-ksa.com/ar">الحجوزات والخدمات</a>
     <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735">جهّز ابتكارك للمستثمر</a>
     <a href="mailto:alkaf@lab.infa-ksa.com">تواصل مع الإدارة:<br><bdi dir="ltr" style="white-space:nowrap">alkaf@lab.infa-ksa.com</bdi></a>
@@ -453,4 +461,41 @@ if (document.readyState === 'loading') {
   init();
 }
 </script>
+<script>window.INFA_SB={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"};</script>
+<script>(function(){
+  var grid=document.querySelector('.st-grid'), sel=document.getElementById('st-sort'), stats={};
+  function cards(){ return [].slice.call(document.querySelectorAll('.st-card[data-slug]')); }
+  var original=cards();
+  function days(c){ var a=c.dataset.added; return a? (Date.now()-Date.parse(a))/864e5 : 1e9; }
+  function flag(c, cls, text){ var f=c.querySelector('.st-flag'); if(f) f.remove(); if(!text) return; f=document.createElement('span'); f.className='st-flag '+cls; f.textContent=text; c.querySelector('.st-card__img').appendChild(f); }
+  function badges(){
+    var best=null, max=0;
+    cards().forEach(function(c){ var s=stats[c.dataset.slug]; var n=s? Number(s.sold)+Number(s.requests):0; if(n>max){max=n;best=c;} });
+    cards().forEach(function(c){ flag(c,'',''); if(c===best) flag(c,'is-best','الأكثر مبيعاً'); else if(days(c)<=30) flag(c,'is-new','جديد'); });
+  }
+  function sort(){
+    if(!grid||!sel) return;
+    var v=sel.value, list=original.slice();
+    var key={ 'new':function(c){ return days(c); },
+              views:function(c){ var s=stats[c.dataset.slug]; return -(s?Number(s.views):0); },
+              sold:function(c){ var s=stats[c.dataset.slug]; return -(s?Number(s.sold)*1000+Number(s.requests):0); } }[v];
+    if(key) list.sort(function(a,b){ return key(a)-key(b); });
+    var anchor=grid.querySelector('.st-empty');
+    list.forEach(function(c){ grid.insertBefore(c, anchor); });
+  }
+  if(sel) sel.addEventListener('change', sort);
+
+  var cfg=window.INFA_SB||{}, vid;
+  try{ vid=localStorage.getItem('infa-v'); if(!vid){ vid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem('infa-v',vid); } }catch(e){ vid='s'+String(Math.random()).slice(2)+Date.now(); }
+  function rpc(name, body){
+    return fetch(cfg.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key},body:JSON.stringify(body||{})});
+  }
+  window.INFA_TRACK={ order:function(q){ if(window.INFA_PRODUCT) rpc('track_order_request',{p_slug:window.INFA_PRODUCT,p_qty:q||1,p_visitor:vid}).catch(function(){}); } };
+  if(window.INFA_PRODUCT) rpc('track_view',{p_slug:window.INFA_PRODUCT,p_visitor:vid}).catch(function(){});
+  if(grid){
+    rpc('product_public_stats').then(function(r){ return r.ok? r.json():[]; }).then(function(rows){
+      (rows||[]).forEach(function(s){ stats[s.slug]=s; }); badges(); sort();
+    }).catch(function(){ badges(); });
+  }
+})();</script>
 </body></html>

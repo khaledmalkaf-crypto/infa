@@ -41,6 +41,7 @@ collections:
         label: "رابط الصفحة (حروف إنجليزية صغيرة وشرطة، مثل desk-lamp)"
         widget: string
         pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "حروف إنجليزية صغيرة وأرقام وشرطة بينها فقط"]
+      - { name: added, label: "تاريخ الإضافة (للترتيب حسب الأحدث)", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - name: collection
         label: "القسم"
         widget: select
