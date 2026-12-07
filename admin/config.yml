@@ -51,6 +51,19 @@ collections:
           - { label: "منتجات المعمل", value: infa }
           - { label: "تعاون مع فنانين", value: artists }
       - { name: price, label: "السعر (ر.س)", widget: number, value_type: int, min: 0 }
+      - { name: maker, label: "صاحب المنتج (رابط علامته، اختياري)", widget: relation, collection: makers, value_field: slug, search_fields: [brand_ar, brand_en], display_fields: [brand_ar], required: false }
+      - name: fulfillment
+        label: "طريقة التصنيع"
+        widget: select
+        required: false
+        default: infa
+        options:
+          - { label: "صاحب المنتج يصنعه عند الطلب", value: partner }
+          - { label: "المعمل يصنعه عند الطلب", value: infa }
+          - { label: "مخزون عند المعمل", value: stock }
+      - { name: lead_days, label: "مدة التصنيع بالأيام (للمنتجات اللي تُصنع عند الطلب)", widget: number, value_type: int, min: 0, required: false }
+      - { name: keywords_ar, label: "كلمات البحث (عربي، تفصل بينها بفاصلة)", widget: string, required: false }
+      - { name: keywords_en, label: "كلمات البحث (English, comma separated)", widget: string, required: false }
       - name: status
         label: "الحالة"
         widget: select
@@ -126,3 +139,29 @@ collections:
       - { name: price, label: "السعر (ر.س)", widget: number, value_type: int, min: 0 }
       - { name: salla_url, label: "رابط الحجز في متجر سلة", widget: string }
       - { name: partner_badge, label: "إظهار شارة الشريك (التجمع العربي للطباعة ثلاثية الأبعاد)", widget: boolean, default: false }
+
+  - name: makers
+    label: "أصحاب المنتجات (العلامات)"
+    label_singular: "علامة"
+    description: "صفحة كل مبتكر في المتجر: الاسم والشعار ونبذة فقط. لا تضع أي وسيلة تواصل هنا."
+    folder: content/makers
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    identifier_field: brand_ar
+    summary: "{{brand_ar}}"
+    media_folder: /site/images/makers
+    public_folder: /images/makers
+    fields:
+      - { name: published, label: "منشور في الموقع", widget: boolean, default: true }
+      - name: slug
+        label: "رابط الصفحة (حروف إنجليزية صغيرة وشرطة)"
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "حروف إنجليزية صغيرة وأرقام وشرطة بينها فقط"]
+      - { name: brand_ar, label: "اسم العلامة (عربي)", widget: string }
+      - { name: brand_en, label: "اسم العلامة (English)", widget: string }
+      - { name: bio_ar, label: "نبذة (عربي)، بدون أرقام أو حسابات تواصل", widget: text, required: false }
+      - { name: bio_en, label: "نبذة (English)، بدون أرقام أو حسابات تواصل", widget: text, required: false }
+      - { name: logo, label: "الشعار", widget: image, required: false }
