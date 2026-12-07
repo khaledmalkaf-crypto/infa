@@ -138,7 +138,7 @@ html .site-head nav a.is-here{box-shadow:inset 0 -2px 0 #3d6df2}
   html[data-theme=dark] .site-head nav a.site-head__inv{background:transparent}}
 @media(max-width:860px){.site-head__tools{margin-inline-start:auto}.site-head__menu{margin-inline-start:0!important;order:3}.site-head nav{order:4}}
 </style>
-<script>/* light / dark: saved choice, otherwise the device setting */(function(){var t;try{t=localStorage.getItem('infa-theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>/* light / dark: saved choice, otherwise dark */(function(){var t;try{t=localStorage.getItem('infa-theme');}catch(e){}if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 /* ---------- page themes: each section page tints the shared accent ---------- */
 .theme-investors .ph{--ph-tint:rgba(12,22,44,.78);--ph-glow:42}
@@ -497,11 +497,22 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
   }
   function toLoop(){ introDone=true; if(switched||!loopReady) return; switched=true; loop.currentTime=0; var p=loop.play();
     function hide(){ intro.style.opacity='0'; } loop.addEventListener('playing',hide,{once:true}); if(p&&p.catch) p.catch(hide); }
-  intro.addEventListener('ended',toLoop); intro.addEventListener('error',toLoop);
+  intro.addEventListener('ended',toLoop); intro.addEventListener('error',function(){ if(plain) toLoop(); else usePlain(); });
   hero.querySelector('.lh__media').addEventListener('contextmenu',function(e){ e.preventDefault(); });
   [intro,loop].forEach(function(v){ v.addEventListener('dragstart',function(e){ e.preventDefault(); }); v.removeAttribute('controls'); });
-  clip('/images/infa/lab/v0.bin').then(function(u){ intro.src=u; var p=intro.play(); if(p&&p.catch) p.catch(toLoop); }).catch(toLoop);
-  clip('/images/infa/lab/v1.bin').then(function(u){ loop.src=u; loopReady=true; if(introDone) toLoop(); }).catch(function(){});
+  /* Safari (iPhone, iPad, Mac) and TV browsers often refuse in-memory video: if the intro has not
+     started within a few seconds, switch both clips to the plain files */
+  var plain=false, started=false;
+  intro.addEventListener('playing',function(){ started=true; },{once:true});
+  function usePlain(){ if(plain||started) return; plain=true;
+    intro.src='/images/infa/lab/v0.mp4'; loop.src='/images/infa/lab/v1.mp4'; loopReady=true;
+    intro.load(); loop.load(); var p=intro.play(); if(p&&p.catch) p.catch(function(){ intro.style.opacity='0'; loop.play(); }); }
+  var webkit=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)||/Web0S|webOS|SmartTV|Tizen|NetCast/i.test(navigator.userAgent);
+  if(webkit){ usePlain(); } else {
+    setTimeout(usePlain,4000);
+    clip('/images/infa/lab/v0.bin').then(function(u){ if(plain) return; intro.src=u; var p=intro.play(); if(p&&p.catch) p.catch(usePlain); }).catch(usePlain);
+    clip('/images/infa/lab/v1.bin').then(function(u){ if(plain) return; loop.src=u; loopReady=true; if(introDone) toLoop(); }).catch(function(){});
+  }
 })();
 </script>
 <footer class="site-foot"><div class="site-foot__in">

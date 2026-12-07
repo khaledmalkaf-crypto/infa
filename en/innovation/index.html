@@ -139,7 +139,7 @@ html .site-head nav a.is-here{box-shadow:inset 0 -2px 0 #3d6df2}
   html[data-theme=dark] .site-head nav a.site-head__inv{background:transparent}}
 @media(max-width:860px){.site-head__tools{margin-inline-start:auto}.site-head__menu{margin-inline-start:0!important;order:3}.site-head nav{order:4}}
 </style>
-<script>/* light / dark: saved choice, otherwise the device setting */(function(){var t;try{t=localStorage.getItem('infa-theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>/* light / dark: saved choice, otherwise dark */(function(){var t;try{t=localStorage.getItem('infa-theme');}catch(e){}if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 /* ---------- page themes: each section page tints the shared accent ---------- */
 .theme-investors .ph{--ph-tint:rgba(12,22,44,.78);--ph-glow:42}
