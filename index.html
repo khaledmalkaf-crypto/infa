@@ -181,16 +181,57 @@ body.theme-academy .infa{--amber:#1fa37a;--amber-soft:#e1f4ec}
 var p=location.pathname;[].forEach.call(h.querySelectorAll('nav a'),function(a){var u=a.getAttribute('href');if(u.length>1&&u.slice(-1)==='/'&&p.indexOf(u)===0)a.classList.add('is-here');
 a.addEventListener('click',function(){h.classList.remove('is-open');b.setAttribute('aria-expanded','false');});});
 b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
-<main><div class="infa"><section class="ph ph--home ph--portrait" data-img="/images/infa/hero-loop-poster.webp" data-fx="0.33" data-fy="0.3" data-video="/images/infa/hero-loop">
-  <canvas class="ph__pbg" aria-hidden="true"></canvas><div class="ph__tone"></div>
-  <div class="ph__shade"></div><canvas class="ph__pfx" aria-hidden="true"></canvas><div class="ph__grain"></div>
-  <div class="infa-wrap ph__in">
-    <span class="infa-eyebrow">معمل مصنع الابتكار · الرياض</span>
-    <h1>نحوّل <em>فكرتك</em><br>إلى منتج حقيقي</h1>
-    <p class="ph__lead">فريق كبير من المبرمجين والمهندسين والمصممين، ومعه شبكة من أصحاب الخبرة: من أول رسمة على الورق لين تمسك منتجك بيدك.</p>
-    <div class="ph__ctas"><a class="infa-btn infa-btn--amber" href="#infa-windows">اكتشف أقسامنا <i>←</i></a><a class="infa-btn infa-btn--ghost" href="#infa-book">احجز موعد</a></div>
+<main><div class="infa"><style>
+/* home hero from INFA-hero.zip: a window into the lab as the robots wake.
+   Intro clip plays once, then the robots loop; navy grade, soft focus, grain, faint digit grid. */
+.lh{--ink:#060d22;position:relative;height:min(88svh,55.8vw);min-height:440px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--ink);color:#fff}
+.lh__media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.lh__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .2s;filter:saturate(.6) contrast(1.12) brightness(.76) blur(.6px)}
+.lh__tint{position:absolute;inset:0;background:linear-gradient(160deg,#2457c4 0%,#0f3180 45%,#071a48 100%);mix-blend-mode:color;opacity:.6;pointer-events:none}
+.lh__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,46,.35),rgba(6,16,46,.1) 40%,rgba(4,10,30,.35));mix-blend-mode:multiply;pointer-events:none}
+.lh__chars{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.7;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 34% 48% at 50% 48%,#000 0%,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:radial-gradient(ellipse 34% 48% at 50% 48%,#000 0%,rgba(0,0,0,.35) 60%,transparent 100%)}
+.lh__grain{position:absolute;inset:-50%;opacity:.13;mix-blend-mode:overlay;pointer-events:none;animation:lhGr 1s steps(4) infinite;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes lhGr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.lh__media::after{content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 62% 78% at 52% 46%,rgba(4,10,30,0) 35%,rgba(4,10,30,.72) 100%),
+  linear-gradient(to right,rgba(4,10,30,.85) 0%,rgba(4,10,30,.45) 22%,rgba(4,10,30,0) 36%),
+  linear-gradient(to top,var(--ink) 0%,rgba(4,10,30,0) 20%)}
+.lh__copy{padding:0 0 0 max(3vw,20px);width:min(360px,24vw);box-sizing:content-box}
+.lh h1{font-size:clamp(28px,2.6vw,42px);line-height:1.15;margin:0 0 16px;font-weight:700;text-wrap:balance;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.lh h1 em{font-style:normal;color:#9fb8e8;font-weight:400}
+.lh__copy p{margin:0 0 28px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.lh__btns{display:flex;gap:12px;flex-wrap:wrap}
+.lh__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
+.lh__btn:active{transform:scale(.96)}
+.lh__btn--p{background:#fff;color:#06102a}.lh__btn--p:hover{background:#dfe8ff}
+.lh__btn--s{border:1.5px solid rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}.lh__btn--s:hover{background:rgba(255,255,255,.16)}
+@media(max-width:1200px){
+ .lh{display:block;height:auto;min-height:0}
+ .lh__media{position:relative;inset:auto;aspect-ratio:1376/768;z-index:0}
+ .lh__media::after{background:radial-gradient(ellipse 70% 80% at 50% 45%,rgba(4,10,30,0) 40%,rgba(4,10,30,.5) 100%),linear-gradient(to top,var(--ink) 0%,rgba(4,10,30,0) 24%)}
+ .lh__copy{padding:8px 20px 44px;width:auto;max-width:640px}
+}
+</style>
+<section class="lh">
+  <div class="lh__media">
+    <video class="lh__loop" muted loop playsinline preload="auto"><source src="/images/infa/infa-robots-loop.mp4" type="video/mp4"></video>
+    <video class="lh__intro" autoplay muted playsinline preload="auto" poster="/images/infa/infa-intro-poster.jpg"><source src="/images/infa/infa-intro.mp4" type="video/mp4"></video>
+    <div class="lh__shade"></div><div class="lh__tint"></div>
+    <canvas class="lh__chars" aria-hidden="true"></canvas>
+    <div class="lh__grain"></div>
   </div>
-</section><section class="infa-sec win" id="infa-windows"><div class="infa-wrap">
+  <div class="lh__copy">
+    <h1>نحوّل <em>فكرتك</em> إلى منتج حقيقي</h1>
+    <p>فريق من المبرمجين والمهندسين والمصممين، معهم شبكة من أصحاب الخبرة. من أول رسمة على الورق لين تمسك منتجك بيدك.</p>
+    <div class="lh__btns">
+      <a class="lh__btn lh__btn--p" href="#infa-windows">اكتشف أقسامنا</a>
+      <a class="lh__btn lh__btn--s" href="#infa-book">احجز موعد</a>
+    </div>
+  </div>
+</section>
+<section class="infa-sec win" id="infa-windows"><div class="infa-wrap">
   <div class="infa-head infa-head--center"><span class="infa-eyebrow">اختر وجهتك</span>
     <h2 class="infa-title">وش تبي تسوي اليوم؟</h2>
     <p class="infa-lead">كل قسم له صفحته: ادخل على اللي يهمك.</p></div>
@@ -342,116 +383,26 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
 (function(){var m={"infa-services": "/innovation/", "infa-paths": "/innovation/", "infa-experts": "/innovation/", "infa-faq": "/innovation/", "infa-lab": "/innovation/", "infa-ip": "/investors/", "infa-investors": "/investors/", "infa-ksa": "/investors/", "infa-book": "/"},h=location.hash.slice(1);if(h&&!document.getElementById(h)&&m[h]&&m[h]!=='/'){location.replace(m[h]+'#'+h);}})();
 </script>
 <script>
-/* INFA home hero: a blurred person who moves slowly by himself (like a looping clip),
-   and a rainbow light that follows the mouse / finger / phone tilt and shows him as digits. */
 (function(){
-  var hero=document.querySelector('.ph--portrait'); if(!hero) return;
-  var CH="1742356980";
-  var bgc=hero.querySelector('.ph__pbg'), bx=bgc.getContext('2d');
-  var fxc=hero.querySelector('.ph__pfx'), fx=fxc.getContext('2d');
-  var off=document.createElement('canvas'), ox=off.getContext('2d',{willReadFrequently:true});
-  var glow=document.createElement('canvas'), gx=glow.getContext('2d');
-  var vidSrc=hero.getAttribute('data-video'), src=null, ready=false;
-  var face={x:parseFloat(hero.getAttribute('data-fx')||.5), y:parseFloat(hero.getAttribute('data-fy')||.3)};
-  var W=0,H=0,cell=10,cols=0,rows=0,lum=null,run=true,raf=0,lastInput=-1e9;
-  var p={x:.3,y:.4,tx:.3,ty:.4}, q={x:.3,y:.5};
-  var who={x:W<720?.5:.3, y:.35}; /* where the person's head is, set by place() */
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function layout(){
-    var d=Math.min(2,window.devicePixelRatio||1); W=hero.clientWidth; H=hero.clientHeight;
-    fxc.width=W*d; fxc.height=H*d; fxc.style.width=W+'px'; fxc.style.height=H+'px'; fx.setTransform(d,0,0,d,0,0);
-    bgc.width=Math.ceil((W+80)/4); bgc.height=Math.ceil((H+80)/4);
-    cell=W<640?8:10; cols=Math.ceil(W/cell); rows=Math.ceil(H/cell);
-    off.width=cols; off.height=rows; glow.width=cols; glow.height=rows; lum=new Float32Array(cols*rows);
-  }
-  /* where the face sits on screen, and the slow "alive" motion: breathing, a small head turn, a soft sway */
-  function place(c,w,h,pad,t){
-    /* pad: extra CSS px around the hero this canvas covers; k: canvas units per CSS px */
-    var iw=src.videoWidth||src.naturalWidth, ih=src.videoHeight||src.naturalHeight; if(!iw||!W) return false;
-    var narrow=W<720, k=w/(W+2*pad);
-    if(vidSrc){ /* the whole clip as it is: fill the hero, no zoom on the face, no vignette */
-      var S=Math.max(W/iw,H/ih), vw=iw*S, vh=ih*S;
-      var x0=narrow? Math.min(0,Math.max(W-vw, W*.5-face.x*vw)) : 0, y0=(H-vh)/2;
-      who.x=(x0+face.x*vw)/W; who.y=(y0+face.y*vh)/H;
-      c.drawImage(src,(x0+pad)*k,(y0+pad)*k,vw*k,vh*k); return true; }
-    var s=Math.max(W/iw,H/ih)*(narrow?.95:.82)*k;
-    var fxp=((narrow?.5:.3)*W+pad)*k, fyp=((narrow?.28:.36)*H+pad)*k;
-    var a=0,sc=1,dx=0,dy=0;
-    if(!vidSrc){ var T=t/1000;
-      sc=1+.022*Math.sin(T*.95)+.008*Math.sin(T*2.1);
-      a=(.9*Math.sin(T*.62)+.35*Math.sin(T*1.3+1))*Math.PI/180;
-      dx=W*k*.012*Math.sin(T*.45+.5); dy=H*k*.01*Math.sin(T*.95+1.2); }
-    var neck=H*k*.18;
-    c.save(); c.translate(fxp+dx, fyp+dy+neck); c.rotate(a); c.scale(sc,sc); c.translate(0,-neck);
-    c.drawImage(src, -face.x*iw*s, -face.y*ih*s, iw*s, ih*s); c.restore();
-    /* keep the person, fade the busy room behind him into the dark */
-    var g=c.createRadialGradient(fxp+dx, fyp+dy+H*k*.12, H*k*.12, fxp+dx, fyp+dy+H*k*.18, H*k*(narrow?.62:.72));
-    var vv=vidSrc?.6:1; g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.55,'rgba(0,0,0,'+(.35*vv)+')'); g.addColorStop(1,'rgba(0,0,0,'+(.92*vv)+')');
-    c.fillStyle=g; c.fillRect(0,0,w,h); return true;
-  }
-  var soft=document.createElement('canvas'), sx=soft.getContext('2d');
-  function sample(t){
-    var sw=Math.max(8,Math.round(cols/4)), sh=Math.max(6,Math.round(rows/4));
-    if(soft.width!==sw){ soft.width=sw; soft.height=sh; }
-    sx.fillStyle='#000'; sx.fillRect(0,0,sw,sh); if(!place(sx,sw,sh,0,t)) return;
-    ox.imageSmoothingEnabled=true; ox.drawImage(soft,0,0,cols,rows);
-    var d=ox.getImageData(0,0,cols,rows).data;
-    for(var i=0;i<cols*rows;i++) lum[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
-  }
-  function hueAt(dx,dy,R,t){ return (75+dy/R*-120+dx/R*35+Math.sin(t*.0003)*20+360)%360; }
-  function frame(t){
-    raf=0; if(!run||!ready) return;
-    var idle=true; /* the light moves on its own, all the time */
-    if(idle){ /* the light travels over the whole figure: head, neck, shoulders and back up */
-      var cx=vidSrc?who.x:(W<720?.5:.3), cy=vidSrc?who.y+.18:(W<720?.3:.4);
-      p.tx=cx+.12*Math.sin(t*.00042)+.05*Math.sin(t*.0011); p.ty=cy+.2*Math.sin(t*.00031+1)+.04*Math.sin(t*.0009); }
-    p.x+=(p.tx-p.x)*.08; p.y+=(p.ty-p.y)*.08; q.x+=(p.x-q.x)*.025; q.y+=(p.y-q.y)*.025;
-    window.INFA_POINTER={x:p.x,y:p.y,active:!idle};
-    bx.fillStyle='#000'; bx.fillRect(0,0,bgc.width,bgc.height); place(bx,bgc.width,bgc.height,40,t);
-    sample(t); draw(t);
-    raf=requestAnimationFrame(frame);
-  }
-  function spot(px,py,R,amp,t){
-    /* coloured light, only where the person is (masked by brightness) */
-    var img=gx.getImageData(0,0,cols,rows), g=img.data;
-    var c0=Math.max(0,Math.floor((px-R)/cell)), c1=Math.min(cols-1,Math.ceil((px+R)/cell));
-    var r0=Math.max(0,Math.floor((py-R)/cell)), r1=Math.min(rows-1,Math.ceil((py+R)/cell));
-    for(var r=r0;r<=r1;r++) for(var c=c0;c<=c1;c++){
-      var dx=c*cell+cell/2-px, dy=r*cell+cell/2-py, dist=Math.sqrt(dx*dx+dy*dy); if(dist>R) continue;
-      var f=1-dist/R; f=f*f*(3-2*f); var l=lum[r*cols+c], a=Math.min(1,f*(.25+l*1.4))*amp;
-      var h=hueAt(dx,dy,R,t)/60, x=1-Math.abs(h%2-1), rgb=h<1?[1,x,0]:h<2?[x,1,0]:h<3?[0,1,x]:h<4?[0,x,1]:h<5?[x,0,1]:[1,0,x];
-      var i=(r*cols+c)*4; g[i]=Math.min(255,g[i]+rgb[0]*255*a); g[i+1]=Math.min(255,g[i+1]+rgb[1]*255*a); g[i+2]=Math.min(255,g[i+2]+rgb[2]*255*a); g[i+3]=255;
-    }
-    gx.putImageData(img,0,0);
-  }
-  function draw(t){
-    fx.clearRect(0,0,W,H);
-    var R=Math.max(150,Math.min(W,H)*.34), px=p.x*W, py=p.y*H;
-    gx.fillStyle='#000'; gx.fillRect(0,0,cols,rows);
-    spot(q.x*W,q.y*H,R*.7,.45,t); spot(px,py,R,.85,t);
-    fx.imageSmoothingEnabled=true; fx.globalAlpha=.9; fx.drawImage(glow,0,0,cols*cell,rows*cell); fx.globalAlpha=1;
-    fx.font='600 '+(cell+1)+'px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'; fx.textAlign='center'; fx.textBaseline='middle';
-    var tick=(t/130)|0;
-    var c0=Math.max(0,Math.floor((px-R)/cell)), c1=Math.min(cols-1,Math.ceil((px+R)/cell));
-    var r0=Math.max(0,Math.floor((py-R)/cell)), r1=Math.min(rows-1,Math.ceil((py+R)/cell));
-    for(var r=r0;r<=r1;r++) for(var c=c0;c<=c1;c++){
-      var x=c*cell+cell/2, y=r*cell+cell/2, dx=x-px, dy=y-py, dist=Math.sqrt(dx*dx+dy*dy); if(dist>R*.92) continue;
-      var l=lum[r*cols+c]; if(l<.2) continue;
-      var f=1-dist/(R*.92); f=f*f*(3-2*f);
-      var k=Math.min(CH.length-1,Math.floor(l*CH.length));
-      if((((c*73856093)^(r*19349663)^tick)>>>0)%5===0) k=(k+1+tick%3)%CH.length;
-      fx.fillStyle='hsla('+hueAt(dx,dy,R,t)+',85%,'+(72+l*22)+'%,'+Math.min(1,f*(l*1.5))+')';
-      fx.fillText(CH[k],x,y);
-    }
-  }
-  function kick(){ if(!raf&&run&&ready) raf=requestAnimationFrame(frame); }
-  function go(){ ready=true; layout(); kick(); }
-  if(vidSrc){ src=document.createElement('video'); src.muted=true; src.loop=true; src.playsInline=true; src.setAttribute('playsinline',''); src.preload='auto';
-    src.src=vidSrc+(src.canPlayType('video/webm; codecs="vp8"')?'.webm':'.mp4'); src.addEventListener('loadeddata',function(){ src.play().catch(function(){}); go(); }); }
-  else { src=new Image(); src.onload=go; src.src=hero.getAttribute('data-img'); }
-  addEventListener('resize',function(){ if(ready){ layout(); kick(); } });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ run=es[0].isIntersecting; if(src.play&&src.pause){ run?src.play().catch(function(){}):src.pause(); } kick(); }).observe(hero); }
+  var hero=document.querySelector('.lh'); if(!hero) return;
+  var intro=hero.querySelector('.lh__intro'), loop=hero.querySelector('.lh__loop'), switched=false;
+  function toLoop(){ if(switched) return; switched=true; loop.currentTime=0; var p=loop.play();
+    function hide(){ intro.style.opacity='0'; } loop.addEventListener('playing',hide,{once:true}); if(p&&p.catch) p.catch(hide); }
+  intro.addEventListener('ended',toLoop); intro.addEventListener('error',toLoop);
+  /* faint flickering digit grid, like a screen coming alive (digits only; always moving) */
+  var cv=hero.querySelector('.lh__chars'), cx=cv.getContext('2d'), cells=[], cols=0, rows=0, step=11, G='0123456789';
+  function draw(){ var r=cv.getBoundingClientRect(); cx.clearRect(0,0,r.width,r.height);
+    cx.font='9px ui-monospace,Menlo,monospace'; cx.fillStyle='#fff';
+    for(var i=0;i<cells.length;i++){ var v=cells[i]; if(v<.55) continue; cx.globalAlpha=(v-.55)*2;
+      cx.fillText(G[(i*7+(v*100|0))%G.length],(i%cols)*step,((i/cols)|0)*step+9); }
+    cx.globalAlpha=1; }
+  function size(){ var r=cv.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); cx.setTransform(d,0,0,d,0,0);
+    cols=Math.ceil(r.width/step); rows=Math.ceil(r.height/step); cells=[]; for(var i=0;i<cols*rows;i++) cells.push(Math.random()); draw(); }
+  function tick(){ for(var n=0;n<cells.length*.04;n++) cells[(Math.random()*cells.length)|0]=Math.random(); draw(); }
+  if('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else { size(); addEventListener('resize',size); }
+  setInterval(tick,140);
+  var p=intro.play(); if(p&&p.catch) p.catch(toLoop);
 })();
 </script>
 <footer class="site-foot"><div class="site-foot__in">
