@@ -79,9 +79,26 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
 @media(max-width:860px){.infa-ip .infa-promise{grid-template-columns:1fr}}
 </style>
 <style>
+/* ---------- INFA Lab theme: one palette on every page (the navy of the home hero + one blue accent) ---------- */
+:root{--lab-ink:#0a1430;--lab-blue:#3d6df2;--lab-blue-d:#2447b8;--lab-blue-soft:#e8eefc;--lab-sky:#9fb8e8;--lab-paper:#f3f5fa;--lab-line:#dde3ef}
+html body{background:var(--lab-paper)}
+html .infa{--ink:#0a1430;--ink-2:#27314d;--mute:#5c6680;--line:#dde3ef;--paper:#f3f5fa;--card:#fff;--amber:#3d6df2;--amber-soft:#e8eefc}
+html .infa .infa-btn--amber{color:#fff;box-shadow:0 10px 30px -12px rgba(61,109,242,.65)}
+html .infa .infa-price,html .infa .infa-field em,html .infa .infa-article a,html .st-card__col,html .st-badge.is-made{color:var(--lab-blue-d)}
+html .infa .infa-experts__free{color:#1c2c5e!important}
+html .infa .infa-sec--ink .infa-lead{color:#aab4cc}
+html .site-head{background:rgba(243,245,250,.86);border-bottom-color:rgba(10,20,48,.08)}
+html .site-head nav a{color:var(--lab-ink)}
+html .site-head__cta{background:var(--lab-ink)}
+html .site-head__inv{color:var(--lab-blue-d)!important;box-shadow:inset 0 0 0 1.5px var(--lab-blue);background:var(--lab-blue-soft)}
+html .site-head__inv:hover{background:var(--lab-blue);color:#fff!important}
+html .site-head__menu{background:var(--lab-ink)}
+html .site-foot{background:var(--lab-ink);color:#aab4cc}
+html .site-foot a{color:#aab4cc}html .site-foot a:hover{color:var(--lab-sky)}
+html .site-foot__copy{border-top-color:#1d2a52}
+</style>
+<style>
 /* ---------- page themes: each section page tints the shared accent ---------- */
-body.theme-investors .infa{--amber:#c9a24d;--amber-soft:#f6efdd}
-body.theme-academy .infa{--amber:#1fa37a;--amber-soft:#e1f4ec}
 .theme-investors .ph{--ph-tint:rgba(12,22,44,.78);--ph-glow:42}
 .theme-academy .ph{--ph-tint:rgba(6,38,30,.74);--ph-glow:160}
 .theme-innovation .ph{--ph-tint:rgba(20,16,10,.72);--ph-glow:30}
@@ -163,6 +180,23 @@ body.theme-academy .infa{--amber:#1fa37a;--amber-soft:#e1f4ec}
 @media(max-width:980px){.ac-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.win__grid,.ac-grid,.ac-steps{grid-template-columns:1fr}.win__card{min-height:280px}.ph{min-height:auto}.ph__hint{display:none}}
 @media(prefers-reduced-motion:reduce){.win__card{transform:none!important}}
+/* ---------- one look for every hero: navy grade, grain and the digit grid (same as the home hero) ---------- */
+.ph{background:#060d22}
+.ph .ph__bg{inset:0;transform:none;filter:grayscale(1) contrast(1.12) brightness(.72) blur(.6px)}
+.ph__tint{position:absolute;inset:0;z-index:-2;pointer-events:none;mix-blend-mode:color;opacity:.6;background:linear-gradient(160deg,#2457c4 0%,#0f3180 45%,#071a48 100%)}
+.ph .ph__shade{z-index:-2;background:linear-gradient(270deg,rgba(4,10,30,.88) 0%,rgba(4,10,30,.55) 34%,rgba(4,10,30,.12) 62%),linear-gradient(to top,rgba(6,13,34,.75) 0%,rgba(4,10,30,0) 30%)}
+.ph__chars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:overlay;opacity:.88;
+  -webkit-mask-image:radial-gradient(ellipse 38% 52% at 32% 48%,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%);mask-image:radial-gradient(ellipse 38% 52% at 32% 48%,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%)}
+.ph__grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;animation:lhGr 1s steps(4) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes lhGr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.ph .ph__grid,.ph .ph__fx{display:none}
+.ph h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#9fb8e8;-webkit-text-fill-color:#9fb8e8}
+html .infa .ph .infa-btn--amber{background:#fff;color:#06102a;box-shadow:none}html .infa .ph .infa-btn--amber:hover{background:#dfe8ff}
+@media(max-width:720px){.ph .ph__shade{background:linear-gradient(0deg,rgba(4,10,30,.92) 0%,rgba(4,10,30,.6) 55%,rgba(4,10,30,.25) 100%)}
+  .ph__chars{-webkit-mask-image:radial-gradient(ellipse 60% 40% at 50% 35%,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%);mask-image:radial-gradient(ellipse 60% 40% at 50% 35%,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%)}}
+.win__card::before{background:linear-gradient(0deg,rgba(6,12,34,.92) 0%,rgba(6,12,34,.4) 55%,rgba(6,12,34,.05) 100%)}
+.win__card.theme-innovation,.win__card.theme-investors,.win__card.theme-academy,.win__card.theme-store{--h:222}
 </style>
 </head>
 <body class="theme-home">
@@ -221,7 +255,7 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
     <video class="lh__loop" muted loop playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false"><source src="/images/infa/infa-robots-loop.mp4" type="video/mp4"></video>
     <video class="lh__intro" autoplay muted playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false" poster="/images/infa/infa-intro-poster.jpg"><source src="/images/infa/infa-intro.mp4" type="video/mp4"></video>
     <div class="lh__shade"></div><div class="lh__tint"></div>
-    <canvas class="lh__chars" aria-hidden="true"></canvas>
+    <canvas class="lh__chars js-digits" aria-hidden="true"></canvas>
     <div class="lh__grain"></div>
   </div>
   <div class="lh__copy">
@@ -394,19 +428,6 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
   /* the clips are INFA's own: no save menu, no drag */
   hero.querySelector('.lh__media').addEventListener('contextmenu',function(e){ e.preventDefault(); });
   [intro,loop].forEach(function(v){ v.addEventListener('dragstart',function(e){ e.preventDefault(); }); v.removeAttribute('controls'); });
-  /* faint flickering digit grid, like a screen coming alive (digits only; always moving) */
-  var cv=hero.querySelector('.lh__chars'), cx=cv.getContext('2d'), cells=[], cols=0, rows=0, step=11, G='0123456789';
-  function draw(){ var r=cv.getBoundingClientRect(); cx.clearRect(0,0,r.width,r.height);
-    cx.font='9px ui-monospace,Menlo,monospace'; cx.fillStyle='#fff';
-    for(var i=0;i<cells.length;i++){ var v=cells[i]; if(v<.5) continue; cx.globalAlpha=Math.min(1,(v-.5)*2.1);
-      cx.fillText(G[(i*7+(v*100|0))%G.length],(i%cols)*step,((i/cols)|0)*step+9); }
-    cx.globalAlpha=1; }
-  function size(){ var r=cv.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
-    cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); cx.setTransform(d,0,0,d,0,0);
-    cols=Math.ceil(r.width/step); rows=Math.ceil(r.height/step); cells=[]; for(var i=0;i<cols*rows;i++) cells.push(Math.random()); draw(); }
-  function tick(){ for(var n=0;n<cells.length*.04;n++) cells[(Math.random()*cells.length)|0]=Math.random(); draw(); }
-  if('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else { size(); addEventListener('resize',size); }
-  setInterval(tick,140);
   var p=intro.play(); if(p&&p.catch) p.catch(toLoop);
 })();
 </script>
@@ -706,6 +727,25 @@ if (document.readyState === 'loading') {
       c.style.setProperty('--mx',(x*100)+'%'); c.style.setProperty('--my',(y*100)+'%');
       if(e.pointerType==='mouse'){ c.style.setProperty('--ry',((x-.5)*-6)+'deg'); c.style.setProperty('--rx',((y-.5)*6)+'deg'); } });
     c.addEventListener('pointerleave',function(){ c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); });
+  });
+})();
+</script>
+<script>
+/* faint flickering digit grid over every hero, like a screen coming alive (digits only; always moving) */
+(function(){
+  [].forEach.call(document.querySelectorAll('canvas.js-digits'),function(cv){
+    var cx=cv.getContext('2d'), cells=[], cols=0, rows=0, step=11, G='0123456789';
+    function draw(){ var r=cv.getBoundingClientRect(); cx.clearRect(0,0,r.width,r.height);
+      cx.font='9px ui-monospace,Menlo,monospace'; cx.fillStyle='#fff';
+      for(var i=0;i<cells.length;i++){ var v=cells[i]; if(v<.5) continue; cx.globalAlpha=Math.min(1,(v-.5)*2.1);
+        cx.fillText(G[(i*7+(v*100|0))%G.length],(i%cols)*step,((i/cols)|0)*step+9); }
+      cx.globalAlpha=1; }
+    function size(){ var r=cv.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+      cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); cx.setTransform(d,0,0,d,0,0);
+      cols=Math.ceil(r.width/step); rows=Math.ceil(r.height/step); cells=[]; for(var i=0;i<cols*rows;i++) cells.push(Math.random()); draw(); }
+    function tick(){ for(var n=0;n<cells.length*.04;n++) cells[(Math.random()*cells.length)|0]=Math.random(); draw(); }
+    if('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else { size(); addEventListener('resize',size); }
+    setInterval(tick,140);
   });
 })();
 </script>
