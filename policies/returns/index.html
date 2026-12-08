@@ -416,27 +416,60 @@ body:JSON.stringify({p_path:p,p_ref:r,p_utm:s.slice(0,60),p_device:m,p_lang:(nav
   if('serviceWorker' in navigator) window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
   var app=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(app){ document.documentElement.classList.add('is-app'); return; }
-  var EN=document.documentElement.lang==='en', ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!window.MSStream, mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  var L=EN?{t:'Get the INFA Lab app',s:'Faster, full-screen, always up to date.',b:'Install',x:'Close',ih:'Install on iPhone',i1:'Tap the Share button',i2:'Choose «Add to Home Screen»',i3:'Tap «Add». The app icon appears on your screen.',gh:'Install the app',g1:'Open your browser menu (⋮)',g2:'Choose «Install app» or «Add to Home screen»',ok:'Got it'}
-         :{t:'حمّل تطبيق معمل مصنع الابتكار',s:'أسرع، بشاشة كاملة، ويتحدث لحاله.',b:'تثبيت',x:'إغلاق',ih:'التثبيت على الآيفون',i1:'اضغط زر المشاركة',i2:'اختر «إضافة إلى الشاشة الرئيسية»',i3:'اضغط «إضافة»، ويطلع لك أيقونة التطبيق على الشاشة.',gh:'تثبيت التطبيق',g1:'افتح قائمة المتصفح (⋮)',g2:'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»',ok:'تمام'};
-  var deferred=null;
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
-  function steps(){
-    var share='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
+  var ua=navigator.userAgent, EN=document.documentElement.lang==='en';
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), android=/Android/i.test(ua), mobile=ios||android;
+  var inApp=/; wv\)|FBAN|FBAV|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|Line\/|Twitter|LinkedInApp|GSA\//i.test(ua);   // browsers inside other apps can't install
+  var samsung=/SamsungBrowser/i.test(ua), iosOther=ios&&/CriOS|FxiOS|EdgiOS/i.test(ua);
+  var L=EN?{t:'Get the INFA Lab app',s:'Faster, full-screen, always up to date.',b:'Install',x:'Close',ok:'Got it',wait:'Getting the app ready…',now:'Install now',
+            ih:'Install on iPhone',i1:'Tap the Share button',i1b:'at the bottom of Safari',i2:'Scroll and tap «Add to Home Screen»',i3:'Tap «Add» at the top. Done!',
+            ic:'Open this page in Safari to install the app (iPhone allows it from Safari only).',copy:'Copy the link',copied:'Link copied. Paste it in Safari.',
+            ah:'Install the app',chrome:'Open in Chrome and install',app1:'This page is open inside another app, which can\'t install apps.',
+            s1:'Tap the menu ☰ at the bottom',s2:'Tap «Add page to» then «Home screen»',g1:'Tap the menu ⋮ at the top',g2:'Tap «Install app» or «Add to Home screen»',had:'Already installed? You\'ll find it with your apps.'}
+         :{t:'حمّل تطبيق معمل مصنع الابتكار',s:'أسرع، بشاشة كاملة، ويتحدث لحاله.',b:'تثبيت',x:'إغلاق',ok:'تمام',wait:'جاري تجهيز التطبيق…',now:'ثبّت الحين',
+            ih:'التثبيت على الآيفون',i1:'اضغط زر المشاركة',i1b:'تحت في سفاري',i2:'انزل واضغط «إضافة إلى الشاشة الرئيسية»',i3:'اضغط «إضافة» فوق. خلاص!',
+            ic:'افتح هالصفحة في سفاري عشان تثبّت التطبيق (الآيفون يسمح بالتثبيت من سفاري بس).',copy:'انسخ الرابط',copied:'انسخ الرابط، الصقه في سفاري.',
+            ah:'تثبيت التطبيق',chrome:'افتح في كروم وثبّت',app1:'الصفحة مفتوحة داخل تطبيق ثاني (واتساب أو تيك توك أو غيره)، وهذا ما يسمح بالتثبيت.',
+            s1:'اضغط القائمة ☰ تحت',s2:'اختر «إضافة الصفحة إلى» ثم «الشاشة الرئيسية»',g1:'اضغط القائمة ⋮ فوق',g2:'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»',had:'ثبّته قبل؟ تلقاه مع تطبيقاتك.'};
+  var deferred=null, waiting=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; if(waiting) waiting(); });
+  window.addEventListener('appinstalled',function(){ hide(); });
+  var share='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
+  function sheet(inner){
     var m=document.createElement('div'); m.className='app-sheet';
-    m.innerHTML='<div class="app-sheet__box" role="dialog" aria-modal="true"><img src="/icon-192.png" alt=""><b>'+(ios?L.ih:L.gh)+'</b><ol>'+(ios?'<li>'+L.i1+' '+share+'</li><li>'+L.i2+'</li><li>'+L.i3+'</li>':'<li>'+L.g1+'</li><li>'+L.g2+'</li>')+'</ol><button type="button">'+L.ok+'</button></div>';
-    m.addEventListener('click',function(e){ if(e.target===m||e.target.tagName==='BUTTON') m.remove(); }); document.body.appendChild(m);
+    m.innerHTML='<div class="app-sheet__box" role="dialog" aria-modal="true"><img src="/icon-192.png" alt="">'+inner+'<button type="button" class="app-sheet__ok">'+L.ok+'</button></div>';
+    m.addEventListener('click',function(e){ if(e.target===m||e.target.classList.contains('app-sheet__ok')) m.remove(); }); document.body.appendChild(m); return m;
   }
-  function install(){ if(deferred){ deferred.prompt(); deferred.userChoice.finally(function(){ deferred=null; hide(); }); } else steps(); }
+  function chromeLink(){ return 'intent://'+location.host+location.pathname+'?install=1#Intent;scheme=https;package=com.android.chrome;end'; }
+  function prompt(){ var d=deferred; deferred=null; d.prompt(); d.userChoice.then(function(c){ if(c&&c.outcome==='accepted') hide(); }).catch(function(){}); }
+  function install(){
+    if(deferred) return prompt();
+    if(ios){
+      if(iosOther||inApp){ var m=sheet('<b>'+L.ih+'</b><p>'+L.ic+'</p><button type="button" class="app-sheet__go">'+L.copy+'</button>');
+        m.querySelector('.app-sheet__go').onclick=function(){ var u=location.origin+location.pathname+'?install=1'; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ this.textContent=L.copied; }.bind(this),function(){ window.prompt('',u); }); }; return; }
+      return sheet('<b>'+L.ih+'</b><ol><li>'+L.i1+' '+share+' <small>'+L.i1b+'</small></li><li>'+L.i2+'</li><li>'+L.i3+'</li></ol>');
+    }
+    if(android&&inApp) return sheet('<b>'+L.ah+'</b><p>'+L.app1+'</p><a class="app-sheet__go" href="'+chromeLink()+'">'+L.chrome+'</a>');
+    if(samsung) return sheet('<b>'+L.ah+'</b><ol><li>'+L.s1+'</li><li>'+L.s2+'</li></ol><small>'+L.had+'</small>');
+    if('onbeforeinstallprompt' in window){   // Chrome and Edge: the app may still be getting ready, wait a moment for one-tap install
+      var m=sheet('<b>'+L.ah+'</b><p class="app-sheet__wait">'+L.wait+'</p><button type="button" class="app-sheet__go" disabled>'+L.now+'</button><div class="app-sheet__manual" hidden><ol><li>'+L.g1+'</li><li>'+L.g2+'</li></ol><small>'+L.had+'</small></div>');
+      var go=m.querySelector('.app-sheet__go'), t;
+      function ready(){ clearTimeout(t); waiting=null; m.querySelector('.app-sheet__wait').hidden=true; go.disabled=false; go.onclick=function(){ m.remove(); prompt(); }; }
+      waiting=ready; if(deferred) ready();
+      t=setTimeout(function(){ waiting=null; if(deferred) return ready(); m.querySelector('.app-sheet__wait').hidden=true; go.hidden=true; m.querySelector('.app-sheet__manual').hidden=false; },4000);
+      return;
+    }
+    sheet('<b>'+L.ah+'</b><ol><li>'+L.g1+'</li><li>'+L.g2+'</li></ol><small>'+L.had+'</small>');
+  }
   window.INFA_INSTALL=install;
   document.addEventListener('click',function(e){ var a=e.target.closest('[data-install-app]'); if(a){ e.preventDefault(); install(); } });
   var bar=null; function hide(){ if(bar){ bar.remove(); bar=null; } try{ localStorage.setItem('infa_app_bar',String(Date.now())); }catch(_){} }
   var last=0; try{ last=Number(localStorage.getItem('infa_app_bar')||0); }catch(_){}
-  if(mobile && Date.now()-last>14*864e5 && !/\/account\//.test(location.pathname)) setTimeout(function(){
+  var asked=/[?&]install=1/.test(location.search);   // came from «open in Chrome»: offer it straight away
+  if(mobile && (asked || Date.now()-last>14*864e5) && !/\/account\//.test(location.pathname)) setTimeout(function(){
     bar=document.createElement('div'); bar.className='app-bar';
     bar.innerHTML='<img src="/icon-192.png" alt=""><div><b>'+L.t+'</b><small>'+L.s+'</small></div><button type="button" class="app-bar__go">'+L.b+'</button><button type="button" class="app-bar__x" aria-label="'+L.x+'">×</button>';
     bar.querySelector('.app-bar__go').onclick=install; bar.querySelector('.app-bar__x').onclick=hide; document.body.appendChild(bar);
-  },12000);
+  },asked?1500:12000);
 })();</script>
 <style>
 .app-bar{position:fixed;inset-inline:10px;bottom:76px;z-index:70;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px;background:#0a1430;color:#fff;box-shadow:0 16px 40px -12px rgba(0,0,0,.55);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;animation:appUp .35s ease}
@@ -446,7 +479,9 @@ body:JSON.stringify({p_path:p,p_ref:r,p_utm:s.slice(0,60),p_device:m,p_lang:(nav
 .app-sheet{position:fixed;inset:0;z-index:90;background:rgba(4,10,30,.6);display:grid;place-items:end center;padding:12px}
 .app-sheet__box{width:min(420px,100%);background:#fff;color:#0a1430;border-radius:22px;padding:22px;display:grid;justify-items:center;gap:10px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;text-align:start}
 .app-sheet__box img{width:64px;border-radius:16px}.app-sheet__box b{font-size:17px}.app-sheet__box ol{margin:0;padding-inline-start:20px;line-height:2;justify-self:stretch}
-.app-sheet__box button{font:inherit;font-weight:700;background:#0a1430;color:#fff;border:0;border-radius:999px;padding:10px 28px;cursor:pointer}
+.app-sheet__box button,.app-sheet__go{font:inherit;font-weight:700;background:#0a1430;color:#fff;border:0;border-radius:999px;padding:10px 28px;cursor:pointer;text-decoration:none;display:inline-block}
+.app-sheet__go{background:#3d6df2;padding:12px 30px;font-size:16px}.app-sheet__go:disabled{opacity:.5}.app-sheet__box p{margin:0;line-height:1.8;text-align:center}
+.app-sheet__box small{color:#5c6680;text-align:center}.app-sheet__box ol li{margin-bottom:4px}.app-sheet__manual{justify-self:stretch}
 @keyframes appUp{from{transform:translateY(20px);opacity:0}}
 html.is-app .app-get{display:none!important}
 </style>
