@@ -579,7 +579,7 @@ body:JSON.stringify({p_path:p,p_ref:r,p_utm:q.get("utm_source")||"",p_device:m,p
   function norm(t){ return String(t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0600-\u06FFa-z0-9 ]/g,' '); }
   var STOP=' في من على الى عن ما هل كم وش ايش او و ان انا انت هذا هذي ابي ابغى ابغي ابغا ودي ابي عندكم عندك لو يا الله شي اللي the a an is are i you to of for and do does what how '.split(' ');
   STOP=STOP.map(norm);
-  function words(t){ return norm(t).split(/\s+/).filter(function(w){ return w.length>1 && STOP.indexOf(w)<0; }).map(function(w){ return w.length>4&&w.slice(0,2)==='ال'?w.slice(2):w; }); }
+  function words(t){ return norm(t).split(/\s+/).filter(function(w){ return w.length>1 && STOP.indexOf(w)<0; }).map(function(w){ var m=w.length>4&&w.match(/^(وال|بال|فال|كال|لل|ال)/); return m?w.slice(m[0].length):(w.length>4&&/^[وبل]/.test(w)?w.slice(1):w); }); }
   function score(q,text){ var t=norm(text), s=0; q.forEach(function(w){ if(t.indexOf(w)>-1) s+= w.length>3?2:1; }); return s; }
   function localAnswer(text){
     return kb().then(function(d){
@@ -591,7 +591,7 @@ body:JSON.stringify({p_path:p,p_ref:r,p_utm:q.get("utm_source")||"",p_device:m,p
       var faqs=(d.faq||[]).map(function(x){ return {a:'**'+x.q+'**\n'+x.a,s:score(q,x.q)*1.5}; }).filter(function(x){return x.s>1;}).sort(function(a,b){return b.s-a.s;});
       var pages=(d.pages||[]).map(function(x){ return {x:x,s:score(q,x.title+' '+x.text)*0.5}; }).filter(function(x){return x.s>1.5;}).sort(function(a,b){return b.s-a.s;});
       var out=[];
-      var top=Math.max(prods[0]?prods[0].s:0, ints[0]?ints[0].s*2:0, faqs[0]?faqs[0].s:0);
+      var top=Math.max(prods[0]?prods[0].s:0, ints[0]?ints[0].r*2:0, faqs[0]?faqs[0].s:0);
       if(!prods.length && /(منتجات|منتجاتكم|متجر|تبيعون|عندكم ايش|هديه|هدايا|products|store|shop|gift)/.test(norm(text)) && (d.products||[]).length){
         out.push((name||'')+'هذي منتجات المتجر حالياً:');
         d.products.slice(0,6).forEach(function(p){ out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability); });
@@ -600,7 +600,7 @@ body:JSON.stringify({p_path:p,p_ref:r,p_utm:q.get("utm_source")||"",p_device:m,p
         out.push((name||'')+(prods.length>1?'لقيت لك هالمنتجات:':'لقيت لك:'));
         prods.slice(0,3).forEach(function(x){ var p=x.p; out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability+(p.summary?'\n  '+p.summary:'')); });
         if(ints.length && ints[0].s>=2) out.push(ints[0].a); else out.push('تبي تطلب؟ افتح المنتج واضغط «اطلب عبر الواتساب».');
-      } else if(ints.length && ints[0].s*2>=top){
+      } else if(ints.length && ints[0].r*2>=top){
         out.push(ints[0].a);
       } else if(faqs.length){
         out.push(faqs[0].a);
