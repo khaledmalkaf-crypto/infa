@@ -220,6 +220,154 @@
   HINT.feat_en = [HINT.feat[0], "Rechargeable battery / Phone controlled", HINT.feat[2], HINT.feat[3]];
   HINT.kw_en = [HINT.kw[0], "robot, coding, kids, gift", HINT.kw[2], HINT.kw[3]];
   HINT.bio_en = [HINT.bio[0], "Who you are and what you make", HINT.bio[2], HINT.bio[3]];
+  // admin forms: the same four parts, written for the owner
+  var AH = EN ? {
+    a_brand_ar: ["r", "D Robotics (Arabic)", "the brand page can't be published.", "up to 40 characters; fix spelling if needed"],
+    a_brand_en: ["o", "D Robotics", "the English page uses the Arabic name.", "up to 40 characters"],
+    a_bio: ["o", "A short introduction to the partner", "the brand page has no description.", "50-400 characters; delete any phone numbers, accounts or links"],
+    a_maker_slug: ["r", "d-robotics", "the profile can't be published.", "lowercase English letters, digits and dashes only; becomes /store/maker/d-robotics/ and can't change after publishing"],
+    a_name_ar: ["r", "Smart coding robot (Arabic)", "the product can't be published.", "up to 60 characters; it is the page title and shows in Google"],
+    a_name_en: ["o", "Smart coding robot", "the English page shows the Arabic name.", "up to 60 characters"],
+    a_tag: ["o", "Teaches kids coding through play", "the store card shows the name only.", "one line, up to 120 characters"],
+    a_story: ["o", "How it started, how it's made, who it's for", "the page has no story.", "100-1500 characters"],
+    a_feat: ["o", "one feature per line", "the page has no features list.", "each Arabic line matches the English line in the same order"],
+    a_kw: ["o", "robot, coding, kids", "search relies on the name and description only.", "5-10 words separated by commas"],
+    a_price: ["r", "250", "the product shows without a price.", "whole riyals; the customer's price"],
+    a_how: ["r", "", "", "decides who handles orders: the partner makes it, INFA makes it, or it ships from stock"],
+    a_lead: ["o", "7", "customers see a general note without days.", "1-60; also sets the delivery date on new orders"],
+    a_stock: ["o", "10", "counted as zero.", "only for the stock option; goes down by itself with each order"],
+    a_payout: ["o", "120", "orders get no automatic partner payout.", "private; what the partner receives per piece"],
+    a_slug: ["r", "desk-lamp", "the product can't be published.", "lowercase English letters, digits and dashes; becomes /store/desk-lamp/ and can't change after publishing"],
+    a_note: ["o", "I shortened the description and removed a blurry photo", "the partner sees no reason.", "one or two lines; the partner sees it under \"My requests\"; needed with Ask for changes and Reject"],
+    a_o_product: ["r", "", "", "only products linked to partners; choosing one fills who makes it, the date and the payout"],
+    a_o_qty: ["r", "3", "", "number of pieces; stock goes down by the same number"],
+    a_o_channel: ["r", "WhatsApp", "", "where the order came from; for statistics only"],
+    a_o_fulfiller: ["r", "", "", "taken from the product; with \"partner\" the partner can move the order and you get a WhatsApp notify button"],
+    a_o_due: ["o", "", "the partner sees no date.", "today + the making days, filled in for you; the date the partner hands it to INFA"],
+    a_o_payout: ["o", "360", "no payout is recorded for the partner.", "payout per piece x quantity, filled in for you; above zero = due"],
+    a_o_customer: ["o", "Mohammed Ahmed", "", "INFA only, the partner never sees it"],
+    a_o_contact: ["o", "05XXXXXXXX", "", "INFA only"],
+    a_o_note: ["o", "Deliver to Riyadh", "", "INFA only"],
+    a_l_slug: ["r", "desk-lamp", "nothing is saved.", "the same part as in the product link /store/desk-lamp/"],
+    a_l_owner: ["r", "", "", "the partner who will see this product's numbers and orders"],
+    a_l_name: ["o", "", "lists show the link instead of a name.", "for the portal only; it doesn't change the store page"],
+    a_e_name: ["o", "", "the current name stays.", ""],
+    a_e_phone: ["o", "05XXXXXXXX", "the current mobile stays.", "10 digits; order notices go to it"],
+    a_e_email: ["o", "name@gmail.com", "the current email stays.", "changes at once without confirmation; check it is really the partner first; they sign in with the new email and the same password"]
+  } : {
+    a_brand_ar: ["r", "روبوتات د", "ما تنشأ صفحة العلامة.", "لين 40 حرف، وصحّح الإملاء إذا لزم"],
+    a_brand_en: ["o", "D Robotics", "الصفحة الإنجليزية تطلع بالاسم العربي.", "لين 40 حرف"],
+    a_bio: ["o", "تعريف قصير بالشريك", "صفحة العلامة تطلع بدون وصف.", "من 50 لين 400 حرف، وامسح أي أرقام أو حسابات أو روابط"],
+    a_maker_slug: ["r", "d-robotics", "ما ينشر الملف.", "حروف إنجليزية صغيرة وأرقام وشرطة بس، ويصير الرابط /store/maker/d-robotics/ وما يتغير بعد النشر"],
+    a_name_ar: ["r", "روبوت ذكي لتعليم البرمجة", "ما ينشر المنتج.", "لين 60 حرف، وهو عنوان الصفحة ويطلع في جوجل"],
+    a_name_en: ["o", "Smart coding robot", "الصفحة الإنجليزية تطلع بالاسم العربي.", "لين 60 حرف"],
+    a_tag: ["o", "يعلّم الأطفال البرمجة باللعب", "بطاقة المتجر تطلع بالاسم بس.", "سطر واحد لين 120 حرف"],
+    a_story: ["o", "كيف بدت الفكرة، وكيف انصنع، ولمين", "الصفحة تطلع بدون قصة.", "من 100 لين 1500 حرف"],
+    a_feat: ["o", "كل ميزة في سطر", "الصفحة بدون قائمة مميزات.", "كل سطر عربي يقابله السطر الإنجليزي بنفس الترتيب"],
+    a_kw: ["o", "روبوت، برمجة، أطفال", "البحث يعتمد على الاسم والوصف بس.", "5 لين 10 كلمات بينها فاصلة"],
+    a_price: ["r", "250", "المنتج يطلع بدون سعر.", "بالريال بدون كسور، وهو سعر البيع للعميل"],
+    a_how: ["r", "", "", "يحدد مين يستلم الطلب: الشريك يجهّزه، أو المعمل يصنعه، أو يُشحن من المخزون"],
+    a_lead: ["o", "7", "يطلع للعميل نص عام بدون أيام.", "من 1 لين 60، ويُستخدم لحساب موعد التسليم في الطلبات الجديدة"],
+    a_stock: ["o", "10", "ينحسب صفر.", "بس لخيار المخزون، وينقص تلقائياً مع كل طلب"],
+    a_payout: ["o", "120", "الطلبات ما يتحسب فيها مستحق للشريك تلقائياً.", "خاص، وهو مستحق الشريك عن كل قطعة"],
+    a_slug: ["r", "desk-lamp", "ما ينشر المنتج.", "حروف إنجليزية صغيرة وأرقام وشرطة، ويصير الرابط /store/desk-lamp/ وما يتغير بعد النشر"],
+    a_note: ["o", "اختصرت الوصف وشلت صورة غير واضحة", "ما يوصل الشريك أي سبب.", "سطر أو سطرين يشوفها الشريك في «طلباتي»، وضرورية مع «اطلب تعديل» و«رفض»"],
+    a_o_product: ["r", "", "", "المنتجات المربوطة بالشركاء بس، واختياره يعبّي مين يصنعه والموعد والمستحق"],
+    a_o_qty: ["r", "3", "", "عدد القطع، والمخزون ينقص بنفس العدد"],
+    a_o_channel: ["r", "واتساب", "", "من وين جاك الطلب، للإحصائيات بس"],
+    a_o_fulfiller: ["r", "", "", "يتعبى من إعداد المنتج، ولو «الشريك» يقدر يحرّك الطلب ويطلع لك زر تبليغه على الواتساب"],
+    a_o_due: ["o", "", "يطلع للشريك بدون موعد.", "اليوم + أيام التصنيع تلقائياً، وهو موعد تسليم الشريك للمعمل"],
+    a_o_payout: ["o", "360", "ما يتسجل للشريك مستحق.", "مستحق القطعة × الكمية تلقائياً، وأكبر من صفر يعني «مستحق»"],
+    a_o_customer: ["o", "محمد أحمد", "", "للمعمل بس، والشريك ما يشوفه أبداً"],
+    a_o_contact: ["o", "05XXXXXXXX", "", "للمعمل بس"],
+    a_o_note: ["o", "التوصيل للرياض", "", "للمعمل بس"],
+    a_l_slug: ["r", "desk-lamp", "ما ينحفظ شي.", "نفس الجزء اللي في رابط المنتج /store/desk-lamp/"],
+    a_l_owner: ["r", "", "", "الشريك اللي بتظهر له أرقام المنتج وطلباته"],
+    a_l_name: ["o", "", "القوائم تطلع الرابط بدل الاسم.", "للبوابة بس، وما يغيّر صفحة المتجر"],
+    a_e_name: ["o", "", "يبقى الاسم الحالي.", ""],
+    a_e_phone: ["o", "05XXXXXXXX", "يبقى الجوال الحالي.", "10 أرقام، وعليه توصل تبليغات الطلبات"],
+    a_e_email: ["o", "name@gmail.com", "يبقى الإيميل الحالي.", "يتغير فوراً بدون تأكيد، فتأكد إنه الشريك نفسه أول، وبعدها يدخل بالإيميل الجديد بنفس كلمة السر"]
+  };
+  Object.keys(AH).forEach(function (k) { HINT[k] = AH[k]; });
+  var GUIDE = EN ? {
+    review: "<b>Approve and publish</b>: saves your edits and publishes to the store within a minute. <b>Ask for changes</b>: sends it back to the partner with your note. <b>Reject</b>: closes it and the partner sees your note. Nothing is deleted.",
+    orders: "<b>Status</b>: move the order to any step. <b>Notify the partner</b>: a WhatsApp message with no customer details. <b>Mark payout as paid</b>: press only after the bank transfer is done.",
+    partners: "<b>Pause</b>: hides their products and stops order updates; undo with Reactivate. <b>Edit details</b>: changes name, mobile and sign-in email at once. <b>Reset link</b>: one-time; send it only after you're sure it's the partner. <b>Delete</b>: final, can't be undone; removes the account and files and hides the products; with the ban they can't sign up again with the same email or mobile.",
+    help: "<b>Create reset link</b>: first make sure the request really comes from the partner. <b>Done</b>: closes the request without sending anything.",
+    bans: "<b>Remove ban</b>: they can sign up again as a new account.",
+    link: "Use this only for products added from the /admin content panel, so their owner sees numbers and orders."
+  } : {
+    review: "<b>موافقة ونشر</b>: يحفظ تعديلاتك وينشر في المتجر خلال دقيقة. <b>اطلب تعديل</b>: يرجّعه للشريك مع ملاحظتك. <b>رفض</b>: يقفله ويشوف الشريك ملاحظتك. ما ينحذف شي.",
+    orders: "<b>الحالة</b>: تنقل الطلب لأي مرحلة. <b>بلّغ الشريك</b>: رسالة واتساب بدون بيانات العميل. <b>حوّلت المستحق</b>: اضغطه بس بعد ما تخلص التحويل البنكي.",
+    partners: "<b>إيقاف</b>: يخفي منتجاته ويمنعه يحدّث الطلبات، وترجعه بـ«إعادة تفعيل». <b>تعديل البيانات</b>: يغيّر الاسم والجوال وإيميل الدخول فوراً. <b>رابط الاستعادة</b>: لمرة وحدة، أرسله بس بعد ما تتأكد إنه الشريك نفسه. <b>حذف</b>: نهائي وما يتراجع عنه، يحذف الحساب والملفات ويخفي المنتجات، ومع الحظر ما يقدر يسجّل بنفس الإيميل والجوال.",
+    help: "<b>أنشئ رابط استعادة</b>: تأكد أول إن الطلب جاي من الشريك نفسه. <b>تم</b>: يقفل الطلب بدون ما يرسل شي.",
+    bans: "<b>رفع الحظر</b>: يقدر يسجّل من جديد كحساب جديد.",
+    link: "تستخدمه بس للمنتجات اللي انضافت من لوحة /admin، عشان صاحبها يشوف أرقامها وطلباتها."
+  };
+  // product size, weight and specifications -> the "specs" table on the product page
+  var T4 = EN ? {
+    dimsT: "Size and specifications (shown on the product page)", lenCm: "Length (cm)", widCm: "Width (cm)", heiCm: "Height (cm)",
+    wtG: "Weight (grams)", matAr: "Material (Arabic)", matEn: "Material (English)", powAr: "Power source (Arabic)", powEn: "Power source (English)",
+    boxAr: "In the box (Arabic)", boxEn: "In the box (English)"
+  } : {
+    dimsT: "المقاسات والمواصفات (تظهر في صفحة المنتج)", lenCm: "الطول (سم)", widCm: "العرض (سم)", heiCm: "الارتفاع (سم)",
+    wtG: "الوزن (جرام)", matAr: "الخامة (عربي)", matEn: "الخامة (إنجليزي)", powAr: "مصدر الطاقة (عربي)", powEn: "مصدر الطاقة (إنجليزي)",
+    boxAr: "محتويات العلبة (عربي)", boxEn: "محتويات العلبة (إنجليزي)"
+  };
+  Object.keys(T4).forEach(function (k) { T[k] = T4[k]; });
+  T.cms = EN ? "Site content panel" : "لوحة محتوى الموقع";
+  var H4 = EN ? {
+    dim: ["o", "20", "that side shows as a dash.", "in centimetres, one decimal at most; measure the product itself, not the box"],
+    wt: ["o", "350", "the page shows no weight, and shipping cost is estimated.", "in grams (1.2 kg = 1200); helps calculate shipping"],
+    mat: ["o", "PLA plastic and aluminium", "no material row.", "up to 60 characters"],
+    mat_en: ["o", "PLA plastic and aluminium", "no material row.", "up to 60 characters"],
+    pow: ["o", "Rechargeable 3.7V battery, USB-C", "no power row.", "up to 80 characters; write \"None\" if it needs no power"],
+    pow_en: ["o", "Rechargeable 3.7V battery, USB-C", "no power row.", "up to 80 characters"],
+    box: ["o", "The robot, a charging cable, a quick guide", "no box-contents row.", "up to 150 characters"],
+    box_en: ["o", "The robot, a charging cable, a quick guide", "no box-contents row.", "up to 150 characters"]
+  } : {
+    dim: ["o", "20", "يطلع مكانه شرطة.", "بالسنتيمتر، ورقم عشري واحد بالأكثر. قِس المنتج نفسه مو العلبة"],
+    wt: ["o", "350", "الصفحة تطلع بدون وزن، وتكلفة الشحن تكون تقديرية.", "بالجرام (1.2 كجم = 1200)، ويساعد في حساب الشحن"],
+    mat: ["o", "بلاستيك PLA وألمنيوم", "ما يطلع سطر الخامة.", "لين 60 حرف"],
+    mat_en: ["o", "PLA plastic and aluminium", "ما يطلع سطر الخامة في الصفحة الإنجليزية.", "لين 60 حرف"],
+    pow: ["o", "بطارية 3.7 فولت قابلة للشحن، منفذ USB-C", "ما يطلع سطر الطاقة.", "لين 80 حرف، واكتب «لا يحتاج» إذا ما يحتاج كهرباء"],
+    pow_en: ["o", "Rechargeable 3.7V battery, USB-C", "ما يطلع سطر الطاقة في الصفحة الإنجليزية.", "لين 80 حرف"],
+    box: ["o", "الروبوت، كيبل شحن، دليل استخدام", "ما يطلع سطر محتويات العلبة.", "لين 150 حرف"],
+    box_en: ["o", "The robot, a charging cable, a quick guide", "ما يطلع سطر محتويات العلبة في الصفحة الإنجليزية.", "لين 150 حرف"]
+  };
+  Object.keys(H4).forEach(function (k) { HINT[k] = H4[k]; });
+  function dimsFields(d) {
+    d = d || {};
+    var num = function (n, v) { return input(n, v, ' type="number" min="0" step="0.1"'); };
+    return '<fieldset class="acc-fieldset"><legend>' + T.dimsT + "</legend>" +
+      '<div class="acc-3">' + field(T.lenCm, num("d_l", d.l), "dim") + field(T.widCm, num("d_w", d.w), "dim") + field(T.heiCm, num("d_h", d.h), "dim") + "</div>" +
+      field(T.wtG, input("d_wt", d.wt, ' type="number" min="0" step="1"'), "wt") +
+      '<div class="acc-2">' + field(T.matAr, input("d_mat_ar", d.mat_ar, ' maxlength="60"'), "mat") + field(T.matEn, input("d_mat_en", d.mat_en, ' dir="ltr" maxlength="60"'), "mat_en") + "</div>" +
+      '<div class="acc-2">' + field(T.powAr, input("d_pow_ar", d.pow_ar, ' maxlength="80"'), "pow") + field(T.powEn, input("d_pow_en", d.pow_en, ' dir="ltr" maxlength="80"'), "pow_en") + "</div>" +
+      '<div class="acc-2">' + field(T.boxAr, input("d_box_ar", d.box_ar, ' maxlength="150"'), "box") + field(T.boxEn, input("d_box_en", d.box_en, ' dir="ltr" maxlength="150"'), "box_en") + "</div></fieldset>";
+  }
+  function readDims(f) {
+    var d = {};
+    ["l", "w", "h", "wt", "mat_ar", "mat_en", "pow_ar", "pow_en", "box_ar", "box_en"].forEach(function (k) { var v = f["d_" + k].value.trim(); if (v !== "") d[k] = v; });
+    return Object.keys(d).length ? d : null;
+  }
+  function specsFrom(d) {
+    var out = [], dash = function (v) { return v || "—"; };
+    if (d.l || d.w || d.h) {
+      var dims = dash(d.l) + " × " + dash(d.w) + " × " + dash(d.h);
+      out.push({ label_ar: "الأبعاد (طول × عرض × ارتفاع)", value_ar: dims + " سم", label_en: "Dimensions (L × W × H)", value_en: dims + " cm" });
+    }
+    if (d.wt) {
+      var g = Number(d.wt), kg = g >= 1000;
+      var v = kg ? String(Math.round(g / 10) / 100) : String(g);
+      out.push({ label_ar: "الوزن", value_ar: v + (kg ? " كجم" : " جرام"), label_en: "Weight", value_en: v + (kg ? " kg" : " g") });
+    }
+    if (d.mat_ar || d.mat_en) out.push({ label_ar: "الخامة", value_ar: d.mat_ar || d.mat_en, label_en: "Material", value_en: d.mat_en || d.mat_ar });
+    if (d.pow_ar || d.pow_en) out.push({ label_ar: "مصدر الطاقة", value_ar: d.pow_ar || d.pow_en, label_en: "Power", value_en: d.pow_en || d.pow_ar });
+    if (d.box_ar || d.box_en) out.push({ label_ar: "محتويات العلبة", value_ar: d.box_ar || d.box_en, label_en: "In the box", value_en: d.box_en || d.box_ar });
+    return out;
+  }
+  function guide(key) { return '<p class="acc-guide">' + GUIDE[key] + "</p>"; }
   function hint(key) {
     var x = HINT[key]; if (!x) return "";
     return '<small class="acc-hint"><b class="' + (x[0] === "r" ? "is-req" : "is-opt") + '">' + REQ[x[0]] + "</b>" +
@@ -386,7 +534,9 @@
     var bar = h('<div class="acc-top"><div class="acc-who">' + (pic ? '<img class="acc-avatar" src="' + esc(pic) + '" alt="">' : "") +
       '<div><span class="infa-eyebrow">' + (profile.role === "admin" ? T.admin : T.welcome) + "</span>" +
       "<h1>" + esc(profile.brand_ar && !EN ? profile.brand_ar : profile.brand_en && EN ? profile.brand_en : profile.full_name || me.email) +
-      '</h1></div></div><button class="infa-btn infa-btn--ghost" type="button">' + T.signout + "</button></div>");
+      '</h1></div></div><div class="acc-topbtns">' +
+      (profile.role === "admin" ? '<a class="infa-btn infa-btn--main" href="/admin/" target="_blank" rel="noopener">' + T.cms + "</a>" : "") +
+      '<button class="infa-btn infa-btn--ghost" type="button">' + T.signout + "</button></div></div>");
     bar.querySelector("button").onclick = function () { sb.auth.signOut().then(start); };
     return bar;
   }
@@ -607,6 +757,7 @@
       '<div class="acc-2">' + field(T.storyAr, area("story_ar", "", ' maxlength="1500" rows="4"'), "story") + field(T.storyEn, area("story_en", "", ' dir="ltr" maxlength="1500" rows="4"'), "story_en") + "</div>" +
       '<div class="acc-2">' + field(T.featAr, area("feat_ar", "", ' maxlength="600" rows="4"'), "feat") + field(T.featEn, area("feat_en", "", ' dir="ltr" maxlength="600" rows="4"'), "feat_en") + "</div>" +
       '<div class="acc-2">' + field(T.kwAr, input("keywords_ar", "", ' maxlength="200"'), "kw") + field(T.kwEn, input("keywords_en", "", ' dir="ltr" maxlength="200"'), "kw_en") + "</div>" +
+      dimsFields() +
       '<div class="acc-2">' + field(T.price, input("price", "", ' type="number" min="0" step="1"'), "price") +
       field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner"), "how") + "</div>" +
       '<div class="acc-2">' + field(T.leadDays, input("lead_days", "7", ' type="number" min="0" max="365"'), "lead") +
@@ -631,6 +782,7 @@
       if (f.payout_per_unit.value !== "") payload.payout_per_unit = parseFloat(f.payout_per_unit.value);
       if (fa.length) payload.features = fa.map(function (a, i) { return { ar: a, en: fe[i] || "" }; });
       payload.terms_accepted_at = new Date().toISOString();
+      var dm = readDims(f); if (dm) { payload.dims = dm; payload.specs = specsFrom(dm); }
       upload(f.images.files, "partner-files", "images").then(function (imgs) {
         if (imgs.length) payload.images = imgs.map(function (p) { return { path: p, alt_ar: payload.name_ar || "", alt_en: payload.name_en || "" }; });
         return upload(f.files.files, "partner-files", "files");
@@ -781,31 +933,32 @@
   function reviewCard(r, owner, done) {
     var pl = r.payload || {}, isProfile = r.kind === "profile";
     var fields = isProfile
-      ? '<div class="acc-2">' + field(T.brandAr, input("brand_ar", pl.brand_ar)) + field(T.brandEn, input("brand_en", pl.brand_en, ' dir="ltr"')) + "</div>" +
-        '<div class="acc-2">' + field(T.bioAr, area("bio_ar", pl.bio_ar)) + field(T.bioEn, area("bio_en", pl.bio_en, ' dir="ltr"')) + "</div>" +
-        (owner && owner.maker_slug ? "" : field(T.makerSlug, input("slug", "", ' dir="ltr" pattern="[a-z0-9]+(-[a-z0-9]+)*" required'))) +
+      ? '<div class="acc-2">' + field(T.brandAr, input("brand_ar", pl.brand_ar, ' maxlength="40"'), "a_brand_ar") + field(T.brandEn, input("brand_en", pl.brand_en, ' dir="ltr" maxlength="40"'), "a_brand_en") + "</div>" +
+        '<div class="acc-2">' + field(T.bioAr, area("bio_ar", pl.bio_ar, ' maxlength="400" rows="3"'), "a_bio") + field(T.bioEn, area("bio_en", pl.bio_en, ' dir="ltr" maxlength="400" rows="3"'), "a_bio") + "</div>" +
+        (owner && owner.maker_slug ? "" : field(T.makerSlug, input("slug", "", ' dir="ltr" pattern="[a-z0-9]+(-[a-z0-9]+)*" required'), "a_maker_slug")) +
         '<p class="acc-sub">' + T.socials + ": " + esc(Object.keys(pl.socials || {}).map(function (k) { return k + ": " + pl.socials[k]; }).join(" · ") || "—") + "</p>"
-      : '<div class="acc-2">' + field(T.nameAr, input("name_ar", pl.name_ar)) + field(T.nameEn, input("name_en", pl.name_en, ' dir="ltr"')) + "</div>" +
-        '<div class="acc-2">' + field(T.tagAr, area("tagline_ar", pl.tagline_ar)) + field(T.tagEn, area("tagline_en", pl.tagline_en, ' dir="ltr"')) + "</div>" +
-        '<div class="acc-2">' + field(T.storyAr, area("story_ar", pl.story_ar)) + field(T.storyEn, area("story_en", pl.story_en, ' dir="ltr"')) + "</div>" +
-        '<div class="acc-2">' + field(T.featAr, area("feat_ar", (pl.features || []).map(function (x) { return x.ar; }).join("\n"))) +
-        field(T.featEn, area("feat_en", (pl.features || []).map(function (x) { return x.en; }).join("\n"), ' dir="ltr"')) + "</div>" +
-        '<div class="acc-2">' + field(T.kwAr, input("keywords_ar", pl.keywords_ar)) + field(T.kwEn, input("keywords_en", pl.keywords_en, ' dir="ltr"')) + "</div>" +
-        '<div class="acc-2">' + field(T.price, input("price", pl.price, ' type="number" min="0"')) +
-        field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], pl.fulfillment || "partner")) + "</div>" +
-        '<div class="acc-2">' + field(T.leadDays, input("lead_days", pl.lead_days, ' type="number" min="0"')) +
-        field(T.stockQty, input("stock_qty", pl.stock_qty, ' type="number" min="0"')) + "</div>" +
-        field(T.payoutPer, input("payout_per_unit", pl.payout_per_unit, ' type="number" min="0" step="0.01"')) +
-        (r.slug ? "" : field(T.slug, input("slug", "", ' dir="ltr" pattern="[a-z0-9]+(-[a-z0-9]+)*" required')));
+      : '<div class="acc-2">' + field(T.nameAr, input("name_ar", pl.name_ar, ' maxlength="60"'), "a_name_ar") + field(T.nameEn, input("name_en", pl.name_en, ' dir="ltr" maxlength="60"'), "a_name_en") + "</div>" +
+        '<div class="acc-2">' + field(T.tagAr, area("tagline_ar", pl.tagline_ar, ' maxlength="120"'), "a_tag") + field(T.tagEn, area("tagline_en", pl.tagline_en, ' dir="ltr" maxlength="120"'), "a_tag") + "</div>" +
+        '<div class="acc-2">' + field(T.storyAr, area("story_ar", pl.story_ar, ' maxlength="1500" rows="4"'), "a_story") + field(T.storyEn, area("story_en", pl.story_en, ' dir="ltr" maxlength="1500" rows="4"'), "a_story") + "</div>" +
+        '<div class="acc-2">' + field(T.featAr, area("feat_ar", (pl.features || []).map(function (x) { return x.ar; }).join("\n"), ' rows="4"'), "a_feat") +
+        field(T.featEn, area("feat_en", (pl.features || []).map(function (x) { return x.en; }).join("\n"), ' dir="ltr" rows="4"'), "a_feat") + "</div>" +
+        '<div class="acc-2">' + field(T.kwAr, input("keywords_ar", pl.keywords_ar, ' maxlength="200"'), "a_kw") + field(T.kwEn, input("keywords_en", pl.keywords_en, ' dir="ltr" maxlength="200"'), "a_kw") + "</div>" +
+        dimsFields(pl.dims) +
+        '<div class="acc-2">' + field(T.price, input("price", pl.price, ' type="number" min="0"'), "a_price") +
+        field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], pl.fulfillment || "partner"), "a_how") + "</div>" +
+        '<div class="acc-2">' + field(T.leadDays, input("lead_days", pl.lead_days, ' type="number" min="0"'), "a_lead") +
+        field(T.stockQty, input("stock_qty", pl.stock_qty, ' type="number" min="0"'), "a_stock") + "</div>" +
+        field(T.payoutPer, input("payout_per_unit", pl.payout_per_unit, ' type="number" min="0" step="0.01"'), "a_payout") +
+        (r.slug ? "" : field(T.slug, input("slug", "", ' dir="ltr" pattern="[a-z0-9]+(-[a-z0-9]+)*" required'), "a_slug"));
     var card = h('<form class="acc-card acc-review acc-form"><div class="acc-card__head"><h3>' + esc(pl.name_ar || pl.brand_ar || r.slug || T.newProduct) + "</h3>" +
       '<span class="acc-badge is-' + r.status + '">' + (T.kind[r.kind] || r.kind) + "</span></div>" +
       '<p class="acc-sub">' + T.owner + ": " + esc(owner ? (owner.brand_ar || owner.full_name) : "—") + " · " + date(r.created_at) + "</p>" +
       (isProfile ? "" : '<p class="acc-sub">' + (pl.terms_accepted_at ? T.termsOk + " " + date(pl.terms_accepted_at) : T.termsNo) + "</p>") +
       fields + '<div class="acc-thumbs" data-s="img"></div><div class="acc-files" data-s="fil"></div>' +
-      field(T.note, input("note")) +
+      field(T.note, input("note", "", ' maxlength="300"'), "a_note") +
       '<div class="acc-actions"><button type="button" class="infa-btn infa-btn--amber" data-a="ok">' + T.approve + "</button>" +
       '<button type="button" class="infa-btn infa-btn--ghost" data-a="changes">' + T.askChanges + "</button>" +
-      '<button type="button" class="infa-btn infa-btn--ghost" data-a="rejected">' + T.reject + '</button></div><p class="acc-note" hidden></p></form>');
+      '<button type="button" class="infa-btn infa-btn--ghost" data-a="rejected">' + T.reject + "</button></div>" + guide("review") + '<p class="acc-note" hidden></p></form>');
     var imgs = isProfile ? (pl.logo_path ? [{ path: pl.logo_path, bucket: "partner-logos" }] : [])
       : (pl.images || []).filter(function (i) { return i.path; }).map(function (i) { return { path: i.path, bucket: "partner-files" }; });
     imgs.forEach(function (im, i) {
@@ -831,6 +984,7 @@
       if (!isProfile) {
         ["price", "lead_days", "stock_qty"].forEach(function (k) { if (f[k].value !== "") o[k] = parseInt(f[k].value, 10); });
         if (f.payout_per_unit.value !== "") o.payout_per_unit = parseFloat(f.payout_per_unit.value);
+        var dm = readDims(f); if (dm) { o.dims = dm; o.specs = specsFrom(dm); }
         var fa = lines(f.feat_ar.value), fe = lines(f.feat_en.value);
         o.features = fa.map(function (a, i) { return { ar: a, en: fe[i] || "" }; });
         if (pl.images) o.images = pl.images.map(function (im, i) {
@@ -864,12 +1018,12 @@
     var today = new Date();
     var prodOpts = D.products.map(function (p) { return [p.slug, (p.name_ar || p.slug) + " · " + who(p.owner_id)]; });
     var f = h('<form class="acc-card acc-form"><h3 style="margin:0">' + T.newOrder + "</h3>" +
-      '<div class="acc-2">' + field(T.whichProduct, select("slug", prodOpts, prodOpts[0] ? prodOpts[0][0] : "")) + field(T.qty, input("qty", "1", ' type="number" min="1" required')) + "</div>" +
-      '<div class="acc-2">' + field(T.channel, select("channel", Object.keys(T.channels).map(function (k) { return [k, T.channels[k]]; }), "whatsapp")) +
-      field(T.fulfiller, select("fulfiller", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner")) + "</div>" +
-      '<div class="acc-2">' + field(T.dueDate, input("due_date", "", ' type="date"')) + field(T.payoutTotal, input("payout_total", "", ' type="number" min="0" step="0.01"')) + "</div>" +
-      '<div class="acc-2">' + field(T.customer, input("customer")) + field(T.contact, input("contact")) + "</div>" +
-      field(T.privateNote, input("note")) +
+      '<div class="acc-2">' + field(T.whichProduct, select("slug", prodOpts, prodOpts[0] ? prodOpts[0][0] : ""), "a_o_product") + field(T.qty, input("qty", "1", ' type="number" min="1" max="999" required'), "a_o_qty") + "</div>" +
+      '<div class="acc-2">' + field(T.channel, select("channel", Object.keys(T.channels).map(function (k) { return [k, T.channels[k]]; }), "whatsapp"), "a_o_channel") +
+      field(T.fulfiller, select("fulfiller", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner"), "a_o_fulfiller") + "</div>" +
+      '<div class="acc-2">' + field(T.dueDate, input("due_date", "", ' type="date"'), "a_o_due") + field(T.payoutTotal, input("payout_total", "", ' type="number" min="0" step="0.01"'), "a_o_payout") + "</div>" +
+      '<div class="acc-2">' + field(T.customer, input("customer", "", ' maxlength="80"'), "a_o_customer") + field(T.contact, input("contact", "", ' maxlength="80"'), "a_o_contact") + "</div>" +
+      field(T.privateNote, input("note", "", ' maxlength="300"'), "a_o_note") +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.save + '</button><p class="acc-note" hidden></p></form>');
     function prefill() {
       var p = D.products.find(function (x) { return x.slug === f.slug.value; }); if (!p) return;
@@ -918,19 +1072,20 @@
       }
       list.appendChild(li);
     });
+    wrap.appendChild(h(guide("orders")));
     wrap.appendChild(list);
     return wrap;
   }
 
   function linkForm(D, done) {
     var owners = D.people.filter(function (p) { return p.role === "partner"; });
-    var lf = h('<form class="acc-card acc-form" style="margin-top:16px"><h3 style="margin:0">' + T.link + "</h3>" +
-      '<div class="acc-2">' + field(T.productSlug, input("slug", "", ' dir="ltr" required pattern="[a-z0-9]+(-[a-z0-9]+)*"')) +
-      field(T.chooseOwner, select("owner", owners.map(function (p) { return [p.id, p.brand_ar || p.full_name || p.email]; }), "")) + "</div>" +
-      '<div class="acc-2">' + field(T.nameAr, input("name_ar")) + field(T.nameEn, input("name_en", "", ' dir="ltr"')) + "</div>" +
-      '<div class="acc-2">' + field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "infa")) +
-      field(T.leadDays, input("lead_days", "7", ' type="number" min="0"')) + "</div>" +
-      '<div class="acc-2">' + field(T.stockQty, input("stock_qty", "0", ' type="number" min="0"')) + field(T.payoutPer, input("payout_per_unit", "0", ' type="number" min="0" step="0.01"')) + "</div>" +
+    var lf = h('<form class="acc-card acc-form" style="margin-top:16px"><h3 style="margin:0">' + T.link + "</h3>" + guide("link") +
+      '<div class="acc-2">' + field(T.productSlug, input("slug", "", ' dir="ltr" required pattern="[a-z0-9]+(-[a-z0-9]+)*"'), "a_l_slug") +
+      field(T.chooseOwner, select("owner", owners.map(function (p) { return [p.id, p.brand_ar || p.full_name || p.email]; }), ""), "a_l_owner") + "</div>" +
+      '<div class="acc-2">' + field(T.nameAr, input("name_ar", "", ' maxlength="60"'), "a_l_name") + field(T.nameEn, input("name_en", "", ' dir="ltr" maxlength="60"'), "a_l_name") + "</div>" +
+      '<div class="acc-2">' + field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "infa"), "a_how") +
+      field(T.leadDays, input("lead_days", "7", ' type="number" min="0"'), "a_lead") + "</div>" +
+      '<div class="acc-2">' + field(T.stockQty, input("stock_qty", "0", ' type="number" min="0"'), "a_stock") + field(T.payoutPer, input("payout_per_unit", "0", ' type="number" min="0" step="0.01"'), "a_payout") + "</div>" +
       '<button class="infa-btn infa-btn--main" type="submit">' + T.linkBtn + '</button><p class="acc-note" hidden></p></form>');
     lf.onsubmit = function (e) {
       e.preventDefault(); var n = lf.querySelector(".acc-note");
@@ -957,7 +1112,7 @@
 
   function partners(D, done) {
     var wrap = h("<div></div>");
-    var hl = h('<div class="acc-card" style="margin-bottom:16px"><h3 class="acc-h3">' + T.helpT + '</h3><ul class="acc-list" style="margin-top:10px"></ul></div>');
+    var hl = h('<div class="acc-card" style="margin-bottom:16px"><h3 class="acc-h3">' + T.helpT + "</h3>" + guide("help") + '<ul class="acc-list" style="margin-top:10px"></ul></div>');
     var hul = hl.querySelector("ul");
     if (!D.help.length) hul.innerHTML = "<li>" + T.helpEmpty + "</li>";
     D.help.forEach(function (q) {
@@ -971,6 +1126,7 @@
       acts.appendChild(ok); hul.appendChild(li);
     });
     wrap.appendChild(hl);
+    wrap.appendChild(h(guide("partners")));
     var list = h('<ul class="acc-list"></ul>'); wrap.appendChild(list);
     D.people.filter(function (p) { return p.role !== "admin"; }).forEach(function (p) {
       var so = p.socials || {};
@@ -986,8 +1142,8 @@
       var edit = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.editContact + "</button>");
       edit.onclick = function () {
         if (li.querySelector(".acc-editc")) return;
-        var ef = h('<form class="acc-form acc-editc" style="flex-basis:100%"><div class="acc-2">' + field(T.name, input("full_name", p.full_name)) +
-          field(T.phone, input("phone", p.phone, ' type="tel"')) + "</div>" + field(T.newEmail, input("email", p.email, ' type="email" dir="ltr"')) +
+        var ef = h('<form class="acc-form acc-editc" style="flex-basis:100%"><div class="acc-2">' + field(T.name, input("full_name", p.full_name, ' maxlength="80"'), "a_e_name") +
+          field(T.phone, input("phone", p.phone, ' type="tel" maxlength="15"'), "a_e_phone") + "</div>" + field(T.newEmail, input("email", p.email, ' type="email" dir="ltr"'), "a_e_email") +
           '<button class="infa-btn infa-btn--amber" type="submit">' + T.saveChanges + "</button></form>");
         ef.onsubmit = function (e) {
           e.preventDefault();
@@ -1013,7 +1169,8 @@
   }
 
   function bans(D, done) {
-    var list = h('<ul class="acc-list"></ul>');
+    var outer = h("<div>" + guide("bans") + "</div>");
+    var list = h('<ul class="acc-list"></ul>'); outer.appendChild(list);
     if (!D.bans.length) list.innerHTML = "<li>" + T.bansEmpty + "</li>";
     D.bans.forEach(function (b) {
       var li = h('<li class="acc-req"><div><b dir="ltr">' + esc(b.email || "—") + "</b><small> · " + esc(b.phone || "—") + " · " + date(b.created_at) +
@@ -1021,7 +1178,7 @@
       li.querySelector("button").onclick = function () { sb.from("banned_identities").delete().eq("id", b.id).then(done); };
       list.appendChild(li);
     });
-    return list;
+    return outer;
   }
 
   // ---------------------------------------------------------------- start
