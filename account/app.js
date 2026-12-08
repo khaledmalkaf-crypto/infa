@@ -14,7 +14,7 @@
     signout: "Sign out", welcome: "Welcome", loading: "Loading…", save: "Save", send: "Send for approval", cancel: "Cancel",
     forgot: "Forgot your password? Message us on WhatsApp", newPass: "Choose a new password", setPass: "Save the new password",
     passSaved: "Your password was changed. You are signed in.", banned: "We can't create an account with this email or mobile number. Please contact us.",
-    regDone: "Your account was created. If asked, confirm your email, then sign in. INFA will activate your account after reviewing it.",
+    regDone: "Your account was created. We sent a confirmation link to your email: open it and your account is activated right away.",
     pending: "Your account is waiting for activation by the INFA team. We'll contact you soon.",
     suspended: "Your account is paused. Please contact INFA.",
     tabs: { products: "My products", orders: "Orders", profile: "My profile", submit: "Add a product", requests: "My requests" },
@@ -58,7 +58,7 @@
     signout: "تسجيل الخروج", welcome: "أهلاً", loading: "جاري التحميل…", save: "حفظ", send: "أرسل للموافقة", cancel: "إلغاء",
     forgot: "نسيت كلمة السر؟ تواصل معنا على الواتساب", newPass: "اختر كلمة سر جديدة", setPass: "احفظ كلمة السر الجديدة",
     passSaved: "تغيّرت كلمة السر، وأنت داخل حسابك الحين.", banned: "ما نقدر ننشئ حساب بهذا الإيميل أو الرقم. تواصل معنا.",
-    regDone: "انشأ حسابك. إذا طُلب منك أكّد بريدك الإلكتروني، وبعدها سجّل دخولك. فريق INFA يفعّل حسابك بعد المراجعة.",
+    regDone: "انشأ حسابك. أرسلنا رابط تأكيد على إيميلك، افتحه ويتفعّل حسابك على طول.",
     pending: "حسابك بانتظار التفعيل من فريق INFA، وبنتواصل معك قريب.",
     suspended: "حسابك موقوف مؤقتاً. تواصل مع فريق INFA.",
     tabs: { products: "منتجاتي", orders: "الطلبات", profile: "ملفي", submit: "أضف منتج", requests: "طلباتي" },
@@ -134,7 +134,11 @@
     passT: "Change password", passChanged: "Your password was changed.", contactT: "Name and mobile",
     helpT: "Password help requests", helpEmpty: "No open requests.", viaEmail: "By email", viaWa: "Via WhatsApp",
     noAccount: "No partner account with this email", done: "Done", makeLink: "Create reset link",
-    editContact: "Edit details", contactSaved: "Details saved."
+    editContact: "Edit details", contactSaved: "Details saved.",
+    confirmed: "Your email is confirmed and your account is active. Welcome!", confirming: "Confirming your email…",
+    emailChanged: "Email confirmed. If a second link reached your other email, open it too to finish the change.",
+    notConfirmed: "Your email isn't confirmed yet. Open the link we sent you, or send it again:", resend: "Send the confirmation link again",
+    resent: "Sent. Check your inbox and spam folder."
   } : {
     forgotQ: "نسيت كلمة السر؟", forgotHow: "اختر طريقة الاستعادة:",
     byEmail: "أرسل لي رابط الاستعادة على إيميلي", byWa: "تواصل مع خدمة العملاء على الواتساب",
@@ -147,7 +151,11 @@
     passT: "تغيير كلمة السر", passChanged: "تغيّرت كلمة السر.", contactT: "الاسم والجوال",
     helpT: "طلبات استعادة كلمة السر", helpEmpty: "ما فيه طلبات مفتوحة.", viaEmail: "عن طريق الإيميل", viaWa: "عن طريق الواتساب",
     noAccount: "ما فيه حساب شريك بهالإيميل", done: "تم", makeLink: "أنشئ رابط استعادة",
-    editContact: "تعديل البيانات", contactSaved: "انحفظت البيانات."
+    editContact: "تعديل البيانات", contactSaved: "انحفظت البيانات.",
+    confirmed: "تأكد إيميلك وتفعّل حسابك. أهلاً فيك!", confirming: "جاري تأكيد إيميلك…",
+    emailChanged: "تأكد الإيميل. إذا وصلك رابط ثاني على إيميلك الثاني افتحه بعد عشان يكمل التغيير.",
+    notConfirmed: "إيميلك ما تأكد للحين. افتح الرابط اللي أرسلناه لك، أو نرسله من جديد:", resend: "أرسل رابط التأكيد مرة ثانية",
+    resent: "انرسل. شيّك على البريد الوارد والرسائل غير المرغوبة."
   };
   Object.keys(T3).forEach(function (k) { T[k] = T3[k]; });
   T.tabs.settings = T.settings;
@@ -328,6 +336,16 @@
     fin.onsubmit = function (e) {
       e.preventDefault(); var n = fin.querySelector(".acc-note");
       sb.auth.signInWithPassword({ email: fin.email.value.trim(), password: fin.password.value }).then(function (r) {
+        if (r.error && /not confirmed/i.test(r.error.message)) {
+          msg(n, T.notConfirmed, true);
+          var rb = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.resend + "</button>");
+          rb.onclick = function () {
+            rb.disabled = true;
+            sb.auth.resend({ type: "signup", email: fin.email.value.trim(), options: { emailRedirectTo: location.origin + location.pathname } })
+              .then(function (x) { msg(n, x.error ? fail(x.error) : T.resent, !!x.error); rb.remove(); });
+          };
+          n.after(rb); return;
+        }
         if (r.error) return msg(n, fail(r.error), true); start();
       });
     };
@@ -1008,6 +1026,9 @@
 
   // ---------------------------------------------------------------- start
   var resetHash = (location.hash.match(/[#&]reset=([^&]+)/) || [])[1] || null;
+  var confirmHash = (location.hash.match(/[#&]confirm=([^&]+)/) || [])[1] || null;
+  var changeHash = (location.hash.match(/[#&]email_change=([^&]+)/) || [])[1] || null;
+  var flash = null;   // a message shown once on the next screen
   var linkError = /error_code=otp_expired|error=access_denied/.test(location.hash);
   function start() {
     if (resetHash || recovering) return renderNewPassword(resetHash);
@@ -1015,13 +1036,14 @@
     sb.auth.getUser().then(function (r) {
       me = r.data && r.data.user;
       if (!me) {
-        renderAuth();
+        renderAuth(); showFlash();
         if (linkError) { linkError = false; history.replaceState(null, "", location.pathname); msg(root.querySelector('[data-f="in"] .acc-note'), T.linkBad, true); }
         return;
       }
       return sb.from("profiles").select("*").eq("id", me.id).single().then(function (p) {
         profile = p.data || { full_name: "", role: "partner", active: false };
         profile.role === "admin" ? renderAdmin() : renderOwner();
+        showFlash();
       });
     });
   }
@@ -1030,5 +1052,18 @@
     if (ev === "SIGNED_OUT") start();
   });
   if (/type=recovery/.test(location.hash)) recovering = true;
-  start();
+  function showFlash() {
+    if (!flash) return;
+    var n = h('<p class="acc-note"></p>'); msg(n, flash[0], flash[1]); flash = null;
+    var top = root.querySelector(".acc-top"); top ? top.after(n) : root.prepend(n);
+  }
+  if (confirmHash || changeHash) {
+    root.innerHTML = '<p class="acc-msg">' + T.confirming + "</p>";
+    sb.auth.verifyOtp({ token_hash: confirmHash || changeHash, type: confirmHash ? "email" : "email_change" }).then(function (r) {
+      history.replaceState(null, "", location.pathname);
+      flash = r.error ? [T.linkBad, true] : [confirmHash ? T.confirmed : T.emailChanged, false];
+      confirmHash = changeHash = null;
+      start();
+    });
+  } else start();
 })();
