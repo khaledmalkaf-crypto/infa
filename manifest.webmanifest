@@ -1,1 +1,75 @@
-{"name": "LAB · معمل مصنع الابتكار", "short_name": "INFA LAB", "lang": "ar", "dir": "rtl", "start_url": "/", "display": "browser", "background_color": "#0a1430", "theme_color": "#0a1430", "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+ "id": "/",
+ "name": "معمل مصنع الابتكار",
+ "short_name": "معمل الابتكار",
+ "description": "نحوّل فكرتك إلى منتج حقيقي: نموذج أولي، براءة اختراع، مستثمر، ومتجر منتجات مبتكرة.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/?utm_source=app",
+ "scope": "/",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "portrait",
+ "background_color": "#070e22",
+ "theme_color": "#0a1430",
+ "categories": [
+  "business",
+  "shopping",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "المتجر",
+   "url": "/store/?utm_source=app",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "بوابة الشركاء",
+   "url": "/account/",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "احجز موعد",
+   "url": "/?utm_source=app#infa-book",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

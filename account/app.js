@@ -51,7 +51,7 @@
           byMonth: "Visitors by month", topProducts: "Best-selling products (pieces)", copy: "Copy the summary", share: "Share", print: "Print / save as PDF",
           copied: "Summary copied. Paste it anywhere.", foot: "Visitors are counted without names or IP addresses; the same person on the same page counts once a minute." },
     vT: { groups: "Kind of source", gShare: "Shared from the site", gPartner: "Partner's link", inApp: "in-app browser",
-          g: { search: "Search engines (Google…)", social: "Social media", share: "Shared with the site's share button", partner: "Partners' links", ads: "Paid ads", sites: "Other websites", direct: "Direct (typed, saved, WhatsApp or other apps)" },
+          g: { app: "The INFA app (installed)", search: "Search engines (Google…)", social: "Social media", share: "Shared with the site's share button", partner: "Partners' links", ads: "Paid ads", sites: "Other websites", direct: "Direct (typed, saved, WhatsApp or other apps)" },
           days: "Period", d: "last %s days", views: "Page views", people: "Visitors", perDay: "Visits per day", sources: "Where they came from", pages: "Most viewed pages",
           devices: "Devices", countries: "Countries", langs: "Browser language", direct: "Direct (typed or saved link, WhatsApp, apps)", none: "No visits recorded yet.",
           dev: { mobile: "Mobile", desktop: "Computer", tablet: "Tablet" }, note: "Counted without names or IP addresses. The same person on the same page counts once a minute; your own visits from this computer count too." },
@@ -113,7 +113,7 @@
           byMonth: "الزوار كل شهر", topProducts: "الأكثر مبيعاً (قطع)", copy: "انسخ الملخص", share: "شارك", print: "اطبع / احفظ PDF",
           copied: "تم نسخ الملخص، الصقه وين ما تبي.", foot: "الزوار محسوبين بدون أسماء أو عناوين IP، ونفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة." },
     vT: { groups: "نوع المصدر", gShare: "مشاركة من الموقع", gPartner: "رابط شريك", inApp: "من داخل التطبيق",
-          g: { search: "محركات البحث (قوقل وغيره)", social: "السوشال ميديا", share: "روابط مشاركة من زر «شارك»", partner: "روابط الشركاء", ads: "إعلانات مدفوعة", sites: "مواقع ثانية", direct: "مباشر (كتب الرابط، أو محفوظ، أو من واتساب وتطبيقات ما ترسل المصدر)" },
+          g: { app: "تطبيق المعمل (المثبّت على الجوال)", search: "محركات البحث (قوقل وغيره)", social: "السوشال ميديا", share: "روابط مشاركة من زر «شارك»", partner: "روابط الشركاء", ads: "إعلانات مدفوعة", sites: "مواقع ثانية", direct: "مباشر (كتب الرابط، أو محفوظ، أو من واتساب وتطبيقات ما ترسل المصدر)" },
           days: "المدة", d: "آخر %s يوم", views: "مشاهدات الصفحات", people: "الزوار", perDay: "الزيارات كل يوم", sources: "من وين جاو", pages: "أكثر الصفحات زيارة",
           devices: "الأجهزة", countries: "الدول", langs: "لغة المتصفح", direct: "مباشر (رابط مكتوب أو محفوظ، واتساب، تطبيقات)", none: "ما فيه زيارات مسجلة للحين.",
           dev: { mobile: "جوال", desktop: "كمبيوتر", tablet: "تابلت" }, note: "تنحسب بدون أسماء ولا عناوين IP. نفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة، وزياراتك أنت من جهازك تنحسب بعد." },
@@ -1736,7 +1736,7 @@
     var cc = TZC[tz]; if (!cc) return tz ? (/^America\//.test(tz) ? (EN ? "Americas" : "الأمريكتين") : tz.split("/").pop().replace(/_/g, " ")) : "—";
     try { return new Intl.DisplayNames([EN ? "en" : "ar"], { type: "region" }).of(cc); } catch (e) { return cc; }
   }
-  var SRC = { "google-ads": EN ? "Google Ads" : "إعلانات قوقل", "tiktok-ads": EN ? "TikTok ads" : "إعلانات تيك توك", "snapchat-ads": EN ? "Snapchat ads" : "إعلانات سناب",
+  var SRC = { "app": EN ? "The INFA app" : "تطبيق المعمل", "google-ads": EN ? "Google Ads" : "إعلانات قوقل", "tiktok-ads": EN ? "TikTok ads" : "إعلانات تيك توك", "snapchat-ads": EN ? "Snapchat ads" : "إعلانات سناب",
     "x-ads": EN ? "X ads" : "إعلانات X", "google": EN ? "Google" : "قوقل", "yahoo": "Yahoo", "duckduckgo": "DuckDuckGo", "yandex": "Yandex", "telegram": EN ? "Telegram" : "تيليجرام", "bing": "Bing", "t.co": "X", "x.com": "X", "twitter": "X", "tiktok": EN ? "TikTok" : "تيك توك",
     "instagram": EN ? "Instagram" : "انستقرام", "snapchat": EN ? "Snapchat" : "سناب شات", "facebook": EN ? "Facebook" : "فيسبوك", "youtube": EN ? "YouTube" : "يوتيوب",
     "linkedin": "LinkedIn", "whatsapp": EN ? "WhatsApp" : "واتساب", "salla": EN ? "Salla store" : "متجر سلة", "infa-ksa.com": EN ? "Salla store (infa-ksa.com)" : "متجر سلة (infa-ksa.com)" };
@@ -1755,6 +1755,7 @@
   function group(k) {
     var low = String(k || "").toLowerCase();
     if (!low) return "direct";
+    if (low === "app") return "app";
     if (/^partner-/.test(low)) return "partner";
     if (/^share-/.test(low)) return "share";
     if (/-ads$/.test(low)) return "ads";

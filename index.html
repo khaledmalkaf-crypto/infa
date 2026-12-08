@@ -27,6 +27,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="معمل الابتكار">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"ProfessionalService","@id":"https://lab.infa-ksa.com/#org","name":"معمل مصنع الابتكار","alternateName":["INFA Lab","Innovation Factory Lab"],"url":"https://lab.infa-ksa.com/","logo":"https://lab.infa-ksa.com/logo.png","image":"https://lab.infa-ksa.com/og.jpg","description":"بحث وتطوير وتصميم هندسي وإلكترونيات وبرمجة وتصنيع نماذج أولية تحت سقف واحد في الرياض، مع تسجيل براءة الاختراع والبحث عن مستثمر للابتكار","email":"alkaf@lab.infa-ksa.com","telephone":"+966595833167","areaServed":"SA","address":{"@type":"PostalAddress","addressLocality":"الرياض","addressCountry":"SA"},"sameAs":["https://infa-ksa.com","https://www.tiktok.com/@lab_infa","https://x.com/Lab_INFA_ksa"],
@@ -603,6 +607,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <a href="/academy/">الدورات والورش</a>
     <a href="/store/">متجر المعمل</a>
     <a href="/account/">بوابة الشركاء</a>
+    <a href="/#" class="app-get" data-install-app>حمّل تطبيق المعمل</a>
     <a href="https://infa-ksa.com/ar">الحجوزات والخدمات</a>
     <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735">جهّز ابتكارك للمستثمر</a>
     <a href="mailto:alkaf@lab.infa-ksa.com">تواصل مع الإدارة:<br><bdi dir="ltr" style="white-space:nowrap">alkaf@lab.infa-ksa.com</bdi></a>
@@ -621,6 +626,44 @@ if(!s){if(q.get("gclid")||q.get("gbraid")||q.get("wbraid"))s="google-ads";else i
 if(!s&&!r){if(/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua))s="tiktok-app";else if(/Instagram/i.test(ua))s="instagram-app";else if(/Snapchat/i.test(ua))s="snapchat-app";else if(/FBAN|FBAV|FB_IAB/i.test(ua))s="facebook-app";else if(/Twitter/i.test(ua))s="x-app";else if(/LinkedInApp/i.test(ua))s="linkedin-app";else if(/Telegram/i.test(ua))s="telegram-app"}
 fetch(c.url+"/rest/v1/rpc/track_visit",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json"},
 body:JSON.stringify({p_path:p,p_ref:r,p_utm:s.slice(0,60),p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){
+  if('serviceWorker' in navigator) window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+  var app=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(app){ document.documentElement.classList.add('is-app'); return; }
+  var EN=document.documentElement.lang==='en', ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!window.MSStream, mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var L=EN?{t:'Get the INFA Lab app',s:'Faster, full-screen, always up to date.',b:'Install',x:'Close',ih:'Install on iPhone',i1:'Tap the Share button',i2:'Choose «Add to Home Screen»',i3:'Tap «Add». The app icon appears on your screen.',gh:'Install the app',g1:'Open your browser menu (⋮)',g2:'Choose «Install app» or «Add to Home screen»',ok:'Got it'}
+         :{t:'حمّل تطبيق معمل مصنع الابتكار',s:'أسرع، بشاشة كاملة، ويتحدث لحاله.',b:'تثبيت',x:'إغلاق',ih:'التثبيت على الآيفون',i1:'اضغط زر المشاركة',i2:'اختر «إضافة إلى الشاشة الرئيسية»',i3:'اضغط «إضافة»، ويطلع لك أيقونة التطبيق على الشاشة.',gh:'تثبيت التطبيق',g1:'افتح قائمة المتصفح (⋮)',g2:'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»',ok:'تمام'};
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
+  function steps(){
+    var share='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
+    var m=document.createElement('div'); m.className='app-sheet';
+    m.innerHTML='<div class="app-sheet__box" role="dialog" aria-modal="true"><img src="/icon-192.png" alt=""><b>'+(ios?L.ih:L.gh)+'</b><ol>'+(ios?'<li>'+L.i1+' '+share+'</li><li>'+L.i2+'</li><li>'+L.i3+'</li>':'<li>'+L.g1+'</li><li>'+L.g2+'</li>')+'</ol><button type="button">'+L.ok+'</button></div>';
+    m.addEventListener('click',function(e){ if(e.target===m||e.target.tagName==='BUTTON') m.remove(); }); document.body.appendChild(m);
+  }
+  function install(){ if(deferred){ deferred.prompt(); deferred.userChoice.finally(function(){ deferred=null; hide(); }); } else steps(); }
+  window.INFA_INSTALL=install;
+  document.addEventListener('click',function(e){ var a=e.target.closest('[data-install-app]'); if(a){ e.preventDefault(); install(); } });
+  var bar=null; function hide(){ if(bar){ bar.remove(); bar=null; } try{ localStorage.setItem('infa_app_bar',String(Date.now())); }catch(_){} }
+  var last=0; try{ last=Number(localStorage.getItem('infa_app_bar')||0); }catch(_){}
+  if(mobile && Date.now()-last>14*864e5 && !/\/account\//.test(location.pathname)) setTimeout(function(){
+    bar=document.createElement('div'); bar.className='app-bar';
+    bar.innerHTML='<img src="/icon-192.png" alt=""><div><b>'+L.t+'</b><small>'+L.s+'</small></div><button type="button" class="app-bar__go">'+L.b+'</button><button type="button" class="app-bar__x" aria-label="'+L.x+'">×</button>';
+    bar.querySelector('.app-bar__go').onclick=install; bar.querySelector('.app-bar__x').onclick=hide; document.body.appendChild(bar);
+  },12000);
+})();</script>
+<style>
+.app-bar{position:fixed;inset-inline:10px;bottom:76px;z-index:70;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px;background:#0a1430;color:#fff;box-shadow:0 16px 40px -12px rgba(0,0,0,.55);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;animation:appUp .35s ease}
+.app-bar img{width:42px;height:42px;border-radius:11px}.app-bar div{flex:1;min-width:0}.app-bar b{display:block;font-size:14px}.app-bar small{display:block;font-size:12px;color:#aab4cc}
+.app-bar__go{font:inherit;font-weight:700;font-size:13px;background:#3d6df2;color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+.app-bar__x{font:inherit;font-size:20px;line-height:1;background:none;border:0;color:#aab4cc;cursor:pointer;padding:4px 6px}
+.app-sheet{position:fixed;inset:0;z-index:90;background:rgba(4,10,30,.6);display:grid;place-items:end center;padding:12px}
+.app-sheet__box{width:min(420px,100%);background:#fff;color:#0a1430;border-radius:22px;padding:22px;display:grid;justify-items:center;gap:10px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;text-align:start}
+.app-sheet__box img{width:64px;border-radius:16px}.app-sheet__box b{font-size:17px}.app-sheet__box ol{margin:0;padding-inline-start:20px;line-height:2;justify-self:stretch}
+.app-sheet__box button{font:inherit;font-weight:700;background:#0a1430;color:#fff;border:0;border-radius:999px;padding:10px 28px;cursor:pointer}
+@keyframes appUp{from{transform:translateY(20px);opacity:0}}
+html.is-app .app-get{display:none!important}
+</style>
 <script>window.INFA_AI={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"};</script>
 <style>
 .infa-ai{--ai-ink:#0a1430;--ai-blue:#3d6df2;--ai-gold:#e3a646;position:fixed;z-index:70;bottom:20px;inset-inline-end:20px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
