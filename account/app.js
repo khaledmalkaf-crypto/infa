@@ -121,6 +121,102 @@
     termsNeed: "اقرأ الإقرار ووافق عليه قبل الإرسال.", termsOk: "وافق صاحب المنتج على إقرار الملكية والمسؤولية بتاريخ", termsNo: "انرسل قبل إضافة إقرار الملكية."
   };
   Object.keys(T2).forEach(function (k) { T[k] = T2[k]; });
+  // password help and account settings
+  var T3 = EN ? {
+    forgotQ: "Forgot your password?", forgotHow: "Choose how to get a new one:",
+    byEmail: "Send me a reset link by email", byWa: "Contact customer service on WhatsApp",
+    needEmail: "Write your email first.", emailSent: "If this email has an account, a reset link is on its way. Check your inbox and spam folder.",
+    emailFail: "We couldn't send the email right now. Please contact customer service on WhatsApp.",
+    confirmPass: "Repeat the new password", passMismatch: "The two passwords don't match.",
+    linkBad: "This link has expired or was already used. Ask for a new one.",
+    settings: "Settings", avatar: "Display picture", accountT: "My account", saveChanges: "Save changes",
+    newEmail: "Sign-in email", emailChange: "We sent a confirmation link to the new email. The change takes effect after you open it.",
+    passT: "Change password", passChanged: "Your password was changed.", contactT: "Name and mobile",
+    helpT: "Password help requests", helpEmpty: "No open requests.", viaEmail: "By email", viaWa: "Via WhatsApp",
+    noAccount: "No partner account with this email", done: "Done", makeLink: "Create reset link",
+    editContact: "Edit details", contactSaved: "Details saved."
+  } : {
+    forgotQ: "نسيت كلمة السر؟", forgotHow: "اختر طريقة الاستعادة:",
+    byEmail: "أرسل لي رابط الاستعادة على إيميلي", byWa: "تواصل مع خدمة العملاء على الواتساب",
+    needEmail: "اكتب إيميلك أول.", emailSent: "إذا كان لهذا الإيميل حساب، بيوصله رابط الاستعادة. شيّك على البريد الوارد والرسائل غير المرغوبة.",
+    emailFail: "ما قدرنا نرسل الإيميل الحين. تواصل مع خدمة العملاء على الواتساب.",
+    confirmPass: "أعد كتابة كلمة السر الجديدة", passMismatch: "كلمتين السر مو متطابقة.",
+    linkBad: "هالرابط انتهى أو انستخدم قبل. اطلب رابط جديد.",
+    settings: "الإعدادات", avatar: "صورة العرض", accountT: "حسابي", saveChanges: "احفظ التعديلات",
+    newEmail: "إيميل الدخول", emailChange: "أرسلنا رابط تأكيد على الإيميل الجديد. التغيير يصير بعد ما تفتحه.",
+    passT: "تغيير كلمة السر", passChanged: "تغيّرت كلمة السر.", contactT: "الاسم والجوال",
+    helpT: "طلبات استعادة كلمة السر", helpEmpty: "ما فيه طلبات مفتوحة.", viaEmail: "عن طريق الإيميل", viaWa: "عن طريق الواتساب",
+    noAccount: "ما فيه حساب شريك بهالإيميل", done: "تم", makeLink: "أنشئ رابط استعادة",
+    editContact: "تعديل البيانات", contactSaved: "انحفظت البيانات."
+  };
+  Object.keys(T3).forEach(function (k) { T[k] = T3[k]; });
+  T.tabs.settings = T.settings;
+  var REQ = EN ? { r: "Required", o: "Optional", ex: "Example:", empty: "If empty:", len: "Length:" }
+               : { r: "إلزامي", o: "اختياري", ex: "مثال:", empty: "لو تركته فاضي:", len: "الطول المناسب:" };
+  var HINT = EN ? {
+    full_name: ["r", "Ahmad Al-Qahtani", "the form can't be saved.", "your full name"],
+    phone: ["r", "05XXXXXXXX", "INFA can't reach you about orders.", "10 digits"],
+    email: ["r", "name@gmail.com", "you can't sign in.", "an email you check often"],
+    password: ["r", "letters, numbers and a symbol", "you can't sign in.", "at least 8 characters"],
+    which: ["r", "\"A new product\" or one of yours", "", "choose an existing product only to change it"],
+    name_ar: ["r", "روبوت ذكي لتعليم البرمجة", "a new product can't be sent.", "up to 60 characters"],
+    name_en: ["o", "Smart coding robot", "we translate the Arabic name for you.", "up to 60 characters"],
+    tag: ["o", "Teaches children coding through play", "the card shows the name only.", "one line, up to 120 characters"],
+    story: ["o", "How the idea started, how it's made and who it suits", "the page has no story section.", "100-1500 characters"],
+    feat: ["o", "Rechargeable battery (new line) Controlled by phone", "the page has no features list.", "3-6 lines, up to 80 characters each"],
+    kw: ["o", "robot, coding, kids, gift", "customers find it by name only.", "5-10 words, up to 200 characters"],
+    price: ["o", "250", "INFA sets it with you before publishing.", "whole riyals"],
+    how: ["r", "", "", "choose who makes each piece"],
+    lead: ["o", "7", "customers see a general note without days.", "1-60 days"],
+    stock: ["o", "10", "counted as zero.", "only when INFA keeps stock"],
+    payout: ["o", "120", "agreed with you before the first order.", "what you receive per piece, private"],
+    images: ["r", "3-6 clear photos, the first is the main one", "a new product can't be sent.", "JPG, PNG or WEBP, under 50 MB each"],
+    files: ["o", "STL, STEP, Gerber, PDF drawings", "nothing; add them if INFA will make it.", "under 50 MB each, private"],
+    brand_ar: ["r", "روبوتات د", "your brand page can't be created.", "up to 40 characters"],
+    brand_en: ["o", "D Robotics", "the Arabic name is used.", "up to 40 characters"],
+    bio: ["o", "Who you are and what you make, no phone numbers or accounts", "your brand page shows no description.", "50-400 characters"],
+    logo: ["o", "square PNG with a clear background", "your products show the brand name without a logo.", "under 2 MB"],
+    socials: ["o", "@yourname", "nothing; only INFA sees them.", ""],
+    avatar: ["o", "a clear photo of you or your logo", "only your name shows.", "square image under 2 MB"],
+    newEmail: ["r", "name@gmail.com", "", ""]
+  } : {
+    full_name: ["r", "أحمد القحطاني", "ما يكمل التسجيل أو الحفظ.", "اسمك الكامل"],
+    phone: ["r", "05XXXXXXXX", "ما يقدر المعمل يتواصل معك بخصوص الطلبات.", "10 أرقام"],
+    email: ["r", "name@gmail.com", "ما تقدر تسجّل دخول.", "إيميل تتابعه دايم"],
+    password: ["r", "حروف وأرقام ورمز", "ما تقدر تسجّل دخول.", "8 أحرف أو أكثر"],
+    which: ["r", "«منتج جديد» أو أحد منتجاتك", "", "اختر منتج موجود بس إذا تبي تعدّله"],
+    name_ar: ["r", "روبوت ذكي لتعليم البرمجة", "ما ينرسل المنتج الجديد.", "لين 60 حرف"],
+    name_en: ["o", "Smart coding robot", "نترجم الاسم العربي عنك.", "لين 60 حرف"],
+    tag: ["o", "يعلّم الأطفال البرمجة باللعب", "تطلع البطاقة بالاسم بس.", "سطر واحد، لين 120 حرف"],
+    story: ["o", "كيف بدت الفكرة، وكيف انصنع، ولمين مناسب", "صفحة المنتج تطلع بدون قصة.", "من 100 لين 1500 حرف"],
+    feat: ["o", "بطارية قابلة للشحن (سطر جديد) يتحكم فيه من الجوال", "صفحة المنتج تطلع بدون قائمة مميزات.", "3 لين 6 أسطر، كل سطر لين 80 حرف"],
+    kw: ["o", "روبوت، برمجة، أطفال، هدية", "العميل يلقاه بالاسم بس.", "5 لين 10 كلمات، لين 200 حرف"],
+    price: ["o", "250", "يحدده المعمل معك قبل النشر.", "بالريال بدون كسور"],
+    how: ["r", "", "", "اختر مين يصنع كل قطعة"],
+    lead: ["o", "7", "يطلع للعميل نص عام بدون عدد أيام.", "من 1 لين 60 يوم"],
+    stock: ["o", "10", "ينحسب صفر.", "بس إذا المعمل عنده مخزون"],
+    payout: ["o", "120", "نتفق عليه معك قبل أول طلب.", "اللي يوصلك عن كل قطعة، خاص"],
+    images: ["r", "من 3 لين 6 صور واضحة، الأولى هي الرئيسية", "ما ينرسل المنتج الجديد.", "JPG أو PNG أو WEBP، كل صورة أقل من 50 ميجا"],
+    files: ["o", "STL، STEP، Gerber، رسومات PDF", "ما يصير شي، بس أضفها إذا المعمل بيصنعه.", "كل ملف أقل من 50 ميجا، خاصة"],
+    brand_ar: ["r", "روبوتات د", "ما تنشأ صفحة علامتك.", "لين 40 حرف"],
+    brand_en: ["o", "D Robotics", "يُستخدم الاسم العربي.", "لين 40 حرف"],
+    bio: ["o", "مين أنت ووش تصنع، بدون أرقام أو حسابات", "صفحة علامتك تطلع بدون وصف.", "من 50 لين 400 حرف"],
+    logo: ["o", "صورة مربعة PNG بخلفية واضحة", "تطلع منتجاتك باسم العلامة بدون شعار.", "أقل من 2 ميجا"],
+    socials: ["o", "@yourname", "ما يصير شي، يشوفها المعمل بس.", ""],
+    avatar: ["o", "صورة واضحة لك أو لشعارك", "يطلع اسمك بس بدون صورة.", "صورة مربعة أقل من 2 ميجا"],
+    newEmail: ["r", "name@gmail.com", "", ""]
+  };
+  // examples for the English-language fields
+  HINT.tag_en = [HINT.tag[0], "Teaches kids coding through play", HINT.tag[2], HINT.tag[3]];
+  HINT.story_en = [HINT.story[0], "How the idea started, how it's made and who it's for", HINT.story[2], HINT.story[3]];
+  HINT.feat_en = [HINT.feat[0], "Rechargeable battery / Phone controlled", HINT.feat[2], HINT.feat[3]];
+  HINT.kw_en = [HINT.kw[0], "robot, coding, kids, gift", HINT.kw[2], HINT.kw[3]];
+  HINT.bio_en = [HINT.bio[0], "Who you are and what you make", HINT.bio[2], HINT.bio[3]];
+  function hint(key) {
+    var x = HINT[key]; if (!x) return "";
+    return '<small class="acc-hint"><b class="' + (x[0] === "r" ? "is-req" : "is-opt") + '">' + REQ[x[0]] + "</b>" +
+      (x[1] ? " · " + REQ.ex + " " + esc(x[1]) : "") + (x[2] ? " · " + REQ.empty + " " + esc(x[2]) : "") + (x[3] ? " · " + REQ.len + " " + esc(x[3]) : "") + "</small>";
+  }
   var SOCIALS = [["instagram", "Instagram"], ["x", "X"], ["tiktok", "TikTok"], ["snapchat", "Snapchat"], ["linkedin", "LinkedIn"], ["website", EN ? "Website" : "الموقع"]];
 
   var root = document.getElementById("acc");
@@ -140,9 +236,9 @@
     if (/INFA_BANNED|Database error saving new user/i.test(m)) return T.banned;
     return T.error + " " + m;
   }
-  function field(label, html) { return "<label>" + label + html + "</label>"; }
+  function field(label, html, key) { return "<label>" + label + html + (key ? hint(key) : "") + "</label>"; }
   function input(name, val, extra) { return '<input name="' + name + '" value="' + esc(val == null ? "" : val) + '"' + (extra || "") + ">"; }
-  function area(name, val, extra) { return '<textarea name="' + name + '" rows="2"' + (extra || "") + ">" + esc(val || "") + "</textarea>"; }
+  function area(name, val, extra) { extra = extra || ""; return '<textarea name="' + name + '"' + (/rows=/.test(extra) ? "" : ' rows="2"') + extra + ">" + esc(val || "") + "</textarea>"; }
   function select(name, opts, val) {
     return '<select name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
   }
@@ -196,10 +292,13 @@
       '<form class="acc-form" data-f="in">' + field(T.email, '<input name="email" type="email" required autocomplete="email">') +
       field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="current-password">') +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.signin + '</button><p class="acc-note" hidden></p>' +
-      '<a class="acc-link acc-forgot" target="_blank" rel="noopener" href="#">' + T.forgot + "</a></form>" +
-      '<form class="acc-form" data-f="up" hidden>' + field(T.name, '<input name="full_name" required>') +
-      field(T.phone, '<input name="phone" type="tel" required>') + field(T.email, '<input name="email" type="email" required autocomplete="email">') +
-      field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="new-password">') +
+      '<button type="button" class="acc-link acc-forgot">' + T.forgotQ + "</button>" +
+      '<div class="acc-help" hidden><p class="acc-sub" style="margin:0">' + T.forgotHow + "</p>" +
+      '<button type="button" class="infa-btn infa-btn--ghost" data-h="email">' + T.byEmail + "</button>" +
+      '<a class="infa-btn infa-btn--ghost" data-h="wa" target="_blank" rel="noopener" href="#">' + T.byWa + "</a></div></form>" +
+      '<form class="acc-form" data-f="up" hidden>' + field(T.name, '<input name="full_name" required maxlength="80">', "full_name") +
+      field(T.phone, '<input name="phone" type="tel" required maxlength="15">', "phone") + field(T.email, '<input name="email" type="email" required autocomplete="email">', "email") +
+      field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="new-password">', "password") +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.register + '</button><p class="acc-note" hidden></p></form></div>');
     root.appendChild(box);
     box.querySelectorAll(".acc-tabs button").forEach(function (b) {
@@ -209,9 +308,19 @@
         box.querySelector('[data-f="up"]').hidden = b.dataset.t !== "up";
       };
     });
-    var fin = box.querySelector('[data-f="in"]'), forgot = box.querySelector(".acc-forgot");
+    var fin = box.querySelector('[data-f="in"]'), help = box.querySelector(".acc-help"), waBtn = help.querySelector('[data-h="wa"]');
+    box.querySelector(".acc-forgot").onclick = function () { help.hidden = !help.hidden; };
+    help.querySelector('[data-h="email"]').onclick = function () {
+      var n = fin.querySelector(".acc-note"), em = fin.email.value.trim();
+      if (!em) { fin.email.focus(); return msg(n, T.needEmail, true); }
+      sb.rpc("request_password_help", { p_email: em, p_method: "email" });
+      sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }).then(function (r) {
+        msg(n, r.error ? T.emailFail : T.emailSent, !!r.error);
+      });
+    };
+    waBtn.addEventListener("click", function () { var em = fin.email.value.trim(); if (em) sb.rpc("request_password_help", { p_email: em, p_method: "whatsapp" }); });
     function forgotHref() {
-      forgot.href = waLink(WA, [EN ? "【Account recovery】" : "【استعادة حساب】",
+      waBtn.href = waLink(WA, [EN ? "【Account recovery】" : "【استعادة حساب】",
         EN ? "Hello, I forgot the password of my partner portal account." : "السلام عليكم، نسيت كلمة السر لحسابي في بوابة الشركاء.",
         (EN ? "*Email:* " : "*الإيميل:* ") + (fin.email.value.trim() || "—")]);
     }
@@ -230,26 +339,36 @@
     };
   }
 
-  function renderNewPassword() {
+  function renderNewPassword(tokenHash) {
     root.innerHTML = "";
     var f = h('<form class="acc-card acc-auth acc-form"><h2 class="acc-h" style="margin-top:0">' + T.newPass + "</h2>" +
       field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="new-password">') +
+      field(T.confirmPass, '<input name="password2" type="password" required minlength="8" autocomplete="new-password">') +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.setPass + '</button><p class="acc-note" hidden></p></form>');
     root.appendChild(f);
     f.onsubmit = function (e) {
-      e.preventDefault(); var n = f.querySelector(".acc-note");
-      sb.auth.updateUser({ password: f.password.value }).then(function (r) {
-        if (r.error) return msg(n, fail(r.error), true);
-        msg(n, T.passSaved); recovering = false; setTimeout(start, 1200);
-      });
+      e.preventDefault(); var n = f.querySelector(".acc-note"), btn = f.querySelector("button");
+      if (f.password.value !== f.password2.value) return msg(n, T.passMismatch, true);
+      btn.disabled = true;
+      (tokenHash ? sb.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" }) : Promise.resolve({}))
+        .then(function (v) {
+          if (v.error) throw new Error(T.linkBad);
+          return sb.auth.updateUser({ password: f.password.value });
+        }).then(function (r) {
+          if (r.error) throw r.error;
+          history.replaceState(null, "", location.pathname);
+          msg(n, T.passSaved); recovering = false; resetHash = null; setTimeout(start, 1200);
+        }).catch(function (err) { btn.disabled = false; msg(n, err.message === T.linkBad ? T.linkBad : fail(err), true); });
     };
   }
 
   // ---------------------------------------------------------------- shared views
   function header() {
-    var bar = h('<div class="acc-top"><div><span class="infa-eyebrow">' + (profile.role === "admin" ? T.admin : T.welcome) + "</span>" +
+    var pic = profile.avatar_path ? sb.storage.from("partner-logos").getPublicUrl(profile.avatar_path).data.publicUrl : "";
+    var bar = h('<div class="acc-top"><div class="acc-who">' + (pic ? '<img class="acc-avatar" src="' + esc(pic) + '" alt="">' : "") +
+      '<div><span class="infa-eyebrow">' + (profile.role === "admin" ? T.admin : T.welcome) + "</span>" +
       "<h1>" + esc(profile.brand_ar && !EN ? profile.brand_ar : profile.brand_en && EN ? profile.brand_en : profile.full_name || me.email) +
-      '</h1></div><button class="infa-btn infa-btn--ghost" type="button">' + T.signout + "</button></div>");
+      '</h1></div></div><button class="infa-btn infa-btn--ghost" type="button">' + T.signout + "</button></div>");
     bar.querySelector("button").onclick = function () { sb.auth.signOut().then(start); };
     return bar;
   }
@@ -288,7 +407,7 @@
     root.innerHTML = ""; root.appendChild(header());
     if (!profile.active) { root.appendChild(h('<p class="acc-msg">' + (profile.brand_ar || profile.maker_slug ? T.suspended : T.pending) + "</p>")); return; }
     var body = h('<div class="acc-body"></div>');
-    root.appendChild(tabs(T.tabs, ["products", "orders", "submit", "profile", "requests"], show));
+    root.appendChild(tabs(T.tabs, ["products", "orders", "submit", "profile", "requests", "settings"], show));
     root.appendChild(body);
     var data = null;
     function load() {
@@ -309,6 +428,7 @@
         if (k === "orders") body.appendChild(ownerOrders(data));
         if (k === "submit") body.appendChild(productForm(data.products, function () { data = null; }));
         if (k === "profile") body.appendChild(profileForm(function () { data = null; }));
+        if (k === "settings") body.appendChild(settingsView());
       });
     }
     show("products");
@@ -463,19 +583,19 @@
 
   function productForm(products, onSent) {
     var f = h('<form class="acc-card acc-form">' +
-      field(T.whichProduct, select("slug", [["", T.newProduct]].concat(products.map(function (p) { return [p.slug, p.name_ar || p.slug]; })), "")) +
-      '<div class="acc-2">' + field(T.nameAr, input("name_ar")) + field(T.nameEn, input("name_en", "", ' dir="ltr"')) + "</div>" +
-      '<div class="acc-2">' + field(T.tagAr, area("tagline_ar")) + field(T.tagEn, area("tagline_en", "", ' dir="ltr"')) + "</div>" +
-      '<div class="acc-2">' + field(T.storyAr, area("story_ar")) + field(T.storyEn, area("story_en", "", ' dir="ltr"')) + "</div>" +
-      '<div class="acc-2">' + field(T.featAr, area("feat_ar")) + field(T.featEn, area("feat_en", "", ' dir="ltr"')) + "</div>" +
-      '<div class="acc-2">' + field(T.kwAr, input("keywords_ar")) + field(T.kwEn, input("keywords_en", "", ' dir="ltr"')) + "</div>" +
-      '<div class="acc-2">' + field(T.price, input("price", "", ' type="number" min="0" step="1"')) +
-      field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner")) + "</div>" +
-      '<div class="acc-2">' + field(T.leadDays, input("lead_days", "7", ' type="number" min="0" max="365"')) +
-      field(T.stockQty, input("stock_qty", "", ' type="number" min="0"')) + "</div>" +
-      field(T.payoutPer, input("payout_per_unit", "", ' type="number" min="0" step="0.01"')) +
-      field(T.images, '<input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>') +
-      field(T.files, '<input name="files" type="file" multiple>') +
+      field(T.whichProduct, select("slug", [["", T.newProduct]].concat(products.map(function (p) { return [p.slug, p.name_ar || p.slug]; })), ""), "which") +
+      '<div class="acc-2">' + field(T.nameAr, input("name_ar", "", ' maxlength="60"'), "name_ar") + field(T.nameEn, input("name_en", "", ' dir="ltr" maxlength="60"'), "name_en") + "</div>" +
+      '<div class="acc-2">' + field(T.tagAr, area("tagline_ar", "", ' maxlength="120"'), "tag") + field(T.tagEn, area("tagline_en", "", ' dir="ltr" maxlength="120"'), "tag_en") + "</div>" +
+      '<div class="acc-2">' + field(T.storyAr, area("story_ar", "", ' maxlength="1500" rows="4"'), "story") + field(T.storyEn, area("story_en", "", ' dir="ltr" maxlength="1500" rows="4"'), "story_en") + "</div>" +
+      '<div class="acc-2">' + field(T.featAr, area("feat_ar", "", ' maxlength="600" rows="4"'), "feat") + field(T.featEn, area("feat_en", "", ' dir="ltr" maxlength="600" rows="4"'), "feat_en") + "</div>" +
+      '<div class="acc-2">' + field(T.kwAr, input("keywords_ar", "", ' maxlength="200"'), "kw") + field(T.kwEn, input("keywords_en", "", ' dir="ltr" maxlength="200"'), "kw_en") + "</div>" +
+      '<div class="acc-2">' + field(T.price, input("price", "", ' type="number" min="0" step="1"'), "price") +
+      field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner"), "how") + "</div>" +
+      '<div class="acc-2">' + field(T.leadDays, input("lead_days", "7", ' type="number" min="0" max="365"'), "lead") +
+      field(T.stockQty, input("stock_qty", "", ' type="number" min="0"'), "stock") + "</div>" +
+      field(T.payoutPer, input("payout_per_unit", "", ' type="number" min="0" step="0.01"'), "payout") +
+      field(T.images, '<input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>', "images") +
+      field(T.files, '<input name="files" type="file" multiple>', "files") +
       '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
     f.onsubmit = function (e) {
@@ -516,11 +636,11 @@
   function profileForm(onSent) {
     var so = profile.socials || {};
     var f = h('<form class="acc-card acc-form">' +
-      '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name)) + field(T.phone, input("phone", profile.phone, ' type="tel"')) + "</div>" +
-      '<div class="acc-2">' + field(T.brandAr, input("brand_ar", profile.brand_ar)) + field(T.brandEn, input("brand_en", profile.brand_en, ' dir="ltr"')) + "</div>" +
-      '<div class="acc-2">' + field(T.bioAr, area("bio_ar")) + field(T.bioEn, area("bio_en", "", ' dir="ltr"')) + "</div>" +
-      field(T.logo, '<input name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">') +
-      '<fieldset class="acc-fieldset"><legend>' + T.socialsT + '</legend><div class="acc-2">' +
+      '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" maxlength="15"'), "phone") + "</div>" +
+      '<div class="acc-2">' + field(T.brandAr, input("brand_ar", profile.brand_ar, ' maxlength="40"'), "brand_ar") + field(T.brandEn, input("brand_en", profile.brand_en, ' dir="ltr" maxlength="40"'), "brand_en") + "</div>" +
+      '<div class="acc-2">' + field(T.bioAr, area("bio_ar", "", ' maxlength="400" rows="3"'), "bio") + field(T.bioEn, area("bio_en", "", ' dir="ltr" maxlength="400" rows="3"'), "bio_en") + "</div>" +
+      field(T.logo, '<input name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">', "logo") +
+      '<fieldset class="acc-fieldset"><legend>' + T.socialsT + "</legend>" + hint("socials") + '<div class="acc-2">' +
       SOCIALS.map(function (s) { return field(s[1], input("s_" + s[0], so[s[0]], ' dir="ltr"')); }).join("") + "</div></fieldset>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
     f.onsubmit = function (e) {
@@ -545,6 +665,54 @@
     return f;
   }
 
+  // partner account settings: name, mobile, display picture, sign-in email, password
+  function settingsView() {
+    var wrap = h('<div class="acc-settings"></div>');
+    var pic = profile.avatar_path ? sb.storage.from("partner-logos").getPublicUrl(profile.avatar_path).data.publicUrl : "";
+    var a = h('<form class="acc-card acc-form"><h3 class="acc-h3">' + T.contactT + "</h3>" +
+      '<div class="acc-avatar-row">' + (pic ? '<img class="acc-avatar acc-avatar--lg" src="' + esc(pic) + '" alt="">' : '<span class="acc-avatar acc-avatar--lg acc-avatar--empty"></span>') +
+      field(T.avatar, '<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp">', "avatar") + "</div>" +
+      '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' required maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" required maxlength="15"'), "phone") + "</div>" +
+      '<button class="infa-btn infa-btn--amber" type="submit">' + T.saveChanges + '</button><p class="acc-note" hidden></p></form>');
+    a.onsubmit = function (e) {
+      e.preventDefault(); var n = a.querySelector(".acc-note"), btn = a.querySelector("button"); btn.disabled = true; msg(n, T.loading);
+      upload(a.avatar.files, "partner-logos", "avatar").then(function (paths) {
+        var upd = { full_name: a.full_name.value.trim(), phone: a.phone.value.trim() };
+        if (paths.length) upd.avatar_path = paths[0];
+        return sb.from("profiles").update(upd).eq("id", me.id).select("*").single();
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        profile = r.data; msg(n, T.saved);
+        var old = root.querySelector(".acc-top"); if (old) old.replaceWith(header());
+      }).catch(function (err) { msg(n, fail(err), true); }).then(function () { btn.disabled = false; });
+    };
+    var b = h('<form class="acc-card acc-form"><h3 class="acc-h3">' + T.newEmail + "</h3>" +
+      field(T.email, '<input name="email" type="email" required dir="ltr" value="' + esc(me.email) + '">', "newEmail") +
+      '<button class="infa-btn infa-btn--ghost" type="submit">' + T.saveChanges + '</button><p class="acc-note" hidden></p></form>');
+    b.onsubmit = function (e) {
+      e.preventDefault(); var n = b.querySelector(".acc-note"), em = b.email.value.trim();
+      if (em.toLowerCase() === String(me.email).toLowerCase()) return;
+      sb.auth.updateUser({ email: em }, { emailRedirectTo: location.origin + location.pathname }).then(function (r) {
+        if (r.error) return msg(n, /rate|smtp|send|email/i.test(r.error.message) ? T.emailFail : fail(r.error), true);
+        msg(n, T.emailChange);
+      });
+    };
+    var c = h('<form class="acc-card acc-form"><h3 class="acc-h3">' + T.passT + "</h3>" +
+      '<div class="acc-2">' + field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="new-password">', "password") +
+      field(T.confirmPass, '<input name="password2" type="password" required minlength="8" autocomplete="new-password">') + "</div>" +
+      '<button class="infa-btn infa-btn--ghost" type="submit">' + T.saveChanges + '</button><p class="acc-note" hidden></p></form>');
+    c.onsubmit = function (e) {
+      e.preventDefault(); var n = c.querySelector(".acc-note");
+      if (c.password.value !== c.password2.value) return msg(n, T.passMismatch, true);
+      sb.auth.updateUser({ password: c.password.value }).then(function (r) {
+        if (r.error) return msg(n, fail(r.error), true);
+        c.reset(); msg(n, T.passChanged);
+      });
+    };
+    wrap.appendChild(a); wrap.appendChild(b); wrap.appendChild(c);
+    return wrap;
+  }
+
   // ---------------------------------------------------------------- admin
   function renderAdmin() {
     root.innerHTML = ""; root.appendChild(header());
@@ -561,9 +729,10 @@
         sb.from("orders").select("*").eq("kind", "sale").order("created_at", { ascending: false }).limit(200),
         sb.from("order_private").select("*"),
         sb.from("banned_identities").select("*").order("created_at", { ascending: false }),
+        sb.from("password_help").select("*").eq("status", "open").order("created_at", { ascending: false }),
       ]).then(function (r) {
         D = { people: r[0].data || [], products: r[1].data || [], stats: r[2].data || [], queue: r[3].data || [],
-              orders: r[4].data || [], priv: r[5].data || [], bans: r[6].data || [] };
+              orders: r[4].data || [], priv: r[5].data || [], bans: r[6].data || [], help: r[7].data || [] };
       });
     }
     function person(id) { return D.people.find(function (x) { return x.id === id; }) || null; }
@@ -757,8 +926,34 @@
     return lf;
   }
 
+  function resetBox(p, li, n) {
+    return call("admin-partner", { action: "reset_link", user_id: p.id }).then(function (out) {
+      var old = li.querySelector(".acc-reset"); if (old) old.remove();
+      var box = h('<div class="acc-reset"><input readonly dir="ltr" value="' + esc(out.link) + '"><button type="button" class="infa-btn infa-btn--ghost">' + T.copy + "</button>" +
+        (p.phone ? '<a class="infa-btn infa-btn--main" target="_blank" rel="noopener" href="' + waLink(p.phone, [
+          "【استعادة حسابك في بوابة الشركاء】", "افتح هالرابط واختر كلمة سر جديدة (يشتغل مرة وحدة):", out.link]) + '">' + T.sendWa + "</a>" : "") + "</div>");
+      box.querySelector("button").onclick = function () { navigator.clipboard && navigator.clipboard.writeText(out.link); };
+      li.appendChild(box);
+    }).catch(function (e) { msg(n, fail(e), true); });
+  }
+
   function partners(D, done) {
-    var list = h('<ul class="acc-list"></ul>');
+    var wrap = h("<div></div>");
+    var hl = h('<div class="acc-card" style="margin-bottom:16px"><h3 class="acc-h3">' + T.helpT + '</h3><ul class="acc-list" style="margin-top:10px"></ul></div>');
+    var hul = hl.querySelector("ul");
+    if (!D.help.length) hul.innerHTML = "<li>" + T.helpEmpty + "</li>";
+    D.help.forEach(function (q) {
+      var p = D.people.find(function (x) { return x.id === q.user_id; });
+      var li = h('<li class="acc-req"><div><b dir="ltr">' + esc(q.email) + "</b><small> · " + (q.method === "email" ? T.viaEmail : T.viaWa) + " · " + date(q.created_at) +
+        " · " + esc(p ? (p.brand_ar || p.full_name) : T.noAccount) + '</small></div><div class="acc-actions"></div><p class="acc-note" hidden></p></li>');
+      var acts = li.querySelector(".acc-actions"), n = li.querySelector(".acc-note");
+      if (p) { var mk = h('<button type="button" class="infa-btn infa-btn--amber">' + T.makeLink + "</button>"); mk.onclick = function () { resetBox(p, li, n); }; acts.appendChild(mk); }
+      var ok = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.done + "</button>");
+      ok.onclick = function () { sb.from("password_help").update({ status: "done" }).eq("id", q.id).then(done); };
+      acts.appendChild(ok); hul.appendChild(li);
+    });
+    wrap.appendChild(hl);
+    var list = h('<ul class="acc-list"></ul>'); wrap.appendChild(list);
     D.people.filter(function (p) { return p.role !== "admin"; }).forEach(function (p) {
       var so = p.socials || {};
       var li = h('<li class="acc-req"><div><b>' + esc(p.brand_ar || p.full_name || "—") + "</b><small> · " + esc(p.full_name) + " · " + esc(p.phone) + " · " + esc(p.email) + "</small>" +
@@ -769,15 +964,20 @@
       var tog = h('<button type="button" class="infa-btn infa-btn--ghost">' + (p.active ? T.suspend : T.activate) + "</button>");
       tog.onclick = function () { tog.disabled = true; call("admin-partner", { action: "set_active", user_id: p.id, active: !p.active }).then(done).catch(function (e) { tog.disabled = false; msg(n, fail(e), true); }); };
       var reset = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.resetLink + "</button>");
-      reset.onclick = function () {
-        reset.disabled = true;
-        call("admin-partner", { action: "reset_link", user_id: p.id }).then(function (out) {
-          var box = h('<div class="acc-reset"><input readonly dir="ltr" value="' + esc(out.link) + '"><button type="button" class="infa-btn infa-btn--ghost">' + T.copy + "</button>" +
-            (p.phone ? '<a class="infa-btn infa-btn--main" target="_blank" rel="noopener" href="' + waLink(p.phone, [
-              "【استعادة حسابك في بوابة الشركاء】", "هذا رابط لمرة وحدة تختار فيه كلمة سر جديدة:", out.link]) + '">' + T.sendWa + "</a>" : "") + "</div>");
-          box.querySelector("button").onclick = function () { navigator.clipboard && navigator.clipboard.writeText(out.link); };
-          li.appendChild(box);
-        }).catch(function (e) { msg(n, fail(e), true); }).then(function () { reset.disabled = false; });
+      reset.onclick = function () { reset.disabled = true; resetBox(p, li, n).then(function () { reset.disabled = false; }); };
+      var edit = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.editContact + "</button>");
+      edit.onclick = function () {
+        if (li.querySelector(".acc-editc")) return;
+        var ef = h('<form class="acc-form acc-editc" style="flex-basis:100%"><div class="acc-2">' + field(T.name, input("full_name", p.full_name)) +
+          field(T.phone, input("phone", p.phone, ' type="tel"')) + "</div>" + field(T.newEmail, input("email", p.email, ' type="email" dir="ltr"')) +
+          '<button class="infa-btn infa-btn--amber" type="submit">' + T.saveChanges + "</button></form>");
+        ef.onsubmit = function (e) {
+          e.preventDefault();
+          call("admin-partner", { action: "update_contact", user_id: p.id, full_name: ef.full_name.value, phone: ef.phone.value,
+            email: ef.email.value.trim().toLowerCase() === String(p.email || "").toLowerCase() ? "" : ef.email.value })
+            .then(function () { msg(n, T.contactSaved); setTimeout(done, 900); }).catch(function (err) { msg(n, fail(err), true); });
+        };
+        li.appendChild(ef);
       };
       var del = h('<button type="button" class="infa-btn infa-btn--ghost acc-danger">' + T.del + "</button>"), armed = false;
       var ban = h('<label class="acc-check" hidden><input type="checkbox" checked> ' + T.banAlso + "</label>");
@@ -787,11 +987,11 @@
         call("admin-partner", { action: "delete", user_id: p.id, ban: ban.querySelector("input").checked }).then(function () { msg(n, T.deleted); setTimeout(done, 900); })
           .catch(function (e) { del.disabled = false; msg(n, fail(e), true); });
       };
-      acts.appendChild(tog); acts.appendChild(reset); acts.appendChild(del); acts.appendChild(ban);
+      acts.appendChild(tog); acts.appendChild(edit); acts.appendChild(reset); acts.appendChild(del); acts.appendChild(ban);
       list.appendChild(li);
     });
     if (!list.children.length) list.innerHTML = "<li>—</li>";
-    return list;
+    return wrap;
   }
 
   function bans(D, done) {
@@ -807,12 +1007,18 @@
   }
 
   // ---------------------------------------------------------------- start
+  var resetHash = (location.hash.match(/[#&]reset=([^&]+)/) || [])[1] || null;
+  var linkError = /error_code=otp_expired|error=access_denied/.test(location.hash);
   function start() {
-    if (recovering) return renderNewPassword();
+    if (resetHash || recovering) return renderNewPassword(resetHash);
     root.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
     sb.auth.getUser().then(function (r) {
       me = r.data && r.data.user;
-      if (!me) return renderAuth();
+      if (!me) {
+        renderAuth();
+        if (linkError) { linkError = false; history.replaceState(null, "", location.pathname); msg(root.querySelector('[data-f="in"] .acc-note'), T.linkBad, true); }
+        return;
+      }
       return sb.from("profiles").select("*").eq("id", me.id).single().then(function (p) {
         profile = p.data || { full_name: "", role: "partner", active: false };
         profile.role === "admin" ? renderAdmin() : renderOwner();
@@ -820,7 +1026,7 @@
     });
   }
   sb.auth.onAuthStateChange(function (ev) {
-    if (ev === "PASSWORD_RECOVERY") { recovering = true; renderNewPassword(); }
+    if (ev === "PASSWORD_RECOVERY") { recovering = true; renderNewPassword(null); }
     if (ev === "SIGNED_OUT") start();
   });
   if (/type=recovery/.test(location.hash)) recovering = true;
