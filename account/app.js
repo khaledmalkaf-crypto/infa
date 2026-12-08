@@ -438,6 +438,33 @@
       return { label_ar: la, value_ar: r.ar || r.en, label_en: le, value_en: r.en || r.ar };
     });
   }
+  // quick search across the portal
+  T.find = EN ? "Search: partner, mobile, email, product, order number…" : "ابحث: شريك، جوال، إيميل، منتج، رقم طلب…";
+  T.findOwn = EN ? "Search your products, orders and requests…" : "ابحث في منتجاتك وطلباتك…";
+  T.findIn = EN ? "Found in:" : "موجود في:";
+  T.findNone = EN ? "Nothing matches your search." : "ما فيه نتيجة لبحثك.";
+  function pnorm(t) {
+    return String(t == null ? "" : t).toLowerCase().replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+      .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+  }
+  function phoneForms(v) {   // 0555…, 555…, 966555… all find the same mobile
+    var d = pnorm(v).replace(/\D/g, ""); if (!d) return "";
+    var core = d.replace(/^00966|^966|^0/, "");
+    return [d, core, "0" + core, "966" + core].join(" ");
+  }
+  function qmatch(text, q) {
+    var t = pnorm(text), words = pnorm(q).trim().replace(/^#/, "").split(/\s+/).filter(Boolean);
+    return words.every(function (w) {
+      if (t.indexOf(w) > -1) return true;
+      var dw = w.replace(/\D/g, "").replace(/^00966|^966|^0/, "");
+      return dw.length >= 4 && t.replace(/\D/g, " ").indexOf(dw) > -1;
+    });
+  }
+  function searchBox(placeholder) {
+    var el = h('<div class="acc-find"><input type="search" autocomplete="off" placeholder="' + esc(placeholder) + '" aria-label="' + esc(placeholder) +
+      '"><div class="acc-find__hits" hidden></div></div>');
+    return { el: el, input: el.querySelector("input"), hits: el.querySelector(".acc-find__hits") };
+  }
   function guide(key) { return '<p class="acc-guide">' + GUIDE[key] + "</p>"; }
   function hint(key) {
     var x = HINT[key]; if (!x) return "";
@@ -645,10 +672,28 @@
   function renderOwner() {
     root.innerHTML = ""; root.appendChild(header());
     if (!profile.active) { root.appendChild(h('<p class="acc-msg">' + (profile.brand_ar || profile.maker_slug ? T.suspended : T.pending) + "</p>")); return; }
-    var body = h('<div class="acc-body"></div>');
-    root.appendChild(tabs(T.tabs, ["products", "orders", "submit", "profile", "requests", "settings"], show));
-    root.appendChild(body);
+    var body = h('<div class="acc-body"></div>'), cur = "products", q = "", timer;
+    var bar = tabs(T.tabs, ["products", "orders", "submit", "profile", "requests", "settings"], function (k) { cur = k; show(k); });
+    var fb = searchBox(T.findOwn);
+    root.appendChild(bar); root.appendChild(fb.el); root.appendChild(body);
+    fb.input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { q = fb.input.value.trim(); if (["products", "orders", "requests"].indexOf(cur) < 0) cur = "products"; show(cur); }, 200); });
     var data = null;
+    function pname(slug) { var p = data.products.find(function (x) { return x.slug === slug; }); return p ? [p.name_ar, p.name_en, slug].join(" ") : slug; }
+    function view() {
+      if (!q) return data;
+      return Object.assign({}, data, {
+        products: data.products.filter(function (p) { return qmatch([p.name_ar, p.name_en, p.slug].join(" "), q); }),
+        orders: data.orders.filter(function (o) { return qmatch(["#" + o.id, o.id, pname(o.slug), T.ostatus[o.status]].join(" "), q); }),
+        reqs: data.reqs.filter(function (r) { var pl = r.payload || {}; return qmatch([pl.name_ar, pl.name_en, pl.brand_ar, r.slug, T.kind[r.kind], T.rstatus[r.status]].join(" "), q); })
+      });
+    }
+    function counts(V) {
+      if (!q) { fb.hits.hidden = true; return; }
+      var n = { products: V.products.length, orders: V.orders.length, requests: V.reqs.length }, total = 0, html = "<span>" + T.findIn + "</span>";
+      Object.keys(n).forEach(function (k) { total += n[k]; if (n[k]) html += '<button type="button" data-k="' + k + '"' + (k === cur ? ' aria-pressed="true"' : "") + ">" + T.tabs[k] + " <b>" + n[k] + "</b></button>"; });
+      fb.hits.innerHTML = total ? html : "<span>" + T.findNone + "</span>"; fb.hits.hidden = false;
+      fb.hits.querySelectorAll("button").forEach(function (b) { b.onclick = function () { var t = bar.querySelector('[data-k="' + b.dataset.k + '"]'); if (t) t.click(); }; });
+    }
     function load() {
       return Promise.all([
         sb.from("products").select("*").order("created_at"),
@@ -661,10 +706,11 @@
     function show(k) {
       body.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
       (data ? Promise.resolve() : load()).then(function () {
+        var V = view(); counts(V);
         body.innerHTML = "";
-        if (k === "products") body.appendChild(productsView(data.products, data.stats, T.noProducts));
-        if (k === "requests") body.innerHTML = '<ul class="acc-list">' + (data.reqs.length ? data.reqs.map(function (r) { return requestRow(r); }).join("") : "<li>" + T.noRequests + "</li>") + "</ul>";
-        if (k === "orders") body.appendChild(ownerOrders(data));
+        if (k === "products") body.appendChild(productsView(V.products, data.stats, q ? T.findNone : T.noProducts));
+        if (k === "requests") body.innerHTML = '<ul class="acc-list">' + (V.reqs.length ? V.reqs.map(function (r) { return requestRow(r); }).join("") : "<li>" + (q ? T.findNone : T.noRequests) + "</li>") + "</ul>";
+        if (k === "orders") body.appendChild(ownerOrders(V));
         if (k === "submit") body.appendChild(productForm(data.products, function () { data = null; }));
         if (k === "profile") body.appendChild(profileForm(function () { data = null; }));
         if (k === "settings") body.appendChild(settingsView());
@@ -958,10 +1004,41 @@
   // ---------------------------------------------------------------- admin
   function renderAdmin() {
     root.innerHTML = ""; root.appendChild(header());
-    var body = h('<div class="acc-body"></div>');
-    root.appendChild(tabs(T.aTabs, ["queue", "orders", "products", "partners", "bans"], show));
-    root.appendChild(body);
+    var body = h('<div class="acc-body"></div>'), cur = "queue", q = "";
+    var bar = tabs(T.aTabs, ["queue", "orders", "products", "partners", "bans"], function (k) { cur = k; show(k); });
+    var fb = searchBox(T.find);
+    root.appendChild(bar); root.appendChild(fb.el); root.appendChild(body);
     var D = null;
+    var timer;
+    fb.input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { q = fb.input.value.trim(); show(cur); }, 200); });
+    function ownerText(id) { var p = id && person(id); return p ? [p.brand_ar, p.brand_en, p.full_name, p.email, phoneForms(p.phone)].join(" ") : ""; }
+    function productName(slug) { var p = D.products.find(function (x) { return x.slug === slug; }); return p ? [p.name_ar, p.name_en, slug, ownerText(p.owner_id)].join(" ") : slug; }
+    var TXT = {
+      people: function (p) { return [p.brand_ar, p.brand_en, p.full_name, p.email, phoneForms(p.phone), p.maker_slug].join(" "); },
+      products: function (p) { return [p.name_ar, p.name_en, p.slug, ownerText(p.owner_id)].join(" "); },
+      orders: function (o) { var pv = D.priv.find(function (x) { return x.order_id === o.id; }) || {};
+        return ["#" + o.id, o.id, productName(o.slug), T.ostatus[o.status], pv.customer, pv.contact, phoneForms(pv.contact), pv.note].join(" "); },
+      queue: function (r) { var pl = r.payload || {}; return [pl.name_ar, pl.name_en, pl.brand_ar, pl.brand_en, r.slug, ownerText(r.owner_id)].join(" "); },
+      bans: function (b) { return [b.email, phoneForms(b.phone), b.reason].join(" "); },
+      help: function (x) { return [x.email, ownerText(x.user_id)].join(" "); }
+    };
+    function view() {   // D narrowed to the search, list by list
+      if (!q) return D;
+      var V = Object.assign({}, D);
+      ["people", "products", "orders", "queue", "bans", "help"].forEach(function (k) {
+        V[k] = D[k].filter(function (x) { return (k === "people" && x.role === "admin") || qmatch(TXT[k](x), q); });
+      });
+      return V;
+    }
+    function counts(V) {
+      if (!q) { fb.hits.hidden = true; return; }
+      var n = { queue: V.queue.length, orders: V.orders.length, products: V.products.length,
+                partners: V.people.filter(function (p) { return p.role !== "admin"; }).length + V.help.length, bans: V.bans.length };
+      var total = 0, html = '<span>' + T.findIn + "</span>";
+      Object.keys(n).forEach(function (k) { total += n[k]; if (n[k]) html += '<button type="button" data-k="' + k + '"' + (k === cur ? ' aria-pressed="true"' : "") + ">" + T.aTabs[k] + " <b>" + n[k] + "</b></button>"; });
+      fb.hits.innerHTML = total ? html : "<span>" + T.findNone + "</span>"; fb.hits.hidden = false;
+      fb.hits.querySelectorAll("button").forEach(function (b) { b.onclick = function () { var t = bar.querySelector('[data-k="' + b.dataset.k + '"]'); if (t) t.click(); }; });
+    }
     function load() {
       return Promise.all([
         sb.from("profiles").select("*").order("created_at"),
@@ -981,22 +1058,24 @@
     function who(id) { var p = person(id); return p ? (p.brand_ar || p.full_name || p.email || id.slice(0, 8)) : "—"; }
     function reload(k) { D = null; show(k); }
     function show(k) {
+      cur = k;
       body.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
       (D ? Promise.resolve() : load()).then(function () {
+        var V = view(); counts(V);
         body.innerHTML = "";
         if (k === "queue") {
-          if (!D.queue.length) body.innerHTML = '<p class="acc-msg">' + T.queueEmpty + "</p>";
-          D.queue.forEach(function (r) { body.appendChild(reviewCard(r, person(r.owner_id), function () { reload("queue"); })); });
+          if (!V.queue.length) body.innerHTML = '<p class="acc-msg">' + (q ? T.findNone : T.queueEmpty) + "</p>";
+          V.queue.forEach(function (r) { body.appendChild(reviewCard(r, person(r.owner_id), function () { reload("queue"); })); });
         }
-        if (k === "orders") body.appendChild(adminOrders(D, who, person, function () { reload("orders"); }));
+        if (k === "orders") body.appendChild(adminOrders(Object.assign({}, D, { orders: V.orders }), who, person, function () { reload("orders"); }));
         if (k === "products") {
-          body.appendChild(productsView(D.products.map(function (p) {
+          body.appendChild(productsView(V.products.map(function (p) {
             return Object.assign({}, p, { extra: esc(who(p.owner_id)) + " · " + (T.made[p.fulfillment] || "") + (p.fulfillment === "stock" ? " (" + p.stock_qty + ")" : "") });
-          }), D.stats, T.noProductsAll));
-          body.appendChild(linkForm(D, function () { reload("products"); }));
+          }), D.stats, q ? T.findNone : T.noProductsAll));
+          if (!q) body.appendChild(linkForm(D, function () { reload("products"); }));
         }
-        if (k === "partners") body.appendChild(partners(D, function () { reload("partners"); }));
-        if (k === "bans") body.appendChild(bans(D, function () { reload("bans"); }));
+        if (k === "partners") body.appendChild(partners(Object.assign({}, D, { people: V.people, help: V.help }), function () { reload("partners"); }));
+        if (k === "bans") body.appendChild(bans(Object.assign({}, D, { bans: V.bans }), function () { reload("bans"); }));
       });
     }
     show("queue");
