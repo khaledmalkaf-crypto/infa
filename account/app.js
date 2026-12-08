@@ -336,36 +336,107 @@
     box_en: ["o", "The robot, a charging cable, a quick guide", "ما يطلع سطر محتويات العلبة في الصفحة الإنجليزية.", "لين 150 حرف"]
   };
   Object.keys(H4).forEach(function (k) { HINT[k] = H4[k]; });
-  function dimsFields(d) {
-    d = d || {};
-    var num = function (n, v) { return input(n, v, ' type="number" min="0" step="0.1"'); };
-    return '<fieldset class="acc-fieldset"><legend>' + T.dimsT + "</legend>" +
-      '<div class="acc-3">' + field(T.lenCm, num("d_l", d.l), "dim") + field(T.widCm, num("d_w", d.w), "dim") + field(T.heiCm, num("d_h", d.h), "dim") + "</div>" +
-      field(T.wtG, input("d_wt", d.wt, ' type="number" min="0" step="1"'), "wt") +
-      '<div class="acc-2">' + field(T.matAr, input("d_mat_ar", d.mat_ar, ' maxlength="60"'), "mat") + field(T.matEn, input("d_mat_en", d.mat_en, ' dir="ltr" maxlength="60"'), "mat_en") + "</div>" +
-      '<div class="acc-2">' + field(T.powAr, input("d_pow_ar", d.pow_ar, ' maxlength="80"'), "pow") + field(T.powEn, input("d_pow_en", d.pow_en, ' dir="ltr" maxlength="80"'), "pow_en") + "</div>" +
-      '<div class="acc-2">' + field(T.boxAr, input("d_box_ar", d.box_ar, ' maxlength="150"'), "box") + field(T.boxEn, input("d_box_en", d.box_en, ' dir="ltr" maxlength="150"'), "box_en") + "</div></fieldset>";
-  }
-  function readDims(f) {
-    var d = {};
-    ["l", "w", "h", "wt", "mat_ar", "mat_en", "pow_ar", "pow_en", "box_ar", "box_en"].forEach(function (k) { var v = f["d_" + k].value.trim(); if (v !== "") d[k] = v; });
-    return Object.keys(d).length ? d : null;
-  }
-  function specsFrom(d) {
-    var out = [], dash = function (v) { return v || "—"; };
-    if (d.l || d.w || d.h) {
-      var dims = dash(d.l) + " × " + dash(d.w) + " × " + dash(d.h);
-      out.push({ label_ar: "الأبعاد (طول × عرض × ارتفاع)", value_ar: dims + " سم", label_en: "Dimensions (L × W × H)", value_en: dims + " cm" });
+  // specifications: pick the details to show (size, weight, material, model, language…), each opens its own blanks
+  var SPEC_TYPES = [
+    { k: "dims", ar: "المقاسات", en: "Dimensions" },
+    { k: "weight", ar: "الوزن", en: "Weight" },
+    { k: "material", ar: "الخامة", en: "Material", exAr: "بلاستيك PLA وألمنيوم", exEn: "PLA plastic and aluminium" },
+    { k: "color", ar: "اللون", en: "Color", exAr: "أسود مطفي", exEn: "Matte black" },
+    { k: "model", ar: "الموديل", en: "Model", exAr: "الإصدار 2", exEn: "Version 2" },
+    { k: "language", ar: "اللغة", en: "Language", exAr: "عربي وإنجليزي", exEn: "Arabic and English" },
+    { k: "power", ar: "مصدر الطاقة", en: "Power", exAr: "بطارية 3.7 فولت قابلة للشحن، USB-C", exEn: "Rechargeable 3.7V battery, USB-C" },
+    { k: "connect", ar: "الاتصال", en: "Connectivity", exAr: "واي فاي وبلوتوث", exEn: "Wi-Fi and Bluetooth" },
+    { k: "age", ar: "العمر المناسب", en: "Suitable age", exAr: "من 8 سنوات", exEn: "8 years and up" },
+    { k: "box", ar: "محتويات العلبة", en: "In the box", exAr: "الجهاز، كيبل شحن، دليل استخدام", exEn: "The device, a charging cable, a guide" },
+    { k: "warranty", ar: "الضمان", en: "Warranty", exAr: "سنة ضد عيوب التصنيع", exEn: "One year against manufacturing defects" },
+    { k: "custom", ar: "خاصية أخرى", en: "Other detail" }
+  ];
+  var ST = EN ? {
+    title: "Product details (optional)", intro: "Pick the details you want to show. Each one opens its own blanks. Only what you add appears on the product page, as a neat table.",
+    add: "+ ", remove: "Remove", l: "Length", w: "Width", h: "Height", cm: "cm", g: "grams", valAr: "Arabic", valEn: "English",
+    labAr: "Name of the detail (Arabic)", labEn: "Name of the detail (English)",
+    hDims: "In centimetres, measure the product itself, not the box. A side left empty shows as a dash.",
+    hWeight: "In grams: 1200 = 1.2 kg. Helps calculate shipping.",
+    hText: "Up to 80 characters. If English is empty, the English page shows the Arabic.",
+    hCustom: "For anything not in the list, e.g. \"Processor\" → \"ESP32\". Up to 30 characters for the name, 80 for the value."
+  } : {
+    title: "تفاصيل المنتج (اختيارية)", intro: "اختر التفاصيل اللي تبي تبينها، وكل وحدة تفتح لك خاناتها تعبيها. اللي تضيفه بس يطلع في صفحة المنتج كجدول مرتب.",
+    add: "+ ", remove: "حذف", l: "الطول", w: "العرض", h: "الارتفاع", cm: "سم", g: "جرام", valAr: "عربي", valEn: "إنجليزي",
+    labAr: "اسم الخاصية (عربي)", labEn: "اسم الخاصية (إنجليزي)",
+    hDims: "بالسنتيمتر، قِس المنتج نفسه مو العلبة. اللي تتركه فاضي يطلع مكانه شرطة.",
+    hWeight: "بالجرام: 1200 = 1.2 كجم. يساعد في حساب الشحن.",
+    hText: "لين 80 حرف. لو تركت الإنجليزي فاضي، الصفحة الإنجليزية تطلع العربي.",
+    hCustom: "لأي شي مو في القائمة، مثل «المعالج» ← «ESP32». الاسم لين 30 حرف، والقيمة لين 80."
+  };
+  function specType(k) { return SPEC_TYPES.find(function (t) { return t.k === k; }) || SPEC_TYPES[SPEC_TYPES.length - 1]; }
+  function specBuilder(rows) {
+    var el = h('<fieldset class="acc-fieldset acc-specs"><legend>' + ST.title + '</legend><p class="acc-hint">' + ST.intro + "</p>" +
+      '<div class="acc-chips acc-specchips">' + SPEC_TYPES.map(function (t) {
+        return '<button type="button" data-k="' + t.k + '">' + ST.add + (EN ? t.en : t.ar) + "</button>";
+      }).join("") + '</div><div class="acc-specrows"></div></fieldset>');
+    var box = el.querySelector(".acc-specrows");
+    function sync() {
+      el.querySelectorAll(".acc-specchips button").forEach(function (b) {
+        b.disabled = b.dataset.k !== "custom" && !!box.querySelector('[data-row="' + b.dataset.k + '"]');
+      });
     }
-    if (d.wt) {
-      var g = Number(d.wt), kg = g >= 1000;
-      var v = kg ? String(Math.round(g / 10) / 100) : String(g);
-      out.push({ label_ar: "الوزن", value_ar: v + (kg ? " كجم" : " جرام"), label_en: "Weight", value_en: v + (kg ? " kg" : " g") });
+    function inp(cls, v, extra) { return '<input class="' + cls + '" value="' + esc(v == null ? "" : v) + '"' + (extra || "") + ">"; }
+    function addRow(r) {
+      var t = specType(r.k), head = '<div class="acc-specrow__head"><b>' + (EN ? t.en : t.ar) + '</b><button type="button" class="acc-link acc-specrm">' + ST.remove + "</button></div>", body;
+      if (r.k === "dims") {
+        var num = function (c, v, lab) { return "<label>" + lab + " (" + ST.cm + ")" + inp(c, v, ' type="number" min="0" step="0.1" placeholder="…"') + "</label>"; };
+        body = '<div class="acc-3">' + num("s-l", r.l, ST.l) + num("s-w", r.w, ST.w) + num("s-h", r.h, ST.h) + '</div><small class="acc-hint">' + ST.hDims + "</small>";
+      } else if (r.k === "weight") {
+        body = "<label>" + ST.g + inp("s-wt", r.wt, ' type="number" min="0" step="1" placeholder="…"') + '</label><small class="acc-hint">' + ST.hWeight + "</small>";
+      } else if (r.k === "custom") {
+        body = '<div class="acc-2"><label>' + ST.labAr + inp("s-lab-ar", r.lab_ar, ' maxlength="30" placeholder="…"') + "</label><label>" + ST.labEn + inp("s-lab-en", r.lab_en, ' maxlength="30" dir="ltr" placeholder="…"') + "</label></div>" +
+          '<div class="acc-2"><label>' + ST.valAr + inp("s-ar", r.ar, ' maxlength="80" placeholder="…"') + "</label><label>" + ST.valEn + inp("s-en", r.en, ' maxlength="80" dir="ltr" placeholder="…"') + "</label></div>" +
+          '<small class="acc-hint">' + ST.hCustom + "</small>";
+      } else {
+        body = '<div class="acc-2"><label>' + ST.valAr + inp("s-ar", r.ar, ' maxlength="80" placeholder="' + esc(t.exAr || "…") + '"') + "</label><label>" + ST.valEn +
+          inp("s-en", r.en, ' maxlength="80" dir="ltr" placeholder="' + esc(t.exEn || "…") + '"') + '</label></div><small class="acc-hint">' + ST.hText + "</small>";
+      }
+      var row = h('<div class="acc-specrow" data-row="' + r.k + '">' + head + body + "</div>");
+      row.querySelector(".acc-specrm").onclick = function () { row.remove(); sync(); };
+      box.appendChild(row); sync();
+      var first = row.querySelector("input"); if (first && !r.fromData) first.focus();
     }
-    if (d.mat_ar || d.mat_en) out.push({ label_ar: "الخامة", value_ar: d.mat_ar || d.mat_en, label_en: "Material", value_en: d.mat_en || d.mat_ar });
-    if (d.pow_ar || d.pow_en) out.push({ label_ar: "مصدر الطاقة", value_ar: d.pow_ar || d.pow_en, label_en: "Power", value_en: d.pow_en || d.pow_ar });
-    if (d.box_ar || d.box_en) out.push({ label_ar: "محتويات العلبة", value_ar: d.box_ar || d.box_en, label_en: "In the box", value_en: d.box_en || d.box_ar });
-    return out;
+    el.querySelectorAll(".acc-specchips button").forEach(function (b) { b.onclick = function () { addRow({ k: b.dataset.k }); }; });
+    (rows || []).forEach(function (r) { addRow(Object.assign({ fromData: true }, r)); });
+    function val(row, c) { var i = row.querySelector("." + c); return i ? i.value.trim() : ""; }
+    return {
+      el: el,
+      read: function () {
+        var out = [];
+        box.querySelectorAll(".acc-specrow").forEach(function (row) {
+          var k = row.dataset.row, r = { k: k };
+          if (k === "dims") { r.l = val(row, "s-l"); r.w = val(row, "s-w"); r.h = val(row, "s-h"); if (!(r.l || r.w || r.h)) return; }
+          else if (k === "weight") { r.wt = val(row, "s-wt"); if (!r.wt) return; }
+          else { r.ar = val(row, "s-ar"); r.en = val(row, "s-en"); if (k === "custom") { r.lab_ar = val(row, "s-lab-ar"); r.lab_en = val(row, "s-lab-en"); if (!(r.lab_ar || r.lab_en)) return; } if (!(r.ar || r.en)) return; }
+          out.push(r);
+        });
+        return out;
+      }
+    };
+  }
+  // the old fixed fields (sent before this builder existed) become builder rows
+  function rowsFromDims(d) {
+    if (!d) return [];
+    var rows = [];
+    if (d.l || d.w || d.h) rows.push({ k: "dims", l: d.l, w: d.w, h: d.h });
+    if (d.wt) rows.push({ k: "weight", wt: d.wt });
+    [["material", "mat"], ["power", "pow"], ["box", "box"]].forEach(function (x) { if (d[x[1] + "_ar"] || d[x[1] + "_en"]) rows.push({ k: x[0], ar: d[x[1] + "_ar"], en: d[x[1] + "_en"] }); });
+    return rows;
+  }
+  function specsOut(rows) {
+    var dash = function (v) { return v || "—"; };
+    return rows.map(function (r) {
+      var t = specType(r.k);
+      if (r.k === "dims") { var d = dash(r.l) + " × " + dash(r.w) + " × " + dash(r.h); return { label_ar: "الأبعاد (طول × عرض × ارتفاع)", value_ar: d + " سم", label_en: "Dimensions (L × W × H)", value_en: d + " cm" }; }
+      if (r.k === "weight") { var g = Number(r.wt), kg = g >= 1000, v = kg ? String(Math.round(g / 10) / 100) : String(g); return { label_ar: "الوزن", value_ar: v + (kg ? " كجم" : " جرام"), label_en: "Weight", value_en: v + (kg ? " kg" : " g") }; }
+      var la = r.k === "custom" ? (r.lab_ar || r.lab_en) : t.ar, le = r.k === "custom" ? (r.lab_en || r.lab_ar) : t.en;
+      return { label_ar: la, value_ar: r.ar || r.en, label_en: le, value_en: r.en || r.ar };
+    });
   }
   function guide(key) { return '<p class="acc-guide">' + GUIDE[key] + "</p>"; }
   function hint(key) {
@@ -757,7 +828,7 @@
       '<div class="acc-2">' + field(T.storyAr, area("story_ar", "", ' maxlength="1500" rows="4"'), "story") + field(T.storyEn, area("story_en", "", ' dir="ltr" maxlength="1500" rows="4"'), "story_en") + "</div>" +
       '<div class="acc-2">' + field(T.featAr, area("feat_ar", "", ' maxlength="600" rows="4"'), "feat") + field(T.featEn, area("feat_en", "", ' dir="ltr" maxlength="600" rows="4"'), "feat_en") + "</div>" +
       '<div class="acc-2">' + field(T.kwAr, input("keywords_ar", "", ' maxlength="200"'), "kw") + field(T.kwEn, input("keywords_en", "", ' dir="ltr" maxlength="200"'), "kw_en") + "</div>" +
-      dimsFields() +
+      '<div class="acc-specs-slot"></div>' +
       '<div class="acc-2">' + field(T.price, input("price", "", ' type="number" min="0" step="1"'), "price") +
       field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner"), "how") + "</div>" +
       '<div class="acc-2">' + field(T.leadDays, input("lead_days", "7", ' type="number" min="0" max="365"'), "lead") +
@@ -767,6 +838,7 @@
       field(T.files, '<input name="files" type="file" multiple>', "files") +
       '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
+    var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el);
     f.onsubmit = function (e) {
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
@@ -782,7 +854,7 @@
       if (f.payout_per_unit.value !== "") payload.payout_per_unit = parseFloat(f.payout_per_unit.value);
       if (fa.length) payload.features = fa.map(function (a, i) { return { ar: a, en: fe[i] || "" }; });
       payload.terms_accepted_at = new Date().toISOString();
-      var dm = readDims(f); if (dm) { payload.dims = dm; payload.specs = specsFrom(dm); }
+      var sr = specs.read(); if (sr.length) { payload.spec_rows = sr; payload.specs = specsOut(sr); }
       upload(f.images.files, "partner-files", "images").then(function (imgs) {
         if (imgs.length) payload.images = imgs.map(function (p) { return { path: p, alt_ar: payload.name_ar || "", alt_en: payload.name_en || "" }; });
         return upload(f.files.files, "partner-files", "files");
@@ -943,7 +1015,7 @@
         '<div class="acc-2">' + field(T.featAr, area("feat_ar", (pl.features || []).map(function (x) { return x.ar; }).join("\n"), ' rows="4"'), "a_feat") +
         field(T.featEn, area("feat_en", (pl.features || []).map(function (x) { return x.en; }).join("\n"), ' dir="ltr" rows="4"'), "a_feat") + "</div>" +
         '<div class="acc-2">' + field(T.kwAr, input("keywords_ar", pl.keywords_ar, ' maxlength="200"'), "a_kw") + field(T.kwEn, input("keywords_en", pl.keywords_en, ' dir="ltr" maxlength="200"'), "a_kw") + "</div>" +
-        dimsFields(pl.dims) +
+        '<div class="acc-specs-slot"></div>' +
         '<div class="acc-2">' + field(T.price, input("price", pl.price, ' type="number" min="0"'), "a_price") +
         field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], pl.fulfillment || "partner"), "a_how") + "</div>" +
         '<div class="acc-2">' + field(T.leadDays, input("lead_days", pl.lead_days, ' type="number" min="0"'), "a_lead") +
@@ -959,6 +1031,8 @@
       '<div class="acc-actions"><button type="button" class="infa-btn infa-btn--amber" data-a="ok">' + T.approve + "</button>" +
       '<button type="button" class="infa-btn infa-btn--ghost" data-a="changes">' + T.askChanges + "</button>" +
       '<button type="button" class="infa-btn infa-btn--ghost" data-a="rejected">' + T.reject + "</button></div>" + guide("review") + '<p class="acc-note" hidden></p></form>');
+    var specs = isProfile ? null : specBuilder(pl.spec_rows || rowsFromDims(pl.dims));
+    if (specs) card.querySelector(".acc-specs-slot").replaceWith(specs.el);
     var imgs = isProfile ? (pl.logo_path ? [{ path: pl.logo_path, bucket: "partner-logos" }] : [])
       : (pl.images || []).filter(function (i) { return i.path; }).map(function (i) { return { path: i.path, bucket: "partner-files" }; });
     imgs.forEach(function (im, i) {
@@ -984,7 +1058,7 @@
       if (!isProfile) {
         ["price", "lead_days", "stock_qty"].forEach(function (k) { if (f[k].value !== "") o[k] = parseInt(f[k].value, 10); });
         if (f.payout_per_unit.value !== "") o.payout_per_unit = parseFloat(f.payout_per_unit.value);
-        var dm = readDims(f); if (dm) { o.dims = dm; o.specs = specsFrom(dm); }
+        if (specs) { var sr = specs.read(); o.spec_rows = sr; if (sr.length || pl.spec_rows || pl.dims) o.specs = specsOut(sr); }
         var fa = lines(f.feat_ar.value), fe = lines(f.feat_en.value);
         o.features = fa.map(function (a, i) { return { ar: a, en: fe[i] || "" }; });
         if (pl.images) o.images = pl.images.map(function (im, i) {
