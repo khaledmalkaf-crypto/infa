@@ -216,21 +216,38 @@ html .site-head nav a.is-here{box-shadow:inset 0 -2px 0 #3d6df2}
 .st-buynow{width:100%;justify-content:center;font-size:17px;padding:16px}
 .st-pay{font-size:13.5px;color:var(--mute);text-align:center;margin:10px 0 0}
 .st-or{font-size:14px;font-weight:700;margin:18px 0 8px}
-.st-rv{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
-.st-rv h2{margin:0 0 14px}.st-rv h3{margin:0;font-size:18px}
-.st-rv__sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}.st-rv__big{font-size:40px;line-height:1;color:var(--ink)}
-.st-rv__st{color:#e39b2d;letter-spacing:2px;font-size:18px}.st-rv__sum small,.st-rv__top small{color:var(--mute)}
-.st-rv__list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
-.st-rv__list li{padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
-.st-rv__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.st-rv__list p{margin:8px 0 0;color:var(--ink-2);line-height:1.9;white-space:pre-line}
-.st-rv__empty{color:var(--ink-2);margin:0 0 18px}
-.st-rv__form{display:grid;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
-.st-rv__form label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--ink)}
-.st-rv__form input,.st-rv__form textarea{font:inherit;font-weight:400;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
-.st-rv__form small{color:var(--mute)}.st-rv__form .infa-btn{justify-self:start}
-.st-rv__stars{display:flex;gap:4px}.st-rv__stars button{font-size:30px;line-height:1;background:none;border:0;padding:2px;cursor:pointer;color:var(--line)}
-.st-rv__stars button.is-on{color:#e39b2d}
-.st-rv__msg{margin:0;font-weight:700;color:#1e8e5a}.st-rv__msg.is-bad{color:#c0392b}
+.st-rv{margin:16px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.st-rv__bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.st-rv h2{margin:0;font-size:14.5px;font-weight:800;color:var(--ink)}
+.st-rv__write{font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
+.st-rv__avg{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px;padding:6px;border-radius:10px;background:var(--paper)}
+.st-rv__avg b{font-size:20px;line-height:1;color:var(--ink)}.st-rv__avg small{font-size:12px;color:var(--mute)}
+.st-rv__st{color:#e39b2d;letter-spacing:1px;font-size:13px;white-space:nowrap}
+.st-rv__empty{margin:8px 0 0;font-size:12.5px;color:var(--mute)}
+.st-rv__list{list-style:none;margin:6px 0 0;padding:0}
+.st-rv__list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.st-rv__list li:first-child{border-top:0}
+.st-rv__main{flex:1;min-width:0}
+.st-rv__top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}.st-rv__top b{color:var(--ink)}.st-rv__top small{color:var(--mute);font-size:11.5px}
+.st-rv__list p{margin:2px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.st-rv__thumb{position:relative;flex:none;width:52px;height:52px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--paper)}
+.st-rv__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.st-rv__cam{position:absolute;bottom:2px;inset-inline-start:2px;font-size:10px;line-height:1;background:rgba(255,255,255,.85);border-radius:5px;padding:1px 2px}
+.st-rv__more{display:block;margin:6px auto 0;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.st-rv__form{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.st-rv__form[hidden]{display:none}
+.st-rv,.st-rv *{box-sizing:border-box}.st-rv [hidden]{display:none!important}.st-rv__form > *{min-width:0;max-width:100%}
+.st-rv__form input:not([type=file]),.st-rv__form textarea{width:100%;font:inherit;font-size:13.5px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.st-rv__form small{color:var(--mute);font-size:11.5px}.st-rv__form .infa-btn{justify-self:start;padding:8px 18px;font-size:14px}
+.st-rv__stars{display:flex;gap:2px}.st-rv__stars button{font-size:24px;line-height:1;background:none;border:0;padding:1px;cursor:pointer;color:var(--line)}.st-rv__stars button.is-on{color:#e39b2d}
+.st-rv__ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-rv__add{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px dashed var(--line);background:var(--paper);font-size:12.5px;color:var(--ink)}
+.st-rv__add svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.st-rv__prev{position:relative;width:52px;height:52px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.st-rv__prev img{width:100%;height:100%;object-fit:cover}
+.st-rv__prev button{position:absolute;top:2px;inset-inline-end:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.st-rv__msg{margin:0;font-size:13px;font-weight:700;color:#1e8e5a}.st-rv__msg.is-bad{color:#c0392b}
+.st-lb{position:fixed;inset:0;z-index:1000;background:rgba(4,8,20,.88);display:grid;place-items:center;padding:20px}.st-lb[hidden]{display:none}
+.st-lb img{max-width:min(92vw,1100px);max-height:86vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.st-lb__x{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#0a1430;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .st-story{margin-top:clamp(36px,5vw,60px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
 .st-story h2{font-size:22px;margin:0 0 10px}.st-story p{margin:0;font-size:16.5px;line-height:2;color:#3a3a3c}
 @media(max-width:980px){.st-grid{grid-template-columns:repeat(2,1fr)}.st-prod{grid-template-columns:1fr}.st-gallery__main{aspect-ratio:1}}
@@ -276,6 +293,23 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
       
       <span class="st-price">270 <small>ر.س</small></span>
       <p class="infa-lead">منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل</p>
+      <section class="st-rv" id="reviews" data-slug="wooden-desk-organizer" aria-label="آراء العملاء على هذا المنتج">
+        <div class="st-rv__bar"><h2>آراء العملاء على هذا المنتج</h2><button type="button" class="st-rv__write">اكتب رأيك</button></div>
+        <div class="st-rv__avg" hidden></div>
+        <p class="st-rv__empty">ما فيه آراء للحين. كن أول من يقيّم هالمنتج.</p>
+        <ul class="st-rv__list"></ul>
+        <button type="button" class="st-rv__more" hidden>اعرض المزيد</button>
+        <form class="st-rv__form" novalidate hidden>
+          <div class="st-rv__stars" role="radiogroup" aria-label="تقييمك"><button type="button" data-r="1" aria-label="1">★</button><button type="button" data-r="2" aria-label="2">★</button><button type="button" data-r="3" aria-label="3">★</button><button type="button" data-r="4" aria-label="4">★</button><button type="button" data-r="5" aria-label="5">★</button></div>
+          <input name="name" maxlength="40" autocomplete="given-name" placeholder="اسمك (يظهر مع رأيك)" aria-label="اسمك (يظهر مع رأيك)">
+          <textarea name="body" maxlength="600" rows="2" placeholder="رأيك في المنتج" aria-label="رأيك في المنتج"></textarea>
+          <div class="st-rv__ph"><label class="st-rv__add"><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>أضف صورة للمنتج (اختياري)</span></label><span class="st-rv__prev" hidden><img alt=""><button type="button" aria-label="إزالة الصورة">×</button></span></div>
+          <button class="infa-btn infa-btn--amber" type="submit">أرسل رأيك</button>
+          <p class="st-rv__msg" role="status" hidden></p>
+          <small>يظهر رأيك بعد مراجعته. لا تكتب أرقام تواصل أو روابط.</small>
+        </form>
+        <div class="st-lb" hidden role="dialog" aria-modal="true" aria-label="صورة العميل"><button type="button" class="st-lb__x" aria-label="إغلاق">×</button><img alt=""></div>
+      </section>
       <ul class="st-list"><li>قطعة واحدة من الخشب الطبيعي وكل قطعه لها عروق خشب مختلفة</li><li>تموجات تمسك القلم والمفاتيح</li><li>ناعمة</li><li>حافة مرفوعة تحمي الاغراض من السقوط</li><li>تنفع للمكتب والمدخل وطاولة صالة الجلوس</li></ul>
       <table class="st-specs"><tr><th>الأبعاد (طول × عرض × ارتفاع)</th><td>45 × 20 × 4 سم</td></tr><tr><th>الخامة</th><td>خشب طبيعي</td></tr></table>
       
@@ -283,26 +317,11 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
         <div class="st-qty" aria-label="الكمية"><button type="button" data-step="1" aria-label="زيادة">+</button><output id="st-qty">1</output><button type="button" data-step="-1" aria-label="إنقاص">−</button></div>
         <a class="infa-btn infa-btn--amber" id="st-buy" href="#" target="_blank" rel="noopener">اطلب عبر الواتساب <i>←</i></a>
       </div>
-      <p class="st-note">تُصنع القطعة بعد طلبك خلال 4 أيام تقريباً، ونأكد معك موعد التوصيل.</p>
+      <p class="st-note">تُصنع القطعة بعد طلبك، ومدة التصنيع 4 أيام تقريباً، ونأكد معك موعد التوصيل.</p>
       <p class="st-date">أُضيف للمتجر في 8 ديسمبر 2026</p>
     </div>
   </div>
   <div class="st-story" data-reveal><h2>قصة المنتج</h2><p>لطالما بحثت عن قطعة تجمع بين البساطة والفخامة والاختلاف، فاستلهمت تصميمها من جمال النفود ودفء ألوان الصحراء وعراقة الخشب، لتجسد أصالة المكان بلمسة عصرية أنيقة.</p></div>
-  <section class="st-rv" id="reviews" data-slug="wooden-desk-organizer">
-    <h2>آراء العملاء</h2>
-    <p class="st-rv__sum" hidden></p>
-    <ul class="st-rv__list"></ul>
-    <p class="st-rv__empty">ما فيه آراء للحين. كن أول من يقيّم هالمنتج.</p>
-    <form class="st-rv__form" novalidate>
-      <h3>اكتب رأيك</h3>
-      <div class="st-rv__stars" role="radiogroup" aria-label="تقييمك"><button type="button" data-r="1" aria-label="1">★</button><button type="button" data-r="2" aria-label="2">★</button><button type="button" data-r="3" aria-label="3">★</button><button type="button" data-r="4" aria-label="4">★</button><button type="button" data-r="5" aria-label="5">★</button></div>
-      <label>اسمك (يظهر مع رأيك)<input name="name" maxlength="40" autocomplete="given-name"></label>
-      <label>رأيك في المنتج<textarea name="body" maxlength="600" rows="3"></textarea></label>
-      <button class="infa-btn infa-btn--amber" type="submit">أرسل رأيك</button>
-      <p class="st-rv__msg" role="status" hidden></p>
-      <small>يظهر رأيك بعد مراجعته. لا تكتب أرقام تواصل أو روابط.</small>
-    </form>
-  </section>
 </div></section>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "صينية (تلال) الخشبية", "description": "منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل", "image": ["https://lab.infa-ksa.com/images/store/wooden-desk-organizer-mxe799c7-1.jpeg", "https://lab.infa-ksa.com/images/store/wooden-desk-organizer-mxe799px-2.jpeg", "https://lab.infa-ksa.com/images/store/wooden-desk-organizer-mxee73rz-4.jpg"], "brand": {"@type": "Brand", "name": "معمل مصنع الابتكار"}, "keywords": "خشب، طبيعة، زينة، منظم، طاولة، مدخل، صاله، مكتب، فخم، تزيين،", "offers": {"@type": "Offer", "price": 270, "priceCurrency": "SAR", "url": "https://lab.infa-ksa.com/store/wooden-desk-organizer/", "availability": "https://schema.org/PreOrder"}}</script>
@@ -603,41 +622,71 @@ if (document.readyState === 'loading') {
 (function(){
   var box=document.querySelector('.st-rv'), c=window.INFA_SB;
   if(!box||!c||!c.url){ if(box) box.hidden=true; return; }
-  var EN=document.documentElement.lang==='en', slug=box.dataset.slug, H={apikey:c.key,Authorization:'Bearer '+c.key};
-  var L=EN?{of:'out of 5',n:function(k){return k+(k===1?' review':' reviews');},ok:'Thank you! Your review will show once we check it.',soon:'You already reviewed this product today.',
-            busy:'Lots of reviews right now, please try again later.',need:'Pick a rating and write your name.',err:'It could not be sent, please try again.',loc:'en-GB'}
-         :{of:'من 5',n:function(k){return k===1?'رأي واحد':k===2?'رأيين':k+(k<11?' آراء':' رأي');},ok:'شكراً لك! رأيك يظهر بعد ما نراجعه.',soon:'سبق وقيّمت هالمنتج اليوم.',
-            busy:'فيه ضغط حالياً، جرّب بعد شوي.',need:'اختر التقييم واكتب اسمك.',err:'ما انرسل، جرّب مرة ثانية.',loc:'ar-SA-u-ca-gregory'};
-  var list=box.querySelector('.st-rv__list'), sum=box.querySelector('.st-rv__sum'), empty=box.querySelector('.st-rv__empty');
+  var EN=document.documentElement.lang==='en', slug=box.dataset.slug, H={apikey:c.key,Authorization:'Bearer '+c.key}, PH=c.url+'/storage/v1/object/public/review-photos/';
+  var L=EN?{n:function(k){return k+(k===1?' review':' reviews');},more:'Show more',ok:'Thank you! Your review will show once we check it.',soon:'You already reviewed this product today.',
+            busy:'Lots of reviews right now, please try again later.',need:'Pick a rating and write your name.',err:'It could not be sent, please try again.',loc:'en-GB',zoom:'Enlarge photo',big:'The photo is too large.',hasPh:'with photo'}
+         :{n:function(k){return k===1?'رأي واحد':k===2?'رأيين':k+(k<11?' آراء':' رأي');},more:'اعرض المزيد',ok:'شكراً لك! رأيك يظهر بعد ما نراجعه.',soon:'سبق وقيّمت هالمنتج اليوم.',
+            busy:'فيه ضغط حالياً، جرّب بعد شوي.',need:'اختر التقييم واكتب اسمك.',err:'ما انرسل، جرّب مرة ثانية.',loc:'ar-SA-u-ca-gregory',zoom:'كبّر الصورة',big:'الصورة كبيرة مرة.',hasPh:'مع صورة'};
+  var list=box.querySelector('.st-rv__list'), avgBox=box.querySelector('.st-rv__avg'), empty=box.querySelector('.st-rv__empty'), more=box.querySelector('.st-rv__more');
+  var lb=box.querySelector('.st-lb'), lbImg=lb.querySelector('img');
   function stars(n){ return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n); }
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
-  fetch(c.url+'/rest/v1/product_reviews?select=name,rating,body,created_at&status=eq.approved&slug=eq.'+encodeURIComponent(slug)+'&order=created_at.desc&limit=60',{headers:H})
-    .then(function(r){ return r.ok?r.json():[]; }).then(function(rows){
-      if(!rows.length) return;
+  function openLb(src){ lbImg.src=src; lb.hidden=false; document.body.style.overflow='hidden'; lb.querySelector('.st-lb__x').focus(); }
+  function closeLb(){ lb.hidden=true; lbImg.src=''; document.body.style.overflow=''; }
+  lb.addEventListener('click',function(e){ if(e.target!==lbImg) closeLb(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!lb.hidden) closeLb(); });
+  var rows=[], shown=0, STEP=4;
+  function item(x){
+    var li=el('li'), main=el('div','st-rv__main'), top=el('div','st-rv__top');
+    top.appendChild(el('b','',x.name)); top.appendChild(el('span','st-rv__st',stars(x.rating)));
+    top.appendChild(el('small','',new Date(x.created_at).toLocaleDateString(L.loc,{year:'numeric',month:'short',day:'numeric'})));
+    main.appendChild(top); if(x.body) main.appendChild(el('p','',x.body)); li.appendChild(main);
+    if(x.photo){ var tb=el('button','st-rv__thumb'); tb.type='button'; tb.setAttribute('aria-label',L.zoom+' ('+L.hasPh+')'); var im=el('img'); im.src=PH+x.photo; im.alt=''; im.loading='lazy'; tb.appendChild(im);
+      tb.appendChild(el('span','st-rv__cam','📷')); tb.addEventListener('click',function(){ openLb(PH+x.photo); }); li.appendChild(tb); li.classList.add('has-ph'); }
+    return li;
+  }
+  function draw(){ rows.slice(shown, shown+STEP).forEach(function(x){ list.appendChild(item(x)); }); shown=Math.min(rows.length, shown+STEP); more.hidden=shown>=rows.length; STEP++; }
+  more.addEventListener('click',draw);
+  fetch(c.url+'/rest/v1/product_reviews?select=name,rating,body,created_at,photo&status=eq.approved&slug=eq.'+encodeURIComponent(slug)+'&order=created_at.desc&limit=200',{headers:H})
+    .then(function(r){ return r.ok?r.json():[]; }).then(function(r){
+      rows=r||[]; if(!rows.length) return;
       empty.hidden=true;
-      var avg=rows.reduce(function(a,x){ return a+x.rating; },0)/rows.length;
-      sum.hidden=false; sum.innerHTML=''; sum.appendChild(el('b','st-rv__big',avg.toFixed(1)));
-      sum.appendChild(el('span','st-rv__st',stars(Math.round(avg)))); sum.appendChild(el('small','',L.of+' · '+L.n(rows.length)));
-      rows.forEach(function(x){
-        var li=el('li'); var top=el('div','st-rv__top');
-        top.appendChild(el('b','',x.name)); top.appendChild(el('span','st-rv__st',stars(x.rating)));
-        top.appendChild(el('small','',new Date(x.created_at).toLocaleDateString(L.loc,{year:'numeric',month:'long',day:'numeric'})));
-        li.appendChild(top); if(x.body) li.appendChild(el('p','',x.body)); list.appendChild(li);
-      });
+      var avg=rows.reduce(function(a,x){ return a+x.rating; },0)/rows.length, photos=rows.filter(function(x){ return x.photo; }).length;
+      avgBox.hidden=false; avgBox.innerHTML='';
+      avgBox.appendChild(el('b','',avg.toFixed(1))); avgBox.appendChild(el('span','st-rv__st',stars(Math.round(avg))));
+      avgBox.appendChild(el('small','',L.n(rows.length)+(photos?' · 📷 '+photos:'')));
+      draw();
     }).catch(function(){});
   var f=box.querySelector('form'), msg=box.querySelector('.st-rv__msg'), rating=0, btns=f.querySelectorAll('.st-rv__stars button');
-  [].forEach.call(btns,function(b){ b.addEventListener('click',function(){ rating=+b.dataset.r;
-    [].forEach.call(btns,function(x){ var on=+x.dataset.r<=rating; x.classList.toggle('is-on',on); x.setAttribute('aria-checked',String(+x.dataset.r===rating)); }); }); b.setAttribute('role','radio'); });
+  box.querySelector('.st-rv__write').addEventListener('click',function(){ f.hidden=!f.hidden; if(!f.hidden) f.querySelector('.st-rv__stars button').focus(); });
+  [].forEach.call(btns,function(b){ b.setAttribute('role','radio'); b.addEventListener('click',function(){ rating=+b.dataset.r;
+    [].forEach.call(btns,function(x){ x.classList.toggle('is-on',+x.dataset.r<=rating); x.setAttribute('aria-checked',String(+x.dataset.r===rating)); }); }); });
   function say(t,bad){ msg.textContent=t; msg.hidden=false; msg.classList.toggle('is-bad',!!bad); }
+  var pin=f.querySelector('[name=photo]'), prev=f.querySelector('.st-rv__prev'), photo=null;
+  pin.addEventListener('change',function(){ var fl=pin.files[0]; if(!fl) return; if(fl.size>20971520){ say(L.big,true); pin.value=''; return; }
+    shrink(fl).then(function(b){ photo=b; prev.querySelector('img').src=URL.createObjectURL(b); prev.hidden=false; }); });
+  prev.querySelector('button').addEventListener('click',function(){ photo=null; pin.value=''; prev.hidden=true; });
+  function shrink(file){   // at most 1280 px, re-saved small (WebP, or JPEG where WebP can't be saved)
+    return new Promise(function(res){ var img=new Image(); img.onload=function(){ var k=Math.min(1,1280/Math.max(img.width,img.height)), cv=document.createElement('canvas');
+      cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      cv.toBlob(function(b){ if(b&&b.type==='image/webp') return res(b); cv.toBlob(function(j){ res(j||file); },'image/jpeg',0.82); },'image/webp',0.82); };
+      img.onerror=function(){ res(file); }; img.src=URL.createObjectURL(file); });
+  }
+  function sendPhoto(){
+    if(!photo) return Promise.resolve('');
+    var ext=photo.type==='image/webp'?'webp':photo.type==='image/png'?'png':'jpg', path='r/'+slug+'/'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)+'.'+ext;
+    return fetch(c.url+'/storage/v1/object/review-photos/'+path,{method:'POST',headers:Object.assign({'Content-Type':photo.type,'x-upsert':'false'},H),body:photo})
+      .then(function(r){ if(!r.ok) throw new Error('photo'); return path; });
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault(); var name=f.elements['name'].value.trim();
     if(!rating||name.length<2) return say(L.need,true);
     var v=''; try{ v=localStorage.getItem('infa_vid'); if(!v){ v=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('infa_vid',v); } }catch(_){}
     var btn=f.querySelector('[type=submit]'); btn.disabled=true;
-    fetch(c.url+'/rest/v1/rpc/submit_review',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
-      body:JSON.stringify({p_slug:slug,p_name:name,p_rating:rating,p_body:f.elements['body'].value.trim(),p_vid:v})})
+    sendPhoto().then(function(pp){ return fetch(c.url+'/rest/v1/rpc/submit_review',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
+      body:JSON.stringify({p_slug:slug,p_name:name,p_rating:rating,p_body:f.elements['body'].value.trim(),p_vid:v,p_photo:pp})}); })
       .then(function(r){ return r.json(); }).then(function(out){
-        if(out==='ok'){ say(L.ok); f.reset(); rating=0; [].forEach.call(btns,function(x){ x.classList.remove('is-on'); }); }
+        if(out==='ok'){ say(L.ok); f.reset(); rating=0; photo=null; prev.hidden=true; [].forEach.call(btns,function(x){ x.classList.remove('is-on'); }); }
         else say(out==='too_soon'?L.soon:out==='busy'?L.busy:L.need,true);
       }).catch(function(){ say(L.err,true); }).then(function(){ btn.disabled=false; });
   });
