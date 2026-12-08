@@ -295,14 +295,16 @@
     partners: "<b>Pause</b>: hides their products and stops order updates; undo with Reactivate. <b>Edit details</b>: changes name, mobile and sign-in email at once. <b>Reset link</b>: one-time; send it only after you're sure it's the partner. <b>Delete</b>: final, can't be undone; removes the account and files and hides the products; with the ban they can't sign up again with the same email or mobile.",
     help: "<b>Create reset link</b>: first make sure the request really comes from the partner. <b>Done</b>: closes the request without sending anything.",
     bans: "<b>Remove ban</b>: they can sign up again as a new account.",
-    link: "Use this only for products added from the /admin content panel, so their owner sees numbers and orders."
+    link: "Use this only for products added from the /admin content panel, so their owner sees numbers and orders.",
+    editpub: "Pick any product that's live in the store and change anything in it, photos included. Saving publishes at once."
   } : {
     review: "<b>موافقة ونشر</b>: يحفظ تعديلاتك وينشر في المتجر خلال دقيقة. <b>اطلب تعديل</b>: يرجّعه للشريك مع ملاحظتك. <b>رفض</b>: يقفله ويشوف الشريك ملاحظتك. ما ينحذف شي.",
     orders: "<b>الحالة</b>: تنقل الطلب لأي مرحلة. <b>بلّغ الشريك</b>: رسالة واتساب بدون بيانات العميل. <b>حوّلت المستحق</b>: اضغطه بس بعد ما تخلص التحويل البنكي.",
     partners: "<b>إيقاف</b>: يخفي منتجاته ويمنعه يحدّث الطلبات، وترجعه بـ«إعادة تفعيل». <b>تعديل البيانات</b>: يغيّر الاسم والجوال وإيميل الدخول فوراً. <b>رابط الاستعادة</b>: لمرة وحدة، أرسله بس بعد ما تتأكد إنه الشريك نفسه. <b>حذف</b>: نهائي وما يتراجع عنه، يحذف الحساب والملفات ويخفي المنتجات، ومع الحظر ما يقدر يسجّل بنفس الإيميل والجوال.",
     help: "<b>أنشئ رابط استعادة</b>: تأكد أول إن الطلب جاي من الشريك نفسه. <b>تم</b>: يقفل الطلب بدون ما يرسل شي.",
     bans: "<b>رفع الحظر</b>: يقدر يسجّل من جديد كحساب جديد.",
-    link: "تستخدمه بس للمنتجات اللي انضافت من لوحة /admin، عشان صاحبها يشوف أرقامها وطلباتها."
+    link: "تستخدمه بس للمنتجات اللي انضافت من لوحة /admin، عشان صاحبها يشوف أرقامها وطلباتها.",
+    editpub: "اختر أي منتج منشور في المتجر وعدّل فيه أي شي حتى الصور. الحفظ ينشر التعديل على طول."
   };
   // product size, weight and specifications -> the "specs" table on the product page
   var T4 = EN ? {
@@ -464,6 +466,106 @@
     var el = h('<div class="acc-find"><input type="search" autocomplete="off" placeholder="' + esc(placeholder) + '" aria-label="' + esc(placeholder) +
       '"><div class="acc-find__hits" hidden></div></div>');
     return { el: el, input: el.querySelector("input"), hits: el.querySelector(".acc-find__hits") };
+  }
+  // ---- upload boxes, confirmations, sections, partner file, editing published products
+  var T5 = EN ? {
+    addImgs: "Tap here to add photos", addFiles: "Tap here to add files", addLogo: "Tap here to add the logo", addAvatar: "Tap here to add your picture",
+    dropSub: "or drag and drop them here", removeFile: "Remove", collection: "Section",
+    cols: { inventors: "Inventors' innovations", creators: "Celebrity & creator editions", artists: "Artist collaborations", digital: "Software, apps & games", infa: "Lab products" },
+    handle: "Public account name (optional)",
+    noEdit: "Published products can't be changed from here. To change one, tell INFA and they will update it for you.", askEdit: "Ask INFA on WhatsApp",
+    withdraw: "Delete my listing", withdrawQ: "Delete the listing «%s» from the store? It disappears right away and you can't bring it back yourself; to restore it, contact INFA.",
+    withdrawn: "Your listing was removed from the store. It disappears within about a minute.", addedOn: "Added on",
+    editPub: "Edit a published product", choose: "Choose a product…", open: "Open for editing", saveLive: "Save and publish the changes", newImgs: "Add new photos",
+    editGuide: "You can change anything, including photos: tick a photo to remove it, add new ones, then save. The partner can't edit after publishing.",
+    back: "Back", yes: "Yes, I'm sure", no: "Cancel",
+    qSuspend: "Pause «%s»? All their products disappear from the store and they can't update orders until you reactivate them.",
+    qActivate: "Reactivate «%s»? Their products come back to the store.",
+    qReset: "Create a password reset link for «%s»? Send it only once you're sure it's really them.",
+    qEdit: "Save the new details for «%s»? An email change takes effect at once and they will sign in with it.",
+    qDelete: "Delete «%s» for good? Their account and files are deleted and their products are hidden. This can't be undone.",
+    qBan: "Also ban their email and mobile from signing up again",
+    qUnban: "Remove the ban on «%s»? They will be able to sign up again.",
+    qPaid: "Confirm you actually transferred %s to the partner?", qStatus: "Change order #%s to «%s»?",
+    qApprove: "Publish «%s» in the store now?", qReject: "Reject «%s»? The partner will see your note.", qChanges: "Send «%s» back to the partner for changes?",
+    qDone: "Close this request without sending anything?", qSaveLive: "Save your changes to «%s» and publish them now?",
+    pfile: "Partner file", pDue: "Due to the partner", pPaid: "Paid to the partner", pData: "Details", pProducts: "Products", pRequests: "Requests sent", pOrders: "Orders and payouts", pLog: "Activity log (newest first)",
+    joined: "Joined", ev: { joined: "Created the account", req: "Sent a request", decided: "Request decided", product: "Product added", order: "Order recorded", paid: "Payout transferred", help: "Asked for password help" }
+  } : {
+    addImgs: "اضغط هنا وأضف الصور", addFiles: "اضغط هنا وأضف الملفات", addLogo: "اضغط هنا وأضف الشعار", addAvatar: "اضغط هنا وأضف صورتك",
+    dropSub: "أو اسحبها وأفلتها هنا", removeFile: "شيل", collection: "القسم",
+    cols: { inventors: "ابتكارات مبتكرين", creators: "إصدارات المشاهير والمؤثرين", artists: "تعاون مع فنانين", digital: "برامج وتطبيقات وألعاب", infa: "منتجات المعمل" },
+    handle: "اسم الحساب الظاهر للعملاء (اختياري)",
+    noEdit: "المنتجات المنشورة ما تتعدّل من هنا. إذا تبي تعدّل منتج منشور، بلّغ المعمل ويعدّله لك.", askEdit: "اطلب التعديل على الواتساب",
+    withdraw: "حذف إعلاني", withdrawQ: "تحذف إعلان «%s» من المتجر؟ بيختفي على طول، وما تقدر ترجعه بنفسك. لإعادته تواصل مع المعمل.",
+    withdrawn: "انحذف إعلانك من المتجر، ويختفي خلال دقيقة تقريباً.", addedOn: "أُضيف في",
+    editPub: "تعديل منتج منشور", choose: "اختر منتج…", open: "افتح للتعديل", saveLive: "احفظ التعديل وانشره", newImgs: "أضف صور جديدة",
+    editGuide: "تقدر تعدّل كل شي حتى الصور: علّم على الصورة اللي تبي تشيلها، وأضف صور جديدة، واحفظ. الشريك ما يقدر يعدّل بعد النشر.",
+    back: "رجوع", yes: "إيه، متأكد", no: "إلغاء",
+    qSuspend: "توقف «%s»؟ بتختفي كل منتجاته من المتجر، وما يقدر يحدّث الطلبات لين تعيد تفعيله.",
+    qActivate: "تعيد تفعيل «%s»؟ بترجع منتجاته للمتجر.",
+    qReset: "تنشئ رابط استعادة كلمة سر لـ«%s»؟ أرسله بس بعد ما تتأكد إنه هو نفسه.",
+    qEdit: "تحفظ بيانات «%s» الجديدة؟ تغيير الإيميل يصير فوري، وبيدخل فيه بعدها.",
+    qDelete: "تحذف «%s» نهائياً؟ ينحذف حسابه وملفاته وتختفي منتجاته، وما يتراجع عنه.",
+    qBan: "واحظر إيميله وجواله من التسجيل مرة ثانية",
+    qUnban: "ترفع الحظر عن «%s»؟ بيقدر يسجّل من جديد.",
+    qPaid: "تأكد إنك حوّلت للشريك مبلغ %s فعلاً؟", qStatus: "تغيّر حالة الطلب #%s إلى «%s»؟",
+    qApprove: "تنشر «%s» في المتجر الحين؟", qReject: "ترفض «%s»؟ الشريك بيشوف ملاحظتك.", qChanges: "ترجّع «%s» للشريك يعدّله؟",
+    qDone: "تقفل الطلب بدون ما ترسل شي؟", qSaveLive: "تحفظ تعديلاتك على «%s» وتنشرها في المتجر الحين؟",
+    pfile: "ملف الشريك", pDue: "مستحق للشريك", pPaid: "انحوّل للشريك", pData: "البيانات", pProducts: "المنتجات", pRequests: "الطلبات المرسلة", pOrders: "الطلبات والمستحقات", pLog: "سجل العمليات (الأحدث أول)",
+    joined: "سجّل في", ev: { joined: "أنشأ الحساب", req: "أرسل طلب", decided: "انحسم طلب", product: "انضاف منتج", order: "انسجّل طلب شراء", paid: "انحوّل مستحق", help: "طلب استعادة كلمة السر" }
+  };
+  Object.keys(T5).forEach(function (k) { T[k] = T5[k]; });
+  HINT.handle = EN ? ["o", "@yourname", "only your brand name shows on your product photos.", "shown on your product photos and brand page; up to 30 characters"]
+                   : ["o", "@yourname", "يطلع اسم علامتك بس على صور منتجاتك.", "يطلع على صور منتجاتك وصفحة علامتك، لين 30 حرف"];
+  HINT.collection = EN ? ["r", "", "", "where customers find it in the store"] : ["r", "", "", "المكان اللي يلقاه فيه العميل في المتجر"];
+  function fmt(t) { var a = [].slice.call(arguments, 1), i = 0; return String(t).replace(/%s/g, function () { return a[i++]; }); }
+  function colSelect(val, withInfa) {
+    var keys = ["inventors", "creators", "artists", "digital"].concat(withInfa ? ["infa"] : []);
+    return select("collection", keys.map(function (k) { return [k, T.cols[k]]; }), val || "inventors");
+  }
+  // a confirmation window for anything that matters (and a box to tick when there's an extra choice)
+  function ask(text, opt) {
+    opt = opt || {};
+    return new Promise(function (resolve) {
+      var m = h('<div class="acc-modal" role="dialog" aria-modal="true"><div class="acc-modal__box' + (opt.danger ? " is-danger" : "") + '"><p></p>' +
+        (opt.check ? '<label class="acc-check"><input type="checkbox"' + (opt.checked ? " checked" : "") + "> " + esc(opt.check) + "</label>" : "") +
+        '<div class="acc-actions"><button type="button" class="infa-btn ' + (opt.danger ? "acc-btn-danger" : "infa-btn--amber") + '" data-ok>' + (opt.ok || T.yes) + "</button>" +
+        '<button type="button" class="infa-btn infa-btn--ghost" data-no>' + T.no + "</button></div></div></div>");
+      m.querySelector("p").textContent = text;
+      function close(v) { m.remove(); document.removeEventListener("keydown", key); resolve(v); }
+      function key(e) { if (e.key === "Escape") close(false); }
+      m.querySelector("[data-ok]").onclick = function () { var c = m.querySelector(".acc-check input"); close(opt.check ? { ok: true, check: !!(c && c.checked) } : true); };
+      m.querySelector("[data-no]").onclick = function () { close(false); };
+      m.addEventListener("click", function (e) { if (e.target === m) close(false); });
+      document.addEventListener("keydown", key);
+      document.body.appendChild(m); m.querySelector("[data-no]").focus();
+    });
+  }
+  // a big box with a + to pick files; previews, remove, add more, drag and drop
+  function dropzone(name, accept, multiple, label) {
+    return '<div class="acc-drop" data-drop="' + name + '"><input type="file" name="' + name + '"' + (accept ? ' accept="' + accept + '"' : "") + (multiple ? " multiple" : "") +
+      '><span class="acc-drop__plus" aria-hidden="true">+</span><span class="acc-drop__t">' + label + '</span><small class="acc-drop__s">' + T.dropSub + '</small><div class="acc-drop__prev"></div></div>';
+  }
+  function wireDrops(form) {
+    form.querySelectorAll(".acc-drop").forEach(function (box) {
+      var inp = box.querySelector("input"), prev = box.querySelector(".acc-drop__prev"), kept = [];
+      function set(list) {
+        kept = list; var dt = new DataTransfer(); kept.forEach(function (f) { dt.items.add(f); }); inp.files = dt.files;
+        prev.innerHTML = ""; box.classList.toggle("has-files", kept.length > 0);
+        kept.forEach(function (f, i) {
+          var isImg = /^image\//.test(f.type), url = isImg ? URL.createObjectURL(f) : "";
+          var it = h('<span class="acc-drop__it">' + (isImg ? '<img src="' + url + '" alt="">' : '<span class="acc-drop__fn">' + esc(f.name) + "</span>") +
+            '<button type="button" aria-label="' + T.removeFile + '">×</button></span>');
+          it.querySelector("button").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); set(kept.filter(function (_, j) { return j !== i; })); });
+          prev.appendChild(it);
+        });
+      }
+      inp.addEventListener("change", function () { var add = [].slice.call(inp.files || []); set(inp.multiple ? kept.concat(add.filter(function (f) { return kept.indexOf(f) < 0; })) : add.slice(0, 1)); });
+      ["dragenter", "dragover"].forEach(function (ev) { box.addEventListener(ev, function (e) { e.preventDefault(); box.classList.add("is-over"); }); });
+      ["dragleave", "drop"].forEach(function (ev) { box.addEventListener(ev, function (e) { e.preventDefault(); box.classList.remove("is-over"); }); });
+      box.addEventListener("drop", function (e) { var add = [].slice.call(e.dataTransfer.files || []); if (inp.accept && /image/.test(inp.accept)) add = add.filter(function (f) { return /^image\//.test(f.type); }); set(inp.multiple ? kept.concat(add) : add.slice(0, 1)); });
+    });
   }
   function guide(key) { return '<p class="acc-guide">' + GUIDE[key] + "</p>"; }
   function hint(key) {
@@ -657,7 +759,9 @@
         "<div><b>" + sum("requests") + "</b><small>" + T.requests + "</small></div>" +
         "<div><b>" + sum("sold") + "</b><small>" + T.sold + "</small></div></div>" +
         '<small class="acc-sub">' + T.last30 + "</small>" + chart(rows.slice(-30)) +
-        (p.stage === "live" ? '<a class="acc-link" href="' + page + '" target="_blank" rel="noopener">' + page + "</a>" : "") + "</div>";
+        (p.stage === "live" ? '<a class="acc-link" href="' + page + '" target="_blank" rel="noopener">' + page + "</a>" : "") +
+        (p.created_at ? '<small class="acc-sub">' + T.addedOn + " " + date(p.created_at) + "</small>" : "") +
+        '<div class="acc-card__acts" data-slug="' + esc(p.slug) + '"></div></div>';
     }).join("") + "</div>";
   }
   function requestRow(r, who) {
@@ -708,7 +812,18 @@
       (data ? Promise.resolve() : load()).then(function () {
         var V = view(); counts(V);
         body.innerHTML = "";
-        if (k === "products") body.appendChild(productsView(V.products, data.stats, q ? T.findNone : T.noProducts));
+        if (k === "products") body.appendChild(productsView(V.products, data.stats, q ? T.findNone : T.noProducts, { actions: function (box, p) {
+          if (p.stage !== "live") return;
+          var b = h('<button type="button" class="infa-btn infa-btn--ghost acc-danger">' + T.withdraw + "</button>");
+          b.onclick = function () {
+            ask(fmt(T.withdrawQ, p.name_ar || p.slug), { danger: true, ok: T.withdraw }).then(function (ok) {
+              if (!ok) return; b.disabled = true;
+              call("publish-product", { action: "withdraw", slug: p.slug }).then(function () { box.appendChild(h('<p class="acc-note is-ok">' + T.withdrawn + "</p>")); setTimeout(function () { data = null; show("products"); }, 1500); })
+                .catch(function (e) { b.disabled = false; box.appendChild(h('<p class="acc-note is-bad">' + esc(fail(e)) + "</p>")); });
+            });
+          };
+          box.appendChild(b);
+        } }));
         if (k === "requests") body.innerHTML = '<ul class="acc-list">' + (V.reqs.length ? V.reqs.map(function (r) { return requestRow(r); }).join("") : "<li>" + (q ? T.findNone : T.noRequests) + "</li>") + "</ul>";
         if (k === "orders") body.appendChild(ownerOrders(V));
         if (k === "submit") body.appendChild(productForm(data.products, function () { data = null; }));
@@ -720,7 +835,7 @@
   }
 
   // products with a sort choice and totals across all of them
-  function productsView(products, stats, empty) {
+  function productsView(products, stats, empty, opts) {
     var wrap = h("<div></div>"), sort = "views";
     try { sort = localStorage.getItem("acc-psort") || "views"; } catch (e) {}
     function sum(slug, k) { return stats.filter(function (s) { return !slug || s.slug === slug; }).reduce(function (a, s) { return a + Number(s[k] || 0); }, 0); }
@@ -739,7 +854,10 @@
         bar.querySelector("select").onchange = function (e) { sort = e.target.value; try { localStorage.setItem("acc-psort", sort); } catch (x) {} draw(); };
         wrap.appendChild(bar);
       }
-      wrap.appendChild(h("<div>" + statsBlock(list, stats, empty) + "</div>"));
+      var grid = h("<div>" + statsBlock(list, stats, empty) + "</div>"); wrap.appendChild(grid);
+      if (opts && opts.actions) grid.querySelectorAll(".acc-card__acts").forEach(function (box) {
+        var p = products.find(function (x) { return x.slug === box.dataset.slug; }); if (p) opts.actions(box, p);
+      });
     }
     draw();
     return wrap;
@@ -868,7 +986,10 @@
 
   function productForm(products, onSent) {
     var f = h('<form class="acc-card acc-form">' +
-      field(T.whichProduct, select("slug", [["", T.newProduct]].concat(products.map(function (p) { return [p.slug, p.name_ar || p.slug]; })), ""), "which") +
+      '<input type="hidden" name="slug" value="">' +
+      (products.length ? '<div class="acc-guide">' + T.noEdit + ' <a class="acc-link" target="_blank" rel="noopener" href="' + waLink(WA, [EN ? "【Product change】" : "【طلب تعديل منتج】",
+        (EN ? "*Partner:* " : "*الشريك:* ") + (profile.brand_ar || profile.full_name), EN ? "I'd like to change one of my published products:" : "أبي أعدّل على منتجي المنشور:"]) + '">' + T.askEdit + "</a></div>" : "") +
+      field(T.collection, colSelect("inventors"), "collection") +
       '<div class="acc-2">' + field(T.nameAr, input("name_ar", "", ' maxlength="60"'), "name_ar") + field(T.nameEn, input("name_en", "", ' dir="ltr" maxlength="60"'), "name_en") + "</div>" +
       '<div class="acc-2">' + field(T.tagAr, area("tagline_ar", "", ' maxlength="120"'), "tag") + field(T.tagEn, area("tagline_en", "", ' dir="ltr" maxlength="120"'), "tag_en") + "</div>" +
       '<div class="acc-2">' + field(T.storyAr, area("story_ar", "", ' maxlength="1500" rows="4"'), "story") + field(T.storyEn, area("story_en", "", ' dir="ltr" maxlength="1500" rows="4"'), "story_en") + "</div>" +
@@ -880,11 +1001,11 @@
       '<div class="acc-2">' + field(T.leadDays, input("lead_days", "7", ' type="number" min="0" max="365"'), "lead") +
       field(T.stockQty, input("stock_qty", "", ' type="number" min="0"'), "stock") + "</div>" +
       field(T.payoutPer, input("payout_per_unit", "", ' type="number" min="0" step="0.01"'), "payout") +
-      field(T.images, '<input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>', "images") +
-      field(T.files, '<input name="files" type="file" multiple>', "files") +
+      field(T.images, dropzone("images", "image/jpeg,image/png,image/webp", true, T.addImgs), "images") +
+      field(T.files, dropzone("files", "", true, T.addFiles), "files") +
       '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
-    var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el);
+    var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el); wireDrops(f);
     f.onsubmit = function (e) {
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
@@ -893,7 +1014,7 @@
       if (isNew && (!f.name_ar.value.trim() || !f.images.files.length)) return msg(n, T.needOne, true);
       btn.disabled = true; msg(n, T.loading);
       var fa = lines(f.feat_ar.value), fe = lines(f.feat_en.value), payload = {};
-      ["name_ar", "name_en", "tagline_ar", "tagline_en", "story_ar", "story_en", "keywords_ar", "keywords_en", "fulfillment"].forEach(function (k) {
+      ["name_ar", "name_en", "tagline_ar", "tagline_en", "story_ar", "story_en", "keywords_ar", "keywords_en", "fulfillment", "collection"].forEach(function (k) {
         if (f[k].value.trim()) payload[k] = f[k].value.trim();
       });
       ["price", "lead_days", "stock_qty"].forEach(function (k) { if (f[k].value !== "") payload[k] = parseInt(f[k].value, 10); });
@@ -927,16 +1048,18 @@
       '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" maxlength="15"'), "phone") + "</div>" +
       '<div class="acc-2">' + field(T.brandAr, input("brand_ar", profile.brand_ar, ' maxlength="40"'), "brand_ar") + field(T.brandEn, input("brand_en", profile.brand_en, ' dir="ltr" maxlength="40"'), "brand_en") + "</div>" +
       '<div class="acc-2">' + field(T.bioAr, area("bio_ar", "", ' maxlength="400" rows="3"'), "bio") + field(T.bioEn, area("bio_en", "", ' dir="ltr" maxlength="400" rows="3"'), "bio_en") + "</div>" +
-      field(T.logo, '<input name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">', "logo") +
+      field(T.handle, input("handle", "", ' dir="ltr" maxlength="30" placeholder="@"'), "handle") +
+      field(T.logo, dropzone("logo", "image/png,image/jpeg,image/webp,image/svg+xml", false, T.addLogo), "logo") +
       '<fieldset class="acc-fieldset"><legend>' + T.socialsT + "</legend>" + hint("socials") + '<div class="acc-2">' +
       SOCIALS.map(function (s) { return field(s[1], input("s_" + s[0], so[s[0]], ' dir="ltr"')); }).join("") + "</div></fieldset>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
+    wireDrops(f);
     f.onsubmit = function (e) {
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]"); btn.disabled = true; msg(n, T.loading);
       var socials = {}; SOCIALS.forEach(function (s) { var v = f["s_" + s[0]].value.trim(); if (v) socials[s[0]] = v; });
       var payload = { socials: socials };
-      ["brand_ar", "brand_en", "bio_ar", "bio_en"].forEach(function (k) { if (f[k].value.trim()) payload[k] = f[k].value.trim(); });
+      ["brand_ar", "brand_en", "bio_ar", "bio_en", "handle"].forEach(function (k) { if (f[k].value.trim()) payload[k] = f[k].value.trim(); });
       sb.from("profiles").update({ full_name: f.full_name.value.trim(), phone: f.phone.value.trim() }).eq("id", me.id).then(function () {
         return upload(f.logo.files, "partner-logos", "logo");
       }).then(function (logo) {
@@ -959,11 +1082,12 @@
     var pic = profile.avatar_path ? sb.storage.from("partner-logos").getPublicUrl(profile.avatar_path).data.publicUrl : "";
     var a = h('<form class="acc-card acc-form"><h3 class="acc-h3">' + T.contactT + "</h3>" +
       '<div class="acc-avatar-row">' + (pic ? '<img class="acc-avatar acc-avatar--lg" src="' + esc(pic) + '" alt="">' : '<span class="acc-avatar acc-avatar--lg acc-avatar--empty"></span>') +
-      field(T.avatar, '<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp">', "avatar") + "</div>" +
+      field(T.avatar, dropzone("avatar", "image/png,image/jpeg,image/webp", false, T.addAvatar), "avatar") + "</div>" +
       '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' required maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" required maxlength="15"'), "phone") + "</div>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.saveChanges + '</button><p class="acc-note" hidden></p></form>');
+    wireDrops(a);
     a.onsubmit = function (e) {
-      e.preventDefault(); var n = a.querySelector(".acc-note"), btn = a.querySelector("button"); btn.disabled = true; msg(n, T.loading);
+      e.preventDefault(); var n = a.querySelector(".acc-note"), btn = a.querySelector("button[type=submit]"); btn.disabled = true; msg(n, T.loading);
       upload(a.avatar.files, "partner-logos", "avatar").then(function (paths) {
         var upd = { full_name: a.full_name.value.trim(), phone: a.phone.value.trim() };
         if (paths.length) upd.avatar_path = paths[0];
@@ -1057,6 +1181,82 @@
     function person(id) { return D.people.find(function (x) { return x.id === id; }) || null; }
     function who(id) { var p = person(id); return p ? (p.brand_ar || p.full_name || p.email || id.slice(0, 8)) : "—"; }
     function reload(k) { D = null; show(k); }
+    // ---- edit any published product (data comes from the live site, saving publishes at once)
+    var catalog = null;
+    function editBar() {
+      var bar = h('<div class="acc-card acc-editbar"><h3 class="acc-h3">' + T.editPub + '</h3><div class="acc-filters"><select aria-label="' + T.editPub + '"><option value="">' + T.choose + "</option></select>" +
+        '<button type="button" class="infa-btn infa-btn--amber" disabled>' + T.open + "</button></div>" + guide("editpub") + "</div>");
+      var sel = bar.querySelector("select"), go = bar.querySelector("button");
+      (catalog ? Promise.resolve(catalog) : fetch("/store/catalog.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (c) { catalog = c; return c; }))
+        .then(function (c) { c.forEach(function (x) { sel.appendChild(h('<option value="' + esc(x.slug) + '">' + esc(x.name_ar || x.slug) + (x.brand ? " · " + esc(x.brand) : "") + "</option>")); }); })
+        .catch(function () {});
+      sel.onchange = function () { go.disabled = !sel.value; };
+      go.onclick = function () { if (sel.value) openEditor(sel.value); };
+      return bar;
+    }
+    function openEditor(slug) {
+      body.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
+      fetch("/store/" + slug + "/data.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("not found"); return r.json(); }).then(function (d) {
+        var row = D.products.find(function (x) { return x.slug === slug; }) || {};
+        var pl = { collection: d.collection, name_ar: d.name_ar, name_en: d.name_en, tagline_ar: d.tagline_ar, tagline_en: d.tagline_en, story_ar: d.story_ar, story_en: d.story_en,
+          keywords_ar: d.keywords_ar, keywords_en: d.keywords_en, price: d.price, fulfillment: d.fulfillment || row.fulfillment, lead_days: d.lead_days || row.lead_days,
+          stock_qty: row.stock_qty, payout_per_unit: row.payout_per_unit, features: d.features || [],
+          spec_rows: (d.specs || []).map(function (x) { return { k: "custom", lab_ar: x.label_ar, lab_en: x.label_en, ar: x.value_ar, en: x.value_en }; }),
+          images: (d.images || []).map(function (i) { return { image: i.image, alt_ar: i.alt_ar, alt_en: i.alt_en }; }) };
+        body.innerHTML = "";
+        var back = h('<button type="button" class="infa-btn infa-btn--ghost acc-back">' + T.back + "</button>"); back.onclick = function () { show("products"); };
+        body.appendChild(back);
+        body.appendChild(reviewCard({ id: null, kind: "edit", status: "pending", slug: slug, owner_id: row.owner_id, payload: pl, created_at: d.added },
+          person(row.owner_id), function () { catalog = null; reload("products"); }, true));
+      }).catch(function (e) { body.innerHTML = '<p class="acc-msg">' + esc(fail(e)) + "</p>"; });
+    }
+    // ---- the partner file: details, products, requests, orders and a dated log of everything
+    function partnerFile(p) {
+      body.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
+      Promise.all([
+        sb.from("change_requests").select("*").eq("owner_id", p.id).order("created_at", { ascending: false }),
+        sb.from("password_help").select("*").eq("user_id", p.id).order("created_at", { ascending: false }),
+      ]).then(function (r) {
+        var reqs = r[0].data || [], help = r[1].data || [];
+        var prods = D.products.filter(function (x) { return x.owner_id === p.id; }), slugs = prods.map(function (x) { return x.slug; });
+        var ords = D.orders.filter(function (o) { return slugs.indexOf(o.slug) > -1; });
+        var due = 0, paid = 0, pieces = 0;
+        ords.forEach(function (o) { if (o.status !== "cancelled") pieces += Number(o.qty || 0); if (o.payout_status === "due") due += Number(o.payout_total || 0); if (o.payout_status === "paid") paid += Number(o.payout_total || 0); });
+        var pname = function (slug) { var x = prods.find(function (y) { return y.slug === slug; }); return x ? (x.name_ar || slug) : slug; };
+        var so = p.socials || {};
+        var ev = [{ d: p.created_at, t: T.ev.joined, x: "" }];
+        reqs.forEach(function (q) { var pl = q.payload || {}; ev.push({ d: q.created_at, t: T.ev.req, x: (T.kind[q.kind] || q.kind) + " · " + (pl.name_ar || pl.brand_ar || q.slug || "") });
+          if (q.decided_at) ev.push({ d: q.decided_at, t: T.ev.decided, x: (T.rstatus[q.status] || q.status) + " · " + (pl.name_ar || pl.brand_ar || q.slug || "") }); });
+        prods.forEach(function (x) { ev.push({ d: x.created_at, t: T.ev.product, x: x.name_ar || x.slug }); });
+        ords.forEach(function (o) { ev.push({ d: o.created_at, t: T.ev.order, x: "#" + o.id + " · " + pname(o.slug) + " × " + o.qty });
+          if (o.paid_at) ev.push({ d: o.paid_at, t: T.ev.paid, x: "#" + o.id + " · " + money(o.payout_total) }); });
+        help.forEach(function (x) { ev.push({ d: x.created_at, t: T.ev.help, x: x.method === "email" ? T.viaEmail : T.viaWa }); });
+        ev = ev.filter(function (e) { return e.d; }).sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+        function dt(v) { return v ? new Date(v).toLocaleString(EN ? "en-GB" : "ar-SA", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"; }
+        body.innerHTML = "";
+        var back = h('<button type="button" class="infa-btn infa-btn--ghost acc-back">' + T.back + "</button>"); back.onclick = function () { show("partners"); };
+        body.appendChild(back);
+        body.appendChild(h('<div class="acc-card acc-pfile"><div class="acc-card__head"><h3>' + esc(p.brand_ar || p.full_name || "—") + "</h3>" +
+          '<span class="acc-badge ' + (p.active ? "is-approved" : "is-pending") + '">' + (p.active ? T.active : T.inactive) + "</span></div>" +
+          '<dl class="acc-dl"><dt>' + T.name + "</dt><dd>" + esc(p.full_name || "—") + "</dd><dt>" + T.phone + '</dt><dd dir="ltr">' + esc(p.phone || "—") + "</dd>" +
+          "<dt>" + T.email + '</dt><dd dir="ltr">' + esc(p.email || "—") + "</dd><dt>" + T.joined + "</dt><dd>" + dt(p.created_at) + "</dd>" +
+          (p.maker_slug ? "<dt>" + T.makerSlug.split("(")[0] + '</dt><dd dir="ltr"><a class="acc-link" target="_blank" rel="noopener" href="/store/maker/' + esc(p.maker_slug) + '/">/store/maker/' + esc(p.maker_slug) + "/</a></dd>" : "") +
+          (Object.keys(so).length ? "<dt>" + T.socials + '</dt><dd dir="ltr">' + esc(Object.keys(so).map(function (k) { return k + ": " + so[k]; }).join(" · ")) + "</dd>" : "") + "</dl>" +
+          '<div class="acc-nums acc-nums--top"><div><b>' + prods.length + "</b><small>" + T.pProducts + "</small></div><div><b>" + ords.length + "</b><small>" + T.ordersN + "</small></div>" +
+          "<div><b>" + money(due) + "</b><small>" + T.pDue + "</small></div><div><b>" + money(paid) + "</b><small>" + T.pPaid + "</small></div></div></div>"));
+        body.appendChild(h('<div class="acc-card"><h3 class="acc-h3">' + T.pProducts + '</h3><ul class="acc-list" style="margin-top:10px">' + (prods.length ? prods.map(function (x) {
+          return '<li class="acc-req"><div><b>' + esc(x.name_ar || x.slug) + "</b><small> · " + T.addedOn + " " + dt(x.created_at) + '</small></div><span class="acc-badge is-' + x.stage + '">' + (T.stage[x.stage] || x.stage) + "</span></li>";
+        }).join("") : "<li>—</li>") + "</ul></div>"));
+        body.appendChild(h('<div class="acc-card"><h3 class="acc-h3">' + T.pOrders + '</h3><ul class="acc-list" style="margin-top:10px">' + (ords.length ? ords.map(function (o) {
+          return '<li class="acc-req"><div><b>#' + o.id + " · " + esc(pname(o.slug)) + " × " + o.qty + "</b><small> · " + dt(o.created_at) + " · " + T.payout + ": " + money(o.payout_total) +
+            " (" + (T.pstatus[o.payout_status] || "") + (o.paid_at ? " " + dt(o.paid_at) : "") + ')</small></div><span class="acc-badge is-o-' + o.status + '">' + (T.ostatus[o.status] || o.status) + "</span></li>";
+        }).join("") : "<li>—</li>") + "</ul></div>"));
+        body.appendChild(h('<div class="acc-card"><h3 class="acc-h3">' + T.pRequests + '</h3><ul class="acc-list" style="margin-top:10px">' + (reqs.length ? reqs.map(function (q) { return requestRow(q); }).join("") : "<li>—</li>") + "</ul></div>"));
+        body.appendChild(h('<div class="acc-card"><h3 class="acc-h3">' + T.pLog + '</h3><ol class="acc-log">' + ev.map(function (e) {
+          return "<li><time>" + dt(e.d) + "</time><b>" + e.t + "</b>" + (e.x ? "<span>" + esc(e.x) + "</span>" : "") + "</li>";
+        }).join("") + "</ol></div>"));
+      }).catch(function (e) { body.innerHTML = '<p class="acc-msg">' + esc(fail(e)) + "</p>"; });
+    }
     function show(k) {
       cur = k;
       body.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
@@ -1069,26 +1269,32 @@
         }
         if (k === "orders") body.appendChild(adminOrders(Object.assign({}, D, { orders: V.orders }), who, person, function () { reload("orders"); }));
         if (k === "products") {
+          body.appendChild(editBar());
           body.appendChild(productsView(V.products.map(function (p) {
             return Object.assign({}, p, { extra: esc(who(p.owner_id)) + " · " + (T.made[p.fulfillment] || "") + (p.fulfillment === "stock" ? " (" + p.stock_qty + ")" : "") });
-          }), D.stats, q ? T.findNone : T.noProductsAll));
+          }), D.stats, q ? T.findNone : T.noProductsAll, { actions: function (box, p) {
+            if (p.stage !== "live") return;
+            var b = h('<button type="button" class="infa-btn infa-btn--main">' + T.editPub + "</button>"); b.onclick = function () { openEditor(p.slug); }; box.appendChild(b);
+          } }));
           if (!q) body.appendChild(linkForm(D, function () { reload("products"); }));
         }
-        if (k === "partners") body.appendChild(partners(Object.assign({}, D, { people: V.people, help: V.help }), function () { reload("partners"); }));
+        if (k === "partners") body.appendChild(partners(Object.assign({}, D, { people: V.people, help: V.help, openFile: function (p) { partnerFile(p); } }), function () { reload("partners"); }));
         if (k === "bans") body.appendChild(bans(Object.assign({}, D, { bans: V.bans }), function () { reload("bans"); }));
       });
     }
     show("queue");
   }
 
-  function reviewCard(r, owner, done) {
+  function reviewCard(r, owner, done, direct) {
     var pl = r.payload || {}, isProfile = r.kind === "profile";
     var fields = isProfile
       ? '<div class="acc-2">' + field(T.brandAr, input("brand_ar", pl.brand_ar, ' maxlength="40"'), "a_brand_ar") + field(T.brandEn, input("brand_en", pl.brand_en, ' dir="ltr" maxlength="40"'), "a_brand_en") + "</div>" +
         '<div class="acc-2">' + field(T.bioAr, area("bio_ar", pl.bio_ar, ' maxlength="400" rows="3"'), "a_bio") + field(T.bioEn, area("bio_en", pl.bio_en, ' dir="ltr" maxlength="400" rows="3"'), "a_bio") + "</div>" +
+        field(T.handle, input("handle", pl.handle, ' dir="ltr" maxlength="30"'), "handle") +
         (owner && owner.maker_slug ? "" : field(T.makerSlug, input("slug", "", ' dir="ltr" pattern="[a-z0-9]+(-[a-z0-9]+)*" required'), "a_maker_slug")) +
         '<p class="acc-sub">' + T.socials + ": " + esc(Object.keys(pl.socials || {}).map(function (k) { return k + ": " + pl.socials[k]; }).join(" · ") || "—") + "</p>"
-      : '<div class="acc-2">' + field(T.nameAr, input("name_ar", pl.name_ar, ' maxlength="60"'), "a_name_ar") + field(T.nameEn, input("name_en", pl.name_en, ' dir="ltr" maxlength="60"'), "a_name_en") + "</div>" +
+      : field(T.collection, colSelect(pl.collection, true), "collection") +
+        '<div class="acc-2">' + field(T.nameAr, input("name_ar", pl.name_ar, ' maxlength="60"'), "a_name_ar") + field(T.nameEn, input("name_en", pl.name_en, ' dir="ltr" maxlength="60"'), "a_name_en") + "</div>" +
         '<div class="acc-2">' + field(T.tagAr, area("tagline_ar", pl.tagline_ar, ' maxlength="120"'), "a_tag") + field(T.tagEn, area("tagline_en", pl.tagline_en, ' dir="ltr" maxlength="120"'), "a_tag") + "</div>" +
         '<div class="acc-2">' + field(T.storyAr, area("story_ar", pl.story_ar, ' maxlength="1500" rows="4"'), "a_story") + field(T.storyEn, area("story_en", pl.story_en, ' dir="ltr" maxlength="1500" rows="4"'), "a_story") + "</div>" +
         '<div class="acc-2">' + field(T.featAr, area("feat_ar", (pl.features || []).map(function (x) { return x.ar; }).join("\n"), ' rows="4"'), "a_feat") +
@@ -1112,10 +1318,21 @@
       '<button type="button" class="infa-btn infa-btn--ghost" data-a="rejected">' + T.reject + "</button></div>" + guide("review") + '<p class="acc-note" hidden></p></form>');
     var specs = isProfile ? null : specBuilder(pl.spec_rows || rowsFromDims(pl.dims));
     if (specs) card.querySelector(".acc-specs-slot").replaceWith(specs.el);
+    if (!isProfile) {   // the owner can add new photos too (they are uploaded when you publish)
+      var nz = h("<div>" + field(T.newImgs, dropzone("newimgs", "image/jpeg,image/png,image/webp", true, T.addImgs)) + "</div>").firstChild;
+      card.querySelector('[data-s="img"]').after(nz); wireDrops(card);
+    }
+    if (direct) {   // editing a published product: one button, no accept/reject
+      card.querySelector('[data-a="changes"]').remove(); card.querySelector('[data-a="rejected"]').remove();
+      card.querySelector('[data-a="ok"]').textContent = T.saveLive;
+      var g = card.querySelector(".acc-guide"); if (g) g.innerHTML = T.editGuide;
+      [].forEach.call(card.querySelectorAll(".acc-sub"), function (x) { if (/INFA|إقرار|statement/.test(x.textContent)) x.remove(); });
+      var nt = card.querySelector('[name="note"]'); if (nt) nt.closest("label").remove();
+    }
     var imgs = isProfile ? (pl.logo_path ? [{ path: pl.logo_path, bucket: "partner-logos" }] : [])
-      : (pl.images || []).filter(function (i) { return i.path; }).map(function (i) { return { path: i.path, bucket: "partner-files" }; });
+      : (pl.images || []).map(function (i) { return i.path ? { path: i.path, bucket: "partner-files" } : { url: i.image }; });
     imgs.forEach(function (im, i) {
-      var url = im.bucket === "partner-logos" ? sb.storage.from("partner-logos").getPublicUrl(im.path).data.publicUrl : null;
+      var url = im.url || (im.bucket === "partner-logos" ? sb.storage.from("partner-logos").getPublicUrl(im.path).data.publicUrl : null);
       (url ? Promise.resolve({ data: { signedUrl: url } }) : sb.storage.from(im.bucket).createSignedUrl(im.path, 3600)).then(function (s) {
         if (!s.data) return;
         var box = h('<label class="acc-thumb"><img src="' + s.data.signedUrl + '" alt="">' +
@@ -1131,8 +1348,8 @@
     var n = card.querySelector(".acc-note");
     function overrides() {
       var o = {}, f = card;
-      var txt = isProfile ? ["brand_ar", "brand_en", "bio_ar", "bio_en"]
-        : ["name_ar", "name_en", "tagline_ar", "tagline_en", "story_ar", "story_en", "keywords_ar", "keywords_en", "fulfillment"];
+      var txt = isProfile ? ["brand_ar", "brand_en", "bio_ar", "bio_en", "handle"]
+        : ["name_ar", "name_en", "tagline_ar", "tagline_en", "story_ar", "story_en", "keywords_ar", "keywords_en", "fulfillment", "collection"];
       txt.forEach(function (k) { if (f[k]) o[k] = f[k].value.trim(); });
       if (!isProfile) {
         ["price", "lead_days", "stock_qty"].forEach(function (k) { if (f[k].value !== "") o[k] = parseInt(f[k].value, 10); });
@@ -1146,21 +1363,33 @@
       }
       return o;
     }
+    var title = pl.name_ar || pl.brand_ar || r.slug || "";
     card.querySelectorAll("[data-a]").forEach(function (b) {
       b.onclick = function () {
-        var note = card.note.value.trim();
+        var note = card.note ? card.note.value.trim() : "";
         if (b.dataset.a !== "ok") {
-          sb.from("change_requests").update({ status: b.dataset.a, admin_note: note, decided_at: new Date().toISOString(), decided_by: me.id }).eq("id", r.id)
-            .then(function (x) { if (x.error) return msg(n, fail(x.error), true); msg(n, T.saved); setTimeout(done, 900); });
+          ask(fmt(b.dataset.a === "rejected" ? T.qReject : T.qChanges, title), { danger: b.dataset.a === "rejected" }).then(function (ok) {
+            if (!ok) return;
+            sb.from("change_requests").update({ status: b.dataset.a, admin_note: note, decided_at: new Date().toISOString(), decided_by: me.id }).eq("id", r.id)
+              .then(function (x) { if (x.error) return msg(n, fail(x.error), true); msg(n, T.saved); setTimeout(done, 900); });
+          });
           return;
         }
-        if (card.slug && !card.slug.checkValidity()) { card.slug.reportValidity(); return; }
+        if (card.slug && card.slug.type !== "hidden" && !card.slug.checkValidity()) { card.slug.reportValidity(); return; }
+        ask(fmt(direct ? T.qSaveLive : T.qApprove, title)).then(function (ok) {
+        if (!ok) return;
         msg(n, T.publishing); card.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-        call("publish-product", { request_id: r.id, slug: card.slug ? card.slug.value.trim() : undefined, publish: true, overrides: overrides() })
+        var o = overrides(), nz2 = card.querySelector('[name="newimgs"]');
+        upload(nz2 ? nz2.files : [], "partner-files", "images").then(function (added) {
+          if (added.length) o.images = (o.images || []).concat(added.map(function (pth) { return { path: pth, alt_ar: o.name_ar || "", alt_en: o.name_en || "" }; }));
+          return call("publish-product", direct ? { direct: true, slug: r.slug, publish: true, overrides: o }
+            : { request_id: r.id, slug: card.slug ? card.slug.value.trim() : undefined, publish: true, overrides: o });
+        })
           .then(function () {
-            if (note) sb.from("change_requests").update({ admin_note: note }).eq("id", r.id);
+            if (note && r.id) sb.from("change_requests").update({ admin_note: note }).eq("id", r.id);
             msg(n, T.published); setTimeout(done, 1500);
           }).catch(function (e) { msg(n, fail(e), true); card.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); });
+        });
       };
     });
     return card;
@@ -1209,7 +1438,11 @@
         '<div class="acc-actions">' + select("status", Object.keys(T.ostatus).map(function (k) { return [k, T.ostatus[k]]; }), o.status) +
         '<span class="acc-badge is-p-' + o.payout_status + '">' + T.payout + ": " + money(o.payout_total) + " · " + (T.pstatus[o.payout_status] || "") + "</span></div></li>");
       li.querySelector("select").onchange = function (e) {
-        sb.from("orders").update({ status: e.target.value, updated_at: new Date().toISOString() }).eq("id", o.id);
+        var sel = e.target, v = sel.value;
+        ask(fmt(T.qStatus, o.id, T.ostatus[v])).then(function (ok) {
+          if (!ok) { sel.value = o.status; return; }
+          sb.from("orders").update({ status: v, updated_at: new Date().toISOString() }).eq("id", o.id).then(function () { o.status = v; });
+        });
       };
       var acts = li.querySelector(".acc-actions");
       if (owner && owner.phone && o.fulfiller === "partner") {
@@ -1220,7 +1453,7 @@
       }
       if (o.payout_status === "due") {
         var pay = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.markPaid + "</button>");
-        pay.onclick = function () { sb.from("orders").update({ payout_status: "paid", paid_at: new Date().toISOString() }).eq("id", o.id).then(done); };
+        pay.onclick = function () { ask(fmt(T.qPaid, money(o.payout_total))).then(function (ok) { if (ok) sb.from("orders").update({ payout_status: "paid", paid_at: new Date().toISOString() }).eq("id", o.id).then(done); }); };
         acts.appendChild(pay);
       }
       list.appendChild(li);
@@ -1273,9 +1506,9 @@
       var li = h('<li class="acc-req"><div><b dir="ltr">' + esc(q.email) + "</b><small> · " + (q.method === "email" ? T.viaEmail : T.viaWa) + " · " + date(q.created_at) +
         " · " + esc(p ? (p.brand_ar || p.full_name) : T.noAccount) + '</small></div><div class="acc-actions"></div><p class="acc-note" hidden></p></li>');
       var acts = li.querySelector(".acc-actions"), n = li.querySelector(".acc-note");
-      if (p) { var mk = h('<button type="button" class="infa-btn infa-btn--amber">' + T.makeLink + "</button>"); mk.onclick = function () { resetBox(p, li, n); }; acts.appendChild(mk); }
+      if (p) { var mk = h('<button type="button" class="infa-btn infa-btn--amber">' + T.makeLink + "</button>"); mk.onclick = function () { ask(fmt(T.qReset, p.brand_ar || p.full_name)).then(function (y) { if (y) resetBox(p, li, n); }); }; acts.appendChild(mk); }
       var ok = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.done + "</button>");
-      ok.onclick = function () { sb.from("password_help").update({ status: "done" }).eq("id", q.id).then(done); };
+      ok.onclick = function () { ask(T.qDone).then(function (y) { if (y) sb.from("password_help").update({ status: "done" }).eq("id", q.id).then(done); }); };
       acts.appendChild(ok); hul.appendChild(li);
     });
     wrap.appendChild(hl);
@@ -1289,9 +1522,15 @@
         '<p class="acc-note" hidden></p></li>');
       var acts = li.querySelector(".acc-actions"), n = li.querySelector(".acc-note");
       var tog = h('<button type="button" class="infa-btn infa-btn--ghost">' + (p.active ? T.suspend : T.activate) + "</button>");
-      tog.onclick = function () { tog.disabled = true; call("admin-partner", { action: "set_active", user_id: p.id, active: !p.active }).then(done).catch(function (e) { tog.disabled = false; msg(n, fail(e), true); }); };
+      var nm = p.brand_ar || p.full_name || p.email;
+      tog.onclick = function () {
+        ask(fmt(p.active ? T.qSuspend : T.qActivate, nm), { danger: p.active }).then(function (y) {
+          if (!y) return; tog.disabled = true;
+          call("admin-partner", { action: "set_active", user_id: p.id, active: !p.active }).then(done).catch(function (e) { tog.disabled = false; msg(n, fail(e), true); });
+        });
+      };
       var reset = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.resetLink + "</button>");
-      reset.onclick = function () { reset.disabled = true; resetBox(p, li, n).then(function () { reset.disabled = false; }); };
+      reset.onclick = function () { ask(fmt(T.qReset, nm)).then(function (y) { if (!y) return; reset.disabled = true; resetBox(p, li, n).then(function () { reset.disabled = false; }); }); };
       var edit = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.editContact + "</button>");
       edit.onclick = function () {
         if (li.querySelector(".acc-editc")) return;
@@ -1300,21 +1539,25 @@
           '<button class="infa-btn infa-btn--amber" type="submit">' + T.saveChanges + "</button></form>");
         ef.onsubmit = function (e) {
           e.preventDefault();
+          ask(fmt(T.qEdit, nm)).then(function (y) { if (!y) return;
           call("admin-partner", { action: "update_contact", user_id: p.id, full_name: ef.full_name.value, phone: ef.phone.value,
             email: ef.email.value.trim().toLowerCase() === String(p.email || "").toLowerCase() ? "" : ef.email.value })
             .then(function () { msg(n, T.contactSaved); setTimeout(done, 900); }).catch(function (err) { msg(n, fail(err), true); });
+          });
         };
         li.appendChild(ef);
       };
-      var del = h('<button type="button" class="infa-btn infa-btn--ghost acc-danger">' + T.del + "</button>"), armed = false;
-      var ban = h('<label class="acc-check" hidden><input type="checkbox" checked> ' + T.banAlso + "</label>");
+      var del = h('<button type="button" class="infa-btn infa-btn--ghost acc-danger">' + T.del + "</button>"), ban = h("<span hidden></span>");
       del.onclick = function () {
-        if (!armed) { armed = true; del.textContent = T.sure; ban.hidden = false; return; }
-        del.disabled = true;
-        call("admin-partner", { action: "delete", user_id: p.id, ban: ban.querySelector("input").checked }).then(function () { msg(n, T.deleted); setTimeout(done, 900); })
-          .catch(function (e) { del.disabled = false; msg(n, fail(e), true); });
+        ask(fmt(T.qDelete, nm), { danger: true, ok: T.sure, check: T.qBan, checked: true }).then(function (res) {
+          if (!res || !res.ok) return; del.disabled = true;
+          call("admin-partner", { action: "delete", user_id: p.id, ban: res.check }).then(function () { msg(n, T.deleted); setTimeout(done, 900); })
+            .catch(function (e) { del.disabled = false; msg(n, fail(e), true); });
+        });
       };
-      acts.appendChild(tog); acts.appendChild(edit); acts.appendChild(reset); acts.appendChild(del); acts.appendChild(ban);
+      var fileBtn = h('<button type="button" class="infa-btn infa-btn--main">' + T.pfile + "</button>");
+      fileBtn.onclick = function () { if (D.openFile) D.openFile(p); };
+      acts.appendChild(fileBtn); acts.appendChild(tog); acts.appendChild(edit); acts.appendChild(reset); acts.appendChild(del); acts.appendChild(ban);
       list.appendChild(li);
     });
     if (!list.children.length) list.innerHTML = "<li>—</li>";
@@ -1328,7 +1571,7 @@
     D.bans.forEach(function (b) {
       var li = h('<li class="acc-req"><div><b dir="ltr">' + esc(b.email || "—") + "</b><small> · " + esc(b.phone || "—") + " · " + date(b.created_at) +
         (b.reason ? " · " + esc(b.reason) : "") + '</small></div><button type="button" class="infa-btn infa-btn--ghost">' + T.unban + "</button></li>");
-      li.querySelector("button").onclick = function () { sb.from("banned_identities").delete().eq("id", b.id).then(done); };
+      li.querySelector("button").onclick = function () { ask(fmt(T.qUnban, b.email || b.phone)).then(function (y) { if (y) sb.from("banned_identities").delete().eq("id", b.id).then(done); }); };
       list.appendChild(li);
     });
     return outer;

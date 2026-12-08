@@ -276,7 +276,11 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 .lh__media{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .lh__media video{pointer-events:none;-webkit-touch-callout:none}
 .lh__media video::-webkit-media-controls,.lh__media video::-webkit-media-controls-enclosure,.lh__media video::-webkit-media-controls-overlay-play-button,.lh__media video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-.lh__media video,.lh__media .lh__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .2s;filter:saturate(.6) contrast(1.12) brightness(.76) blur(.6px)}
+.lh__media video,.lh__media .lh__img,.lh__media .lh__cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .2s;filter:saturate(.6) contrast(1.12) brightness(.76) blur(.6px)}
+.lh__media .lh__cv{display:none;pointer-events:none}
+/* the clips are painted onto a canvas; the videos stay tiny and invisible, so no browser adds its own video toolbar */
+.lh__media.is-cv .lh__cv{display:block}
+.lh__media.is-cv video{inset:auto;top:0;left:0;width:2px;height:2px;opacity:.01;filter:none}
 .lh__media .lh__img{pointer-events:none;-webkit-user-drag:none}
 .lh__tint{position:absolute;inset:0;background:linear-gradient(160deg,#2457c4 0%,#0f3180 45%,#071a48 100%);mix-blend-mode:color;opacity:.6;pointer-events:none}
 .lh__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,46,.35),rgba(6,16,46,.1) 40%,rgba(4,10,30,.35));mix-blend-mode:multiply;pointer-events:none}
@@ -309,6 +313,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
   <div class="lh__media">
     <video class="lh__loop" muted loop playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false"></video>
     <video class="lh__intro" autoplay muted playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false" poster="/images/infa/infa-intro-poster.jpg"></video>
+    <canvas class="lh__cv" aria-hidden="true"></canvas>
     <div class="lh__shade"></div><div class="lh__tint"></div>
     <canvas class="lh__chars js-digits" aria-hidden="true"></canvas>
     <div class="lh__grain"></div>
@@ -477,6 +482,26 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 (function(){
   var hero=document.querySelector('.lh'); if(!hero) return;
   var intro=hero.querySelector('.lh__intro'), loop=hero.querySelector('.lh__loop'), switched=false, introDone=false, loopReady=false;
+  /* paint the playing clip onto a canvas: browsers (Samsung Internet, Chrome, Edge, Safari…) attach their own
+     floating video toolbars only to visible <video> elements, never to a canvas */
+  (function(){
+    var media=hero.querySelector('.lh__media'), cv=hero.querySelector('.lh__cv'), cx=cv&&cv.getContext&&cv.getContext('2d');
+    if(!cx) return;
+    media.classList.add('is-cv');
+    var poster=new Image(); poster.src=intro.getAttribute('poster')||'';
+    function size(w,h){   /* canvas resolution follows the space it fills (some engines report odd video sizes) */
+      var ratio=(w>64&&h>36)?w/h:1376/768, W=Math.min(1920,Math.round((media.clientWidth||1280)*Math.min(window.devicePixelRatio||1,2)));
+      var H=Math.round(W/ratio); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } }
+    function paint(){
+      var v=switched?loop:intro;
+      try{
+        if(v.readyState>=2&&v.videoWidth){ size(v.videoWidth,v.videoHeight); cx.drawImage(v,0,0,cv.width,cv.height); }
+        else if(poster.complete&&poster.naturalWidth&&!cv.dataset.p){ size(poster.naturalWidth,poster.naturalHeight); cx.drawImage(poster,0,0,cv.width,cv.height); cv.dataset.p='1'; }
+      }catch(e){ media.classList.remove('is-cv'); return; }
+      requestAnimationFrame(paint);
+    }
+    requestAnimationFrame(paint);
+  })();
   /* the clips are INFA's own: they are stored scrambled and only decoded in memory here,
      so there is no video file address for download tools to pick up */
   var K="4e95dfc3c81e040bf84d97c4703b320f37caa25482a22a3430743e985e721318".match(/../g).map(function(h){ return parseInt(h,16); });

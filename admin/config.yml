@@ -50,6 +50,8 @@ collections:
           - { label: "ابتكارات مبتكرين", value: inventors }
           - { label: "منتجات المعمل", value: infa }
           - { label: "تعاون مع فنانين", value: artists }
+          - { label: "إصدارات المشاهير والمؤثرين", value: creators }
+          - { label: "برامج وتطبيقات وألعاب", value: digital }
       - { name: price, label: "السعر (ر.س)", widget: number, value_type: int, min: 0 }
       - { name: maker, label: "صاحب المنتج (رابط علامته، اختياري)", widget: relation, collection: makers, value_field: slug, search_fields: [brand_ar, brand_en], display_fields: [brand_ar], required: false }
       - name: fulfillment
@@ -165,3 +167,4 @@ collections:
       - { name: bio_ar, label: "نبذة (عربي)، بدون أرقام أو حسابات تواصل", widget: text, required: false }
       - { name: bio_en, label: "نبذة (English)، بدون أرقام أو حسابات تواصل", widget: text, required: false }
       - { name: logo, label: "الشعار", widget: image, required: false }
+      - { name: handle, label: "اسم الحساب الظاهر للعملاء (اختياري، مثل @username)، يطلع على صور المنتجات", widget: string, required: false }
