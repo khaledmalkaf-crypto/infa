@@ -408,42 +408,49 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
   form.onsubmit=function(e){ e&&e.preventDefault&&e.preventDefault(); var t=ta.value.trim(); if(t){ ta.value=''; ta.style.height='42px'; ask(t); } };
   var busy=false;
   // ---- free mode: answers from the site's own content, in the browser (no key, no cost)
-  var KB=null;
+  var KB=null, G=null;
   function kb(){ return KB?Promise.resolve(KB):fetch('/assistant-kb.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){ KB=d; return d; }); }
-  function norm(t){ return String(t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0600-\u06FFa-z0-9 ]/g,' '); }
-  var STOP=' في من على الى عن ما هل كم وش ايش او و ان انا انت هذا هذي ابي ابغى ابغي ابغا ودي ابي عندكم عندك لو يا الله شي اللي the a an is are i you to of for and do does what how '.split(' ');
-  STOP=STOP.map(norm);
-  function words(t){ return norm(t).split(/\s+/).filter(function(w){ return w.length>1 && STOP.indexOf(w)<0; }).map(function(w){ var m=w.length>4&&w.match(/^(وال|بال|فال|كال|لل|ال)/); return m?w.slice(m[0].length):(w.length>4&&/^[وبل]/.test(w)?w.slice(1):w); }); }
-  function score(q,text){ var t=norm(text), s=0; q.forEach(function(w){ if(t.indexOf(w)>-1) s+= w.length>3?2:1; }); return s; }
+  function norm(t){ return String(t||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^؀-ۿa-z0-9 ]/g,' '); }
+  var STOP=' في من على الى الي عن ما هل كم وش ايش اش او و ان انا انت انتم هذا هذي هذه ابي ابغى ابغي ابغا ودي عندكم عندك عندي لو يا الله شي شيء اللي كيف متى ليش لماذا وين مين فيه فيها عشان حق حقت بس طيب تكفى ممكن اقدر نقدر تقدر قد كان يكون مع اذا لين the a an is are i you to of for and do does what how can my me it in on with please '.split(' ');
+  STOP=STOP.map(function(w){ return norm(w).trim(); });
+  function strip(w){ var m=w.length>4&&w.match(/^(وال|بال|فال|كال|لل|ال)/); if(m) return w.slice(m[0].length); return (w.length>4&&/^[وبل]/.test(w))?w.slice(1):w; }
+  function words(t){ return norm(t).split(/\s+/).filter(function(w){ return w.length>1; }).map(strip).filter(function(w){ return w.length>1&&STOP.indexOf(w)<0; }); }
+  // a question word matches a vocabulary word when equal, or (both 4+ letters) one starts with the other: اطلب ~ اطلبه
+  function same(a,b){ return a===b || (a.length>=4&&b.length>=4&&(a.indexOf(b)===0||b.indexOf(a)===0)); }
+  function has(q,w){ return q.some(function(x){ return same(x,w); }); }
+  function groups(d){ if(G) return G; G={}; var S=d.groups||{};
+    Object.keys(S).forEach(function(k){ G[k]=S[k].concat([k]).map(words).filter(function(v){ return v.length; }); }); return G; }
+  // topics found in the question, each with its weight (longest phrase that fully matches)
+  function topics(q,d){ var M={}, g=groups(d); Object.keys(g).forEach(function(k){ var best=0;
+      g[k].forEach(function(v){ if(v.length>best && v.every(function(w){ return has(q,w); })) best=v.length; }); if(best) M[k]=best; }); return M; }
+  function score(q,text){ var t=words(text), s=0; q.forEach(function(w){ if(has(t,w)) s+= w.length>3?2:1; }); return s; }
+  function listProducts(d,head){ var out=[head]; d.products.slice(0,6).forEach(function(p){ out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability); });
+    out.push('وتقدر تتصفح كل الأقسام في [المتجر](/store/). وش تدوّر عليه بالضبط؟'); return out.join('\n'); }
   function localAnswer(text){
     return kb().then(function(d){
-      var q=words(text), w=who(), name=w.name?w.name+'، ':'';
-      if(/^(هلا|اهلا|مرحبا|السلام|سلام|hi|hello|hey)/.test(norm(text).trim())&&q.length<=2) return (EN?'Hi! ':'هلا والله '+name)+(EN?'How can I help? Ask me about a product, an order or the partner portal.':'كيف أقدر أساعدك؟ اسألني عن منتج، أو الطلب والتوصيل، أو بوابة الشركاء.');
-      if(/(شكرا|يعطيك العافيه|مشكور|thanks|thank you)/.test(norm(text))) return EN?'You’re welcome! Anything else?':'العفو، حاضرين! تبي شي ثاني؟';
-      var prods=(d.products||[]).map(function(p){ return {p:p,s:score(q,[p.name,p.name_en,p.summary,p.keywords,(p.features||[]).join(' '),p.section,p.by].join(' '))*2}; }).filter(function(x){return x.s>1;}).sort(function(a,b){return b.s-a.s;});
-      var ints=(d.intents||[]).map(function(x,i){ var r=score(q,x.k); return {a:x.a,r:r,s:r+i*0.001}; }).filter(function(x){return x.r>0;}).sort(function(a,b){return b.s-a.s;});
-      var faqs=(d.faq||[]).map(function(x){ return {a:'**'+x.q+'**\n'+x.a,s:score(q,x.q)*1.5}; }).filter(function(x){return x.s>1;}).sort(function(a,b){return b.s-a.s;});
-      var pages=(d.pages||[]).map(function(x){ return {x:x,s:score(q,x.title+' '+x.text)*0.5}; }).filter(function(x){return x.s>1.5;}).sort(function(a,b){return b.s-a.s;});
-      var out=[];
-      var top=Math.max(prods[0]?prods[0].s:0, ints[0]?ints[0].r*2:0, faqs[0]?faqs[0].s:0);
-      if(!prods.length && /(منتجات|منتجاتكم|متجر|تبيعون|عندكم ايش|هديه|هدايا|products|store|shop|gift)/.test(norm(text)) && (d.products||[]).length){
-        out.push((name||'')+'هذي منتجات المتجر حالياً:');
-        d.products.slice(0,6).forEach(function(p){ out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability); });
-        out.push('وتقدر تتصفح كل الأقسام في [المتجر](/store/). وش تدوّر عليه بالضبط؟');
-      } else if(prods.length && prods[0].s>=top){
-        out.push((name||'')+(prods.length>1?'لقيت لك هالمنتجات:':'لقيت لك:'));
-        prods.slice(0,3).forEach(function(x){ var p=x.p; out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability+(p.summary?'\n  '+p.summary:'')); });
-        if(ints.length && ints[0].s>=2) out.push(ints[0].a); else out.push('تبي تطلب؟ افتح المنتج واضغط «اطلب عبر الواتساب».');
-      } else if(ints.length && ints[0].r*2>=top){
-        out.push(ints[0].a);
-      } else if(faqs.length){
-        out.push(faqs[0].a);
-      } else if(pages.length){
-        var pg=pages[0].x; out.push('هذا ممكن يفيدك: ['+pg.title+']('+pg.url+')');
-      } else {
-        out.push((name||'')+'ما لقيت شي مطابق لسؤالك بالضبط. جرّب تكتب اسم المنتج أو وش تحتاج (مثل: «هدية مكتب»، «الشحن»، «أضيف منتج»)، أو كلمنا مباشرة على [الواتساب](https://wa.me/966595833167) ونخدمك.');
+      var q=words(text), w=who(), name=w.name?w.name+'، ':'', nt=norm(text).trim();
+      if(/^(هلا|اهلا|مرحبا|السلام|سلام|مساء|صباح|hi|hello|hey)/.test(nt)&&q.length<=3) return (EN?'Hi! How can I help? Ask me about a product, an order or the partner portal.':'هلا والله '+name+'كيف أقدر أساعدك؟ اسألني عن منتج، أو الطلب والتوصيل، أو بوابة الشركاء.');
+      if(/(شكرا|يعطيك العافيه|مشكور|تسلم|thanks|thank you)/.test(nt)) return EN?'You’re welcome! Anything else?':'العفو، حاضرين! تبي شي ثاني؟';
+      var M=topics(q,d), keys=Object.keys(M);
+      // shopping topics add their words, so «هدية للمكتب» finds desk products
+      var qx=q.slice(); ['هديه','مكتب','مدخل','خشب'].forEach(function(k){ if(M[k]) (d.groups[k]||[]).concat([k]).forEach(function(v){ words(v).forEach(function(x){ if(qx.indexOf(x)<0) qx.push(x); }); }); });
+      var prods=(d.products||[]).map(function(p){ return {p:p,s:score(qx,[p.name,p.name_en,p.summary,p.keywords,(p.features||[]).join(' '),p.by].join(' '))}; }).filter(function(x){return x.s>=2;}).sort(function(a,b){return b.s-a.s;});
+      var best=null;
+      (d.intents||[]).forEach(function(it,i){ var s=0, hit=0; it.g.forEach(function(g){ if(M[g]){ s+=M[g]*3; hit++; } }); if(hit&&(!best||s>best.s)) best={a:it.a,s:s,g:it.g}; });
+      var faqs=(d.faq||[]).map(function(x){ return {a:'**'+x.q+'**\n'+x.a,s:score(q,x.q)}; }).filter(function(x){return x.s>=4;}).sort(function(a,b){return b.s-a.s;});
+      var buying=best&&/^(طلب|سعر|دفع|مده|شحن)$/.test(best.g[0]);
+      if(prods.length && (!best || buying || prods[0].s>=best.s)){
+        var out=[(name||'')+(prods.length>1?'لقيت لك هالمنتجات:':'لقيت لك:')];
+        prods.slice(0,3).forEach(function(x){ var p=x.p; out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability+(M['مده']&&p.making_time?'\n  '+p.making_time:(p.summary?'\n  '+p.summary:''))); });
+        out.push(best&&buying?best.a:'تبي تطلب؟ افتح المنتج واضغط «اطلب عبر الواتساب».');
+        return out.join('\n');
       }
-      return out.join('\n');
+      if((M['تصفح']||M['هديه']) && (!best || best.s<(M['تصفح']||0)*3 || (M['هديه']&&best.s<=3)) && (d.products||[]).length) return listProducts(d,(name||'')+'هذي منتجات المتجر حالياً:');
+      if(best && (!faqs.length || best.s>=faqs[0].s)) return best.a;
+      if(faqs.length) return faqs[0].a;
+      var pages=(d.pages||[]).map(function(x){ return {x:x,s:score(q,x.title+' '+x.text)}; }).filter(function(x){return x.s>=4;}).sort(function(a,b){return b.s-a.s;});
+      if(pages.length) return 'هذا ممكن يفيدك: ['+pages[0].x.title+']('+pages[0].x.url+')';
+      return (name||'')+'ما لقيت شي مطابق لسؤالك بالضبط. جرّب تكتب اسم المنتج أو وش تحتاج (مثل: «هدية مكتب»، «الشحن»، «أضيف منتج»)، أو كلمنا مباشرة على [الواتساب](https://wa.me/966595833167) ونخدمك.';
     });
   }
   function ask(text){
