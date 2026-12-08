@@ -47,7 +47,8 @@
           dev: { mobile: "Mobile", desktop: "Computer", tablet: "Tablet" }, note: "Counted without names or IP addresses. The same person on the same page counts once a minute; your own visits from this computer count too." },
     rT: { pending: "Waiting for approval", approved: "Shown in the store", hidden: "Hidden", approve: "Approve and show", hide: "Hide", del: "Delete", edit: "Edit", rName: "Name shown", rStars: "Rating", rBody: "Review text", rSaved: "Saved.", rNoPhoto: "Remove the customer's photo",
           qDel: "Delete this review for good? It can't be brought back.", none: "No reviews yet.", guide: "Customers' reviews show on the product page only after you approve them. Hide anything with phone numbers, links, ads or abuse." },
-    queueEmpty: "Nothing is waiting.", owner: "Owner", slug: "Page link (lowercase English and dashes, e.g. desk-lamp)",
+    queueEmpty: "Nothing is waiting.", owner: "Owner", ownerField: "Product owner (its store)", ownLab: "INFA Innovation Lab (default)", ownInactive: "not active yet",
+    ownFind: "Find a partner by store name, name or mobile…", ownFound: "%s found, the first is selected", ownNone: "No registered partner matches", slug: "Page link (lowercase English and dashes, e.g. desk-lamp)",
     makerSlug: "Brand page link (lowercase English and dashes, e.g. d-robotics)", approve: "Approve and publish", reject: "Reject",
     askChanges: "Ask for changes", note: "Note to the owner", publishing: "Publishing…", published: "Published. The site updates within about a minute.",
     saved: "Saved.", removeImg: "Remove this photo",
@@ -98,7 +99,8 @@
           dev: { mobile: "جوال", desktop: "كمبيوتر", tablet: "تابلت" }, note: "تنحسب بدون أسماء ولا عناوين IP. نفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة، وزياراتك أنت من جهازك تنحسب بعد." },
     rT: { pending: "بانتظار موافقتك", approved: "ظاهر في المتجر", hidden: "مخفي", approve: "وافق وأظهره", hide: "أخفِه", del: "احذف", edit: "عدّل", rName: "الاسم اللي يظهر", rStars: "التقييم", rBody: "نص الرأي", rSaved: "انحفظ.", rNoPhoto: "احذف صورة العميل",
           qDel: "تحذف هالرأي نهائياً؟ ما تقدر ترجعه.", none: "ما فيه آراء للحين.", guide: "آراء العملاء ما تظهر في صفحة المنتج إلا بعد موافقتك. وأي رأي فيه أرقام تواصل أو روابط أو إعلانات أو إساءة لا تظهره." },
-    queueEmpty: "ما فيه شي بانتظارك.", owner: "صاحب المنتج", slug: "رابط الصفحة (حروف إنجليزية صغيرة وشرطة، مثل desk-lamp)",
+    queueEmpty: "ما فيه شي بانتظارك.", owner: "صاحب المنتج", ownerField: "مالك المنتج (المتجر اللي يظهر عليه)", ownLab: "معمل مصنع الابتكار (الافتراضي)", ownInactive: "حسابه غير مفعّل",
+    ownFind: "ابحث عن الشريك باسم المتجر أو اسمه أو رقم جواله…", ownFound: "لقيت %s، واخترت الأول", ownNone: "ما فيه شريك مسجّل بهالاسم أو الرقم", slug: "رابط الصفحة (حروف إنجليزية صغيرة وشرطة، مثل desk-lamp)",
     makerSlug: "رابط صفحة العلامة (حروف إنجليزية صغيرة وشرطة، مثل d-robotics)", approve: "موافقة ونشر", reject: "رفض",
     askChanges: "اطلب تعديل", note: "ملاحظة لصاحب المنتج", publishing: "جاري النشر…", published: "انتشر. الموقع يتحدث خلال دقيقة تقريباً.",
     saved: "انحفظ.", removeImg: "شيل هالصورة",
@@ -239,6 +241,7 @@
     a_brand_ar: ["r", "D Robotics (Arabic)", "the brand page can't be published.", "up to 40 characters; fix spelling if needed"],
     a_brand_en: ["o", "D Robotics", "the English page uses the Arabic name.", "up to 40 characters"],
     a_bio: ["o", "A short introduction to the partner", "the brand page has no description.", "50-400 characters; delete any phone numbers, accounts or links"],
+    a_owner: ["o", "INFA Innovation Lab, or a partner's store", "the product shows under the lab's name and logo.", "who makes it is a separate choice below; the owner's name and logo show on the product, its store page lists it, and its orders and share appear in that partner's portal"],
     a_maker_slug: ["r", "d-robotics", "the profile can't be published.", "lowercase English letters, digits and dashes only; becomes /store/maker/d-robotics/ and can't change after publishing"],
     a_name_ar: ["r", "Smart coding robot (Arabic)", "the product can't be published.", "up to 60 characters; it is the page title and shows in Google"],
     a_name_en: ["o", "Smart coding robot", "the English page shows the Arabic name.", "up to 60 characters"],
@@ -272,6 +275,7 @@
     a_brand_ar: ["r", "استوديو رمل", "ما تنشأ صفحة العلامة.", "من 3 إلى 25 حرف (الحد الأقصى 40)، وصحّح الإملاء إذا لزم.", "يظهر على صور منتجات الشريك وتحت اسم كل منتج."],
     a_brand_en: ["o", "D Robotics", "الصفحة الإنجليزية تطلع بالاسم العربي.", "لين 40 حرف"],
     a_bio: ["o", "تعريف قصير بالشريك", "صفحة العلامة تطلع بدون وصف.", "الأفضل من 100 إلى 250 حرف (المسموح من 50 إلى 400).", "امسح أي أرقام أو حسابات أو روابط قبل النشر."],
+    a_owner: ["o", "معمل مصنع الابتكار، أو متجر أحد الشركاء", "يظهر المنتج باسم المعمل وشعاره.", "مين يصنع المنتج اختيار ثاني تحت؛ مالك المنتج يظهر اسمه وشعاره على المنتج، وينضاف لصفحة متجره، وتطلع طلباته ونصيبه في بوابة هذا الشريك. ابحث باسم المتجر أو اسم الشريك أو رقم جواله، أو اختره من القائمة"],
     a_maker_slug: ["r", "d-robotics", "ما ينشر الملف.", "حروف إنجليزية صغيرة وأرقام وشرطة بس، ويصير الرابط /store/maker/d-robotics/ وما يتغير بعد النشر"],
     a_name_ar: ["r", "صينية الكثبان الخشبية", "ما ينشر المنتج.", "من 15 إلى 45 حرف، والمختصر الواضح أفضل (الحد الأقصى 60).", "عنوان الصفحة ويطلع في قوقل: نوع المنتج + ما يميزه."],
     a_name_en: ["o", "Smart coding robot", "الصفحة الإنجليزية تطلع بالاسم العربي.", "لين 60 حرف"],
@@ -1281,6 +1285,7 @@
       ]).then(function (r) {
         D = { people: r[0].data || [], products: r[1].data || [], stats: r[2].data || [], queue: r[3].data || [],
               orders: r[4].data || [], priv: r[5].data || [], bans: r[6].data || [], help: r[7].data || [] };
+        PEOPLE = D.people;
       });
     }
     function person(id) { return D.people.find(function (x) { return x.id === id; }) || null; }
@@ -1404,6 +1409,26 @@
     show("queue");
   }
 
+  var PEOPLE = [];
+  // who owns the product (its store): the lab by default, or a registered partner picked by name, store or mobile
+  function ownerPicker(cur) {
+    var partners = PEOPLE.filter(function (p) { return p.role === "partner"; });
+    function label(p) { return (p.brand_ar || p.full_name || p.email || "") + (p.brand_ar && p.full_name ? " · " + p.full_name : "") + (p.phone ? " · " + p.phone : ""); }
+    var opts = '<option value="infa">' + T.ownLab + "</option>" + partners.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === cur ? " selected" : "") + ">" + esc(label(p)) + (p.active ? "" : " (" + T.ownInactive + ")") + "</option>";
+    }).join("");
+    var el = h('<div class="acc-owner"><input type="search" class="acc-owner__q" placeholder="' + T.ownFind + '" aria-label="' + T.ownFind + '">' +
+      '<select name="owner_id">' + opts + '</select><small class="acc-owner__hint"></small></div>');
+    var q = el.querySelector("input"), sel = el.querySelector("select"), hint = el.querySelector("small");
+    q.addEventListener("input", function () {
+      var v = q.value.trim(); if (!v) { hint.textContent = ""; return; }
+      var hit = partners.filter(function (p) { return qmatch([p.brand_ar, p.brand_en, p.full_name, p.email, phoneForms(p.phone), p.maker_slug, p.handle].join(" "), v); });
+      if (hit.length) { sel.value = hit[0].id; hint.textContent = fmt(T.ownFound, hit.length); }
+      else hint.textContent = T.ownNone;
+    });
+    return el;
+  }
+
   function reviewCard(r, owner, done, direct) {
     var pl = r.payload || {}, isProfile = r.kind === "profile";
     var fields = isProfile
@@ -1412,7 +1437,8 @@
         field(T.handle, input("handle", pl.handle, ' dir="ltr" maxlength="30"'), "handle") +
         (owner && owner.maker_slug ? "" : field(T.makerSlug, input("slug", "", ' dir="ltr" pattern="[a-z0-9]+(-[a-z0-9]+)*" required'), "a_maker_slug")) +
         '<p class="acc-sub">' + T.socials + ": " + esc(Object.keys(pl.socials || {}).map(function (k) { return k + ": " + pl.socials[k]; }).join(" · ") || "—") + "</p>"
-      : field(T.collection, colSelect(pl.collection, true), "collection") +
+      : field(T.ownerField, '<div class="acc-owner-slot"></div>', "a_owner") +
+        field(T.collection, colSelect(pl.collection, true), "collection") +
         '<div class="acc-2">' + field(T.nameAr, input("name_ar", pl.name_ar, ' maxlength="60"'), "a_name_ar") + field(T.nameEn, input("name_en", pl.name_en, ' dir="ltr" maxlength="60"'), "a_name_en") + "</div>" +
         '<div class="acc-2">' + field(T.tagAr, area("tagline_ar", pl.tagline_ar, ' maxlength="120"'), "a_tag") + field(T.tagEn, area("tagline_en", pl.tagline_en, ' dir="ltr" maxlength="120"'), "a_tag") + "</div>" +
         '<div class="acc-2">' + field(T.storyAr, area("story_ar", pl.story_ar, ' maxlength="1500" rows="4"'), "a_story") + field(T.storyEn, area("story_en", pl.story_en, ' dir="ltr" maxlength="1500" rows="4"'), "a_story") + "</div>" +
@@ -1438,6 +1464,8 @@
     var specs = isProfile ? null : specBuilder(pl.spec_rows || rowsFromDims(pl.dims));
     if (specs) card.querySelector(".acc-specs-slot").replaceWith(specs.el);
     var ls = card.querySelector(".acc-lead-slot"); if (ls) ls.replaceWith(leadPicker(pl));
+    var os = card.querySelector(".acc-owner-slot");
+    if (os) os.replaceWith(ownerPicker(owner && owner.role === "partner" ? owner.id : null));
     if (!isProfile) {   // the owner can add new photos too (they are uploaded when you publish)
       var nz = h("<div>" + field(T.newImgs, dropzone("newimgs", "image/jpeg,image/png,image/webp", true, T.addImgs)) + "</div>").firstChild;
       card.querySelector('[data-s="img"]').after(nz); wireDrops(card);
@@ -1473,6 +1501,7 @@
         : ["name_ar", "name_en", "tagline_ar", "tagline_en", "story_ar", "story_en", "keywords_ar", "keywords_en", "fulfillment", "collection"];
       txt.forEach(function (k) { if (f[k]) o[k] = f[k].value.trim(); });
       if (!isProfile) {
+        if (f.owner_id) o.owner_id = f.owner_id.value || "infa";
         ["price", "stock_qty"].forEach(function (k) { if (f[k].value !== "") o[k] = parseInt(f[k].value, 10); }); leadOut(f, o);
         if (f.payout_per_unit.value !== "") o.payout_per_unit = parseFloat(f.payout_per_unit.value);
         if (specs) { var sr = specs.read(); o.spec_rows = sr; if (sr.length || pl.spec_rows || pl.dims) o.specs = specsOut(sr); }
