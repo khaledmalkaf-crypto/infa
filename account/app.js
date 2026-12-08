@@ -35,20 +35,27 @@
     featAr: "Features (Arabic), one per line", featEn: "Features (English), one per line", price: "Price for customers (SAR)",
     kwAr: "Search words (Arabic), separated by commas", kwEn: "Search words (English), separated by commas",
     howMade: "Who makes it", made: { partner: "I make it when there is an order", infa: "INFA makes it when there is an order", stock: "INFA keeps stock of it" },
-    leadDays: "Days needed to make it", stockQty: "Stock quantity", payoutPer: "What you receive per piece (SAR) — private",
+    leadDays: "Days needed to make it", stockQty: "Stock quantity", payoutPer: "Partner's share per piece (SAR) — private", payoutMine: "Your share per piece (SAR) — private",
+    splitP: "Sale price %s → partner %s · INFA %s", splitNoPrice: "Enter the sale price to see each side's share.", splitOver: "The partner's share is higher than the price.",
+    splitO: "Order total %s → partner %s · INFA %s", pickProduct: "Product in the store", newOrderGuide: "When a customer orders on WhatsApp or Salla, record it here: pick the product and quantity and the rest fills itself in. After saving, the order shows in the partner's account (without the customer's details), their share is added to what they're owed, and you can send them a WhatsApp notice from the list below.",
     images: "Product photos", files: "Design files (3D, drawings, PCB…) — private", needOne: "A new product needs at least a name and one photo.",
     sent: "Sent for approval.", tellInfa: "Tell INFA on WhatsApp", uploadFail: "A file could not be uploaded:", tooBig: "is larger than 50 MB",
     noteFromAdmin: "Note from INFA:", error: "Something went wrong:",
-    admin: "Admin", aTabs: { queue: "Waiting for you", orders: "Orders", products: "Products", partners: "Partners", bans: "Ban list" },
+    admin: "Admin", aTabs: { queue: "Waiting for you", orders: "Orders", products: "Products", partners: "Partners", visits: "Visitors", reviews: "Reviews", bans: "Ban list" },
+    vT: { days: "Period", d: "last %s days", views: "Page views", people: "Visitors", perDay: "Visits per day", sources: "Where they came from", pages: "Most viewed pages",
+          devices: "Devices", countries: "Countries", langs: "Browser language", direct: "Direct (typed or saved link, WhatsApp, apps)", none: "No visits recorded yet.",
+          dev: { mobile: "Mobile", desktop: "Computer", tablet: "Tablet" }, note: "Counted without names or IP addresses. The same person on the same page counts once a minute; your own visits from this computer count too." },
+    rT: { pending: "Waiting for approval", approved: "Shown in the store", hidden: "Hidden", approve: "Approve and show", hide: "Hide", del: "Delete",
+          qDel: "Delete this review for good? It can't be brought back.", none: "No reviews yet.", guide: "Customers' reviews show on the product page only after you approve them. Hide anything with phone numbers, links, ads or abuse." },
     queueEmpty: "Nothing is waiting.", owner: "Owner", slug: "Page link (lowercase English and dashes, e.g. desk-lamp)",
     makerSlug: "Brand page link (lowercase English and dashes, e.g. d-robotics)", approve: "Approve and publish", reject: "Reject",
     askChanges: "Ask for changes", note: "Note to the owner", publishing: "Publishing…", published: "Published. The site updates within about a minute.",
     saved: "Saved.", removeImg: "Remove this photo",
     newOrder: "Record an order", channel: "Came from", customer: "Customer (INFA only)", contact: "Customer contact (INFA only)",
-    privateNote: "Note (INFA only)", fulfiller: "Who makes it", dueDate: "Delivery date", payoutTotal: "Partner payout for this order (SAR)",
+    privateNote: "Note (INFA only)", fulfiller: "Who makes it", dueDate: "Ready-by date (maker hands it to INFA)", payoutTotal: "Partner's share of this order (SAR)",
     notify: "Notify the partner on WhatsApp", markPaid: "Mark payout as paid", status: "Status",
     channels: { whatsapp: "WhatsApp", salla: "Salla store", email: "Email", transfer: "Bank transfer", other: "Other" },
-    link: "Link a product to an owner", linkBtn: "Link", productSlug: "Product page link (slug)", chooseOwner: "Owner",
+    link: "Link a product to an owner", linkBtn: "Link", productSlug: "Product in the store", chooseOwner: "Owner",
     active: "Active", inactive: "Paused", activate: "Reactivate", suspend: "Pause", del: "Delete", sure: "Sure? Delete for good",
     resetLink: "Password reset link", copy: "Copy", sendWa: "Send on WhatsApp", banAlso: "Also ban this email and mobile",
     unban: "Remove ban", bansEmpty: "No one is banned.", deleted: "Deleted.", socials: "Accounts",
@@ -79,20 +86,27 @@
     featAr: "المميزات (عربي)، كل ميزة في سطر", featEn: "المميزات (إنجليزي)، كل ميزة في سطر", price: "سعر البيع للعميل (ر.س)",
     kwAr: "كلمات البحث (عربي)، تفصل بينها بفاصلة", kwEn: "كلمات البحث (إنجليزي)، تفصل بينها بفاصلة",
     howMade: "مين يصنعه", made: { partner: "أنا أصنعه لما يجي طلب", infa: "المعمل يصنعه لما يجي طلب", stock: "مخزون احتياطي عند المعمل" },
-    leadDays: "كم يوم يحتاج التصنيع", stockQty: "عدد القطع في المخزون", payoutPer: "مستحقك عن كل قطعة (ر.س) — خاص",
+    leadDays: "كم يوم يحتاج التصنيع", stockQty: "عدد القطع في المخزون", payoutPer: "نصيب الشريك من كل قطعة (ر.س) — خاص", payoutMine: "نصيبك أنت من كل قطعة (ر.س) — خاص",
+    splitP: "سعر البيع %s ← للشريك %s · للمعمل %s", splitNoPrice: "اكتب سعر البيع عشان يطلع لك نصيب كل طرف.", splitOver: "نصيب الشريك أكبر من سعر البيع.",
+    splitO: "إجمالي الطلب %s ← للشريك %s · للمعمل %s", pickProduct: "المنتج من المتجر", newOrderGuide: "إذا طلب عميل منتج عن طريق الواتساب أو سلة، سجّله هنا: اختر المنتج والكمية والباقي يتعبى لحاله. بعد الحفظ يطلع الطلب في حساب الشريك (بدون بيانات العميل)، وينضاف نصيبه لمستحقاته، وتقدر ترسل له تبليغ واتساب من القائمة تحت.",
     images: "صور المنتج", files: "ملفات التصميم (3D، رسومات، PCB…) — خاصة", needOne: "للمنتج الجديد لازم اسم وصورة وحدة على الأقل.",
     sent: "انرسل للموافقة.", tellInfa: "بلّغ المعمل على الواتساب", uploadFail: "ما قدرنا نرفع ملف:", tooBig: "أكبر من 50 ميجا",
     noteFromAdmin: "ملاحظة من INFA:", error: "صار خطأ:",
-    admin: "الإدارة", aTabs: { queue: "بانتظارك", orders: "الطلبات", products: "المنتجات", partners: "الشركاء", bans: "قائمة الحظر" },
+    admin: "الإدارة", aTabs: { queue: "بانتظارك", orders: "الطلبات", products: "المنتجات", partners: "الشركاء", visits: "الزوار", reviews: "آراء العملاء", bans: "قائمة الحظر" },
+    vT: { days: "المدة", d: "آخر %s يوم", views: "مشاهدات الصفحات", people: "الزوار", perDay: "الزيارات كل يوم", sources: "من وين جاو", pages: "أكثر الصفحات زيارة",
+          devices: "الأجهزة", countries: "الدول", langs: "لغة المتصفح", direct: "مباشر (رابط مكتوب أو محفوظ، واتساب، تطبيقات)", none: "ما فيه زيارات مسجلة للحين.",
+          dev: { mobile: "جوال", desktop: "كمبيوتر", tablet: "تابلت" }, note: "تنحسب بدون أسماء ولا عناوين IP. نفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة، وزياراتك أنت من جهازك تنحسب بعد." },
+    rT: { pending: "بانتظار موافقتك", approved: "ظاهر في المتجر", hidden: "مخفي", approve: "وافق وأظهره", hide: "أخفِه", del: "احذف",
+          qDel: "تحذف هالرأي نهائياً؟ ما تقدر ترجعه.", none: "ما فيه آراء للحين.", guide: "آراء العملاء ما تظهر في صفحة المنتج إلا بعد موافقتك. أخفِ أي رأي فيه أرقام تواصل أو روابط أو إعلانات أو إساءة." },
     queueEmpty: "ما فيه شي بانتظارك.", owner: "صاحب المنتج", slug: "رابط الصفحة (حروف إنجليزية صغيرة وشرطة، مثل desk-lamp)",
     makerSlug: "رابط صفحة العلامة (حروف إنجليزية صغيرة وشرطة، مثل d-robotics)", approve: "موافقة ونشر", reject: "رفض",
     askChanges: "اطلب تعديل", note: "ملاحظة لصاحب المنتج", publishing: "جاري النشر…", published: "انتشر. الموقع يتحدث خلال دقيقة تقريباً.",
     saved: "انحفظ.", removeImg: "شيل هالصورة",
-    newOrder: "تسجيل طلب", channel: "جا عن طريق", customer: "العميل (للمعمل فقط)", contact: "تواصل العميل (للمعمل فقط)",
-    privateNote: "ملاحظة (للمعمل فقط)", fulfiller: "مين يصنعه", dueDate: "موعد التسليم", payoutTotal: "مستحق الشريك لهالطلب (ر.س)",
+    newOrder: "تسجيل طلب جديد وصلك من عميل", channel: "جا عن طريق", customer: "العميل (للمعمل فقط)", contact: "تواصل العميل (للمعمل فقط)",
+    privateNote: "ملاحظة (للمعمل فقط)", fulfiller: "مين يصنعه", dueDate: "آخر موعد يسلّم فيه الصانع القطعة للمعمل", payoutTotal: "نصيب الشريك من هالطلب (ر.س)",
     notify: "بلّغ الشريك على الواتساب", markPaid: "حوّلت المستحق", status: "الحالة",
     channels: { whatsapp: "واتساب", salla: "متجر سلة", email: "إيميل", transfer: "تحويل بنكي", other: "أخرى" },
-    link: "ربط منتج بصاحبه", linkBtn: "ربط", productSlug: "رابط صفحة المنتج (slug)", chooseOwner: "صاحب المنتج",
+    link: "ربط منتج بصاحبه", linkBtn: "ربط", productSlug: "المنتج من المتجر", chooseOwner: "صاحب المنتج",
     active: "مفعّل", inactive: "موقوف", activate: "إعادة تفعيل", suspend: "إيقاف", del: "حذف", sure: "متأكد؟ احذف نهائياً",
     resetLink: "رابط استعادة كلمة السر", copy: "نسخ", sendWa: "أرسل على الواتساب", banAlso: "احظر الإيميل والجوال كمان",
     unban: "رفع الحظر", bansEmpty: "ما فيه أحد محظور.", deleted: "انحذف.", socials: "الحسابات",
@@ -177,7 +191,7 @@
     how: ["r", "", "", "choose who makes each piece"],
     lead: ["o", "7", "customers see a general note without days.", "1-60 days"],
     stock: ["o", "10", "counted as zero.", "only when INFA keeps stock"],
-    payout: ["o", "120", "agreed with you before the first order.", "what you receive per piece, private"],
+    payout: ["o", "120", "agreed with you before the first order.", "your part of the sale price; the rest is INFA's share. Private"],
     images: ["r", "3-6 clear photos, the first is the main one", "a new product can't be sent.", "JPG, PNG or WEBP, under 50 MB each"],
     files: ["o", "STL, STEP, Gerber, PDF drawings", "nothing; add them if INFA will make it.", "under 50 MB each, private"],
     brand_ar: ["r", "روبوتات د", "your brand page can't be created.", "up to 40 characters"],
@@ -203,7 +217,7 @@
     how: ["r", "", "", "اختر مين يصنع كل قطعة"],
     lead: ["o", "7", "يطلع للعميل نص عام بدون عدد أيام.", "من 1 لين 60 يوم"],
     stock: ["o", "10", "ينحسب صفر.", "بس إذا المعمل عنده مخزون"],
-    payout: ["o", "120", "نتفق عليه معك قبل أول طلب.", "اللي يوصلك عن كل قطعة، خاص"],
+    payout: ["o", "120", "نتفق عليه معك قبل أول طلب.", "جزءك أنت من سعر البيع، والباقي نصيب المعمل. خاص"],
     images: ["r", "من 3 لين 6 صور واضحة، الأولى هي الرئيسية", "ما ينرسل المنتج الجديد.", "JPG أو PNG أو WEBP، كل صورة أقل من 50 ميجا"],
     files: ["o", "STL، STEP، Gerber، رسومات PDF", "ما يصير شي، بس أضفها إذا المعمل بيصنعه.", "كل ملف أقل من 50 ميجا، خاصة"],
     brand_ar: ["r", "روبوتات د", "ما تنشأ صفحة علامتك.", "لين 40 حرف"],
@@ -236,19 +250,19 @@
     a_how: ["r", "", "", "decides who handles orders: the partner makes it, INFA makes it, or it ships from stock"],
     a_lead: ["o", "7", "customers see a general note without days.", "1-60; also sets the delivery date on new orders"],
     a_stock: ["o", "10", "counted as zero.", "only for the stock option; goes down by itself with each order"],
-    a_payout: ["o", "120", "orders get no automatic partner payout.", "private; what the partner receives per piece"],
+    a_payout: ["o", "120", "orders get no automatic partner payout.", "the partner's part of the sale price; the rest is INFA's. Private"],
     a_slug: ["r", "desk-lamp", "the product can't be published.", "lowercase English letters, digits and dashes; becomes /store/desk-lamp/ and can't change after publishing"],
     a_note: ["o", "I shortened the description and removed a blurry photo", "the partner sees no reason.", "one or two lines; the partner sees it under \"My requests\"; needed with Ask for changes and Reject"],
     a_o_product: ["r", "", "", "only products linked to partners; choosing one fills who makes it, the date and the payout"],
     a_o_qty: ["r", "3", "", "number of pieces; stock goes down by the same number"],
     a_o_channel: ["r", "WhatsApp", "", "where the order came from; for statistics only"],
     a_o_fulfiller: ["r", "", "", "taken from the product; with \"partner\" the partner can move the order and you get a WhatsApp notify button"],
-    a_o_due: ["o", "", "the partner sees no date.", "today + the making days, filled in for you; the date the partner hands it to INFA"],
-    a_o_payout: ["o", "360", "no payout is recorded for the partner.", "payout per piece x quantity, filled in for you; above zero = due"],
+    a_o_due: ["o", "", "the partner sees no date.", "fills itself in: today + the product's «days needed to make it». Change it if you agreed another date. For stock items it is the shipping day"],
+    a_o_payout: ["o", "360", "no payout is recorded for the partner.", "the partner's share per piece x quantity, filled in for you; the rest of the total is INFA's"],
     a_o_customer: ["o", "Mohammed Ahmed", "", "INFA only, the partner never sees it"],
     a_o_contact: ["o", "05XXXXXXXX", "", "INFA only"],
     a_o_note: ["o", "Deliver to Riyadh", "", "INFA only"],
-    a_l_slug: ["r", "desk-lamp", "nothing is saved.", "the same part as in the product link /store/desk-lamp/"],
+    a_l_slug: ["r", "", "nothing is saved.", "the products that are live in the store"],
     a_l_owner: ["r", "", "", "the partner who will see this product's numbers and orders"],
     a_l_name: ["o", "", "lists show the link instead of a name.", "for the portal only; it doesn't change the store page"],
     a_e_name: ["o", "", "the current name stays.", ""],
@@ -269,19 +283,19 @@
     a_how: ["r", "", "", "يحدد مين يستلم الطلب: الشريك يجهّزه، أو المعمل يصنعه، أو يُشحن من المخزون"],
     a_lead: ["o", "7", "يطلع للعميل نص عام بدون أيام.", "من 1 لين 60، ويُستخدم لحساب موعد التسليم في الطلبات الجديدة"],
     a_stock: ["o", "10", "ينحسب صفر.", "بس لخيار المخزون، وينقص تلقائياً مع كل طلب"],
-    a_payout: ["o", "120", "الطلبات ما يتحسب فيها مستحق للشريك تلقائياً.", "خاص، وهو مستحق الشريك عن كل قطعة"],
+    a_payout: ["o", "120", "الطلبات ما يتحسب فيها مستحق للشريك تلقائياً.", "جزء الشريك من سعر البيع، والباقي نصيب المعمل. خاص"],
     a_slug: ["r", "desk-lamp", "ما ينشر المنتج.", "حروف إنجليزية صغيرة وأرقام وشرطة، ويصير الرابط /store/desk-lamp/ وما يتغير بعد النشر"],
     a_note: ["o", "اختصرت الوصف وشلت صورة غير واضحة", "ما يوصل الشريك أي سبب.", "سطر أو سطرين يشوفها الشريك في «طلباتي»، وضرورية مع «اطلب تعديل» و«رفض»"],
     a_o_product: ["r", "", "", "المنتجات المربوطة بالشركاء بس، واختياره يعبّي مين يصنعه والموعد والمستحق"],
     a_o_qty: ["r", "3", "", "عدد القطع، والمخزون ينقص بنفس العدد"],
     a_o_channel: ["r", "واتساب", "", "من وين جاك الطلب، للإحصائيات بس"],
     a_o_fulfiller: ["r", "", "", "يتعبى من إعداد المنتج، ولو «الشريك» يقدر يحرّك الطلب ويطلع لك زر تبليغه على الواتساب"],
-    a_o_due: ["o", "", "يطلع للشريك بدون موعد.", "اليوم + أيام التصنيع تلقائياً، وهو موعد تسليم الشريك للمعمل"],
-    a_o_payout: ["o", "360", "ما يتسجل للشريك مستحق.", "مستحق القطعة × الكمية تلقائياً، وأكبر من صفر يعني «مستحق»"],
+    a_o_due: ["o", "", "يطلع للشريك بدون موعد.", "يتعبى لحاله: تاريخ اليوم + «كم يوم يحتاج التصنيع» المكتوب في المنتج. غيّره إذا اتفقتوا على يوم ثاني. وللمخزون هو يوم الشحن"],
+    a_o_payout: ["o", "360", "ما يتسجل للشريك مستحق.", "نصيب الشريك من القطعة × الكمية تلقائياً، والباقي من الإجمالي للمعمل"],
     a_o_customer: ["o", "محمد أحمد", "", "للمعمل بس، والشريك ما يشوفه أبداً"],
     a_o_contact: ["o", "05XXXXXXXX", "", "للمعمل بس"],
     a_o_note: ["o", "التوصيل للرياض", "", "للمعمل بس"],
-    a_l_slug: ["r", "desk-lamp", "ما ينحفظ شي.", "نفس الجزء اللي في رابط المنتج /store/desk-lamp/"],
+    a_l_slug: ["r", "", "ما ينحفظ شي.", "المنتجات المنشورة في المتجر"],
     a_l_owner: ["r", "", "", "الشريك اللي بتظهر له أرقام المنتج وطلباته"],
     a_l_name: ["o", "", "القوائم تطلع الرابط بدل الاسم.", "للبوابة بس، وما يغيّر صفحة المتجر"],
     a_e_name: ["o", "", "يبقى الاسم الحالي.", ""],
@@ -295,7 +309,7 @@
     partners: "<b>Pause</b>: hides their products and stops order updates; undo with Reactivate. <b>Edit details</b>: changes name, mobile and sign-in email at once. <b>Reset link</b>: one-time; send it only after you're sure it's the partner. <b>Delete</b>: final, can't be undone; removes the account and files and hides the products; with the ban they can't sign up again with the same email or mobile.",
     help: "<b>Create reset link</b>: first make sure the request really comes from the partner. <b>Done</b>: closes the request without sending anything.",
     bans: "<b>Remove ban</b>: they can sign up again as a new account.",
-    link: "Use this only for products added from the /admin content panel, so their owner sees numbers and orders.",
+    link: "For products you put in the store yourself (from /admin) whose owner is a partner: linking gives the partner the product in their account, with its orders and their share. Products a partner sent through the portal are linked already, so they don't need this.",
     editpub: "Pick any product that's live in the store and change anything in it, photos included. Saving publishes at once."
   } : {
     review: "<b>موافقة ونشر</b>: يحفظ تعديلاتك وينشر في المتجر خلال دقيقة. <b>اطلب تعديل</b>: يرجّعه للشريك مع ملاحظتك. <b>رفض</b>: يقفله ويشوف الشريك ملاحظتك. ما ينحذف شي.",
@@ -303,7 +317,7 @@
     partners: "<b>إيقاف</b>: يخفي منتجاته ويمنعه يحدّث الطلبات، وترجعه بـ«إعادة تفعيل». <b>تعديل البيانات</b>: يغيّر الاسم والجوال وإيميل الدخول فوراً. <b>رابط الاستعادة</b>: لمرة وحدة، أرسله بس بعد ما تتأكد إنه الشريك نفسه. <b>حذف</b>: نهائي وما يتراجع عنه، يحذف الحساب والملفات ويخفي المنتجات، ومع الحظر ما يقدر يسجّل بنفس الإيميل والجوال.",
     help: "<b>أنشئ رابط استعادة</b>: تأكد أول إن الطلب جاي من الشريك نفسه. <b>تم</b>: يقفل الطلب بدون ما يرسل شي.",
     bans: "<b>رفع الحظر</b>: يقدر يسجّل من جديد كحساب جديد.",
-    link: "تستخدمه بس للمنتجات اللي انضافت من لوحة /admin، عشان صاحبها يشوف أرقامها وطلباتها.",
+    link: "للمنتجات اللي أضفتها أنت للمتجر من لوحة /admin وصاحبها شريك: الربط يخلي المنتج يطلع في حساب الشريك مع طلباته ونصيبه. المنتجات اللي أرسلها الشريك من البوابة مربوطة فيه تلقائياً، فما تحتاج هالخانة.",
     editpub: "اختر أي منتج منشور في المتجر وعدّل فيه أي شي حتى الصور. الحفظ ينشر التعديل على طول."
   };
   // product size, weight and specifications -> the "specs" table on the product page
@@ -539,8 +553,24 @@
       m.querySelector("[data-no]").onclick = function () { close(false); };
       m.addEventListener("click", function (e) { if (e.target === m) close(false); });
       document.addEventListener("keydown", key);
-      document.body.appendChild(m); m.querySelector("[data-no]").focus();
+      (document.querySelector(".infa") || document.body).appendChild(m); m.querySelector("[data-no]").focus();
     });
+  }
+  var catP = null;
+  function cat() { return catP || (catP = fetch("/store/catalog.json", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { catP = null; return []; })); }
+  // under the payout field: how the sale price splits between the partner and INFA
+  function splitLine(form, priceOf) {
+    var p = h('<p class="acc-split" aria-live="polite"></p>'), box = form.payout_per_unit.closest("label") || form.payout_per_unit.parentNode;
+    box.appendChild(p);
+    function upd() {
+      Promise.resolve(priceOf()).then(function (price) {
+        price = Number(price || 0); var part = Number(form.payout_per_unit.value || 0);
+        if (!price) { p.textContent = T.splitNoPrice; p.classList.remove("is-bad"); return; }
+        p.textContent = fmt(T.splitP, money(price), money(part), money(price - part)) + (part > price ? " — " + T.splitOver : "");
+        p.classList.toggle("is-bad", part > price);
+      });
+    }
+    form.addEventListener("input", upd); form.addEventListener("change", upd); upd();
   }
   // a big box with a + to pick files; previews, remove, add more, drag and drop
   function dropzone(name, accept, multiple, label) {
@@ -623,10 +653,30 @@
       });
     }).then(function (r) { return r.json(); }).then(function (out) { if (out.error) throw new Error(out.error); return out; });
   }
+  // photos: at most 1600 px (logos and avatars 600 px) and re-saved as WebP, so the site stays fast
+  function shrink(file, folder) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return Promise.resolve(file);
+    var max = folder === "images" ? 1600 : 600;
+    return createImageBitmap(file).then(function (bmp) {
+      var k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      if (k === 1 && file.size < 350000) return file;
+      var cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+      cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+      function enc(type, q) { return new Promise(function (res) { cv.toBlob(res, type, q); }); }
+      return enc("image/webp", 0.85).then(function (b) {
+        if (b && b.type === "image/webp") return b;
+        return enc(file.type === "image/png" ? "image/png" : "image/jpeg", 0.85);   // browsers without WebP saving
+      }).then(function (b) {
+        if (!b || (k === 1 && b.size >= file.size)) return file;
+        var ext = b.type === "image/webp" ? "webp" : b.type === "image/png" ? "png" : "jpg";
+        return new File([b], file.name.replace(/\.[^.]+$/, "") + "." + ext, { type: b.type });
+      });
+    }).catch(function () { return file; });
+  }
   function upload(files, bucket, folder) {
     var out = [], chain = Promise.resolve();
-    Array.prototype.forEach.call(files || [], function (file) {
-      chain = chain.then(function () {
+    Array.prototype.forEach.call(files || [], function (file0) {
+      chain = chain.then(function () { return shrink(file0, folder); }).then(function (file) {
         if (file.size > 52428800) throw new Error(file.name + " " + T.tooBig);
         var clean = file.name.toLowerCase().replace(/[^a-z0-9.\-_]+/g, "-").slice(-60);
         var path = me.id + "/" + folder + "/" + Date.now().toString(36) + "-" + clean;
@@ -655,6 +705,8 @@
       '<form class="acc-form" data-f="up" hidden>' + field(T.name, '<input name="full_name" required maxlength="80">', "full_name") +
       field(T.phone, '<input name="phone" type="tel" required maxlength="15">', "phone") + field(T.email, '<input name="email" type="email" required autocomplete="email">', "email") +
       field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="new-password">', "password") +
+      '<p class="acc-sub" style="margin:0">' + (EN ? 'By creating an account you agree to the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/partners/">partnership agreement</a> and the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/privacy/">privacy policy</a>.'
+        : 'بإنشاء الحساب أنت توافق على <a class="acc-link" style="margin:0" target="_blank" href="/policies/partners/">اتفاقية الشراكة</a> و<a class="acc-link" style="margin:0" target="_blank" href="/policies/privacy/">سياسة الخصوصية</a>.') + "</p>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.register + '</button><p class="acc-note" hidden></p></form></div>');
     root.appendChild(box);
     box.querySelectorAll(".acc-tabs button").forEach(function (b) {
@@ -1000,12 +1052,12 @@
       field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner"), "how") + "</div>" +
       '<div class="acc-2">' + field(T.leadDays, input("lead_days", "7", ' type="number" min="0" max="365"'), "lead") +
       field(T.stockQty, input("stock_qty", "", ' type="number" min="0"'), "stock") + "</div>" +
-      field(T.payoutPer, input("payout_per_unit", "", ' type="number" min="0" step="0.01"'), "payout") +
+      field(T.payoutMine, input("payout_per_unit", "", ' type="number" min="0" step="0.01"'), "payout") +
       field(T.images, dropzone("images", "image/jpeg,image/png,image/webp", true, T.addImgs), "images") +
       field(T.files, dropzone("files", "", true, T.addFiles), "files") +
       '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
-    var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el); wireDrops(f);
+    var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el); wireDrops(f); splitLine(f, function () { return f.price.value; });
     f.onsubmit = function (e) {
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
@@ -1129,7 +1181,7 @@
   function renderAdmin() {
     root.innerHTML = ""; root.appendChild(header());
     var body = h('<div class="acc-body"></div>'), cur = "queue", q = "";
-    var bar = tabs(T.aTabs, ["queue", "orders", "products", "partners", "bans"], function (k) { cur = k; show(k); });
+    var bar = tabs(T.aTabs, ["queue", "orders", "products", "partners", "visits", "reviews", "bans"], function (k) { cur = k; show(k); });
     var fb = searchBox(T.find);
     root.appendChild(bar); root.appendChild(fb.el); root.appendChild(body);
     var D = null;
@@ -1280,6 +1332,8 @@
         }
         if (k === "partners") body.appendChild(partners(Object.assign({}, D, { people: V.people, help: V.help, openFile: function (p) { partnerFile(p); } }), function () { reload("partners"); }));
         if (k === "bans") body.appendChild(bans(Object.assign({}, D, { bans: V.bans }), function () { reload("bans"); }));
+        if (k === "visits") body.appendChild(visitsView(D));
+        if (k === "reviews") body.appendChild(reviewsAdmin(D, q));
       });
     }
     show("queue");
@@ -1321,6 +1375,7 @@
     if (!isProfile) {   // the owner can add new photos too (they are uploaded when you publish)
       var nz = h("<div>" + field(T.newImgs, dropzone("newimgs", "image/jpeg,image/png,image/webp", true, T.addImgs)) + "</div>").firstChild;
       card.querySelector('[data-s="img"]').after(nz); wireDrops(card);
+      splitLine(card, function () { return card.price.value; });
     }
     if (direct) {   // editing a published product: one button, no accept/reject
       card.querySelector('[data-a="changes"]').remove(); card.querySelector('[data-a="rejected"]').remove();
@@ -1399,19 +1454,28 @@
     var wrap = h("<div></div>");
     var today = new Date();
     var prodOpts = D.products.map(function (p) { return [p.slug, (p.name_ar || p.slug) + " · " + who(p.owner_id)]; });
-    var f = h('<form class="acc-card acc-form"><h3 style="margin:0">' + T.newOrder + "</h3>" +
+    var f = h('<form class="acc-card acc-form"><h3 style="margin:0">' + T.newOrder + "</h3>" + '<p class="acc-guide">' + T.newOrderGuide + "</p>" +
       '<div class="acc-2">' + field(T.whichProduct, select("slug", prodOpts, prodOpts[0] ? prodOpts[0][0] : ""), "a_o_product") + field(T.qty, input("qty", "1", ' type="number" min="1" max="999" required'), "a_o_qty") + "</div>" +
       '<div class="acc-2">' + field(T.channel, select("channel", Object.keys(T.channels).map(function (k) { return [k, T.channels[k]]; }), "whatsapp"), "a_o_channel") +
       field(T.fulfiller, select("fulfiller", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner"), "a_o_fulfiller") + "</div>" +
       '<div class="acc-2">' + field(T.dueDate, input("due_date", "", ' type="date"'), "a_o_due") + field(T.payoutTotal, input("payout_total", "", ' type="number" min="0" step="0.01"'), "a_o_payout") + "</div>" +
       '<div class="acc-2">' + field(T.customer, input("customer", "", ' maxlength="80"'), "a_o_customer") + field(T.contact, input("contact", "", ' maxlength="80"'), "a_o_contact") + "</div>" +
-      field(T.privateNote, input("note", "", ' maxlength="300"'), "a_o_note") +
+      field(T.privateNote, input("note", "", ' maxlength="300"'), "a_o_note") + '<p class="acc-split"></p>' +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.save + '</button><p class="acc-note" hidden></p></form>');
+    var prices = {};
+    function total() {
+      var line = f.querySelector(".acc-split"), price = Number(prices[f.slug.value] || 0), qty = Number(f.qty.value || 1), part = Number(f.payout_total.value || 0);
+      line.textContent = price ? fmt(T.splitO, money(price * qty), money(part), money(price * qty - part)) : "";
+      line.classList.toggle("is-bad", price > 0 && part > price * qty);
+    }
+    cat().then(function (c) { c.forEach(function (x) { prices[x.slug] = x.price; }); total(); });
+    f.payout_total.addEventListener("input", total);
     function prefill() {
       var p = D.products.find(function (x) { return x.slug === f.slug.value; }); if (!p) return;
       f.fulfiller.value = p.fulfillment || "partner";
       var d = new Date(today.getTime() + (p.lead_days || 7) * 864e5); f.due_date.value = d.toISOString().slice(0, 10);
       f.payout_total.value = (Number(p.payout_per_unit || 0) * Number(f.qty.value || 1)) || "";
+      total();
     }
     f.slug.onchange = prefill; f.qty.oninput = prefill; prefill();
     f.onsubmit = function (e) {
@@ -1463,16 +1527,114 @@
     return wrap;
   }
 
+  var TZC = { "Asia/Riyadh": "SA", "Asia/Dubai": "AE", "Asia/Kuwait": "KW", "Asia/Qatar": "QA", "Asia/Bahrain": "BH", "Asia/Muscat": "OM",
+    "Africa/Cairo": "EG", "Asia/Amman": "JO", "Asia/Baghdad": "IQ", "Asia/Beirut": "LB", "Asia/Damascus": "SY", "Asia/Aden": "YE", "Africa/Khartoum": "SD",
+    "Africa/Casablanca": "MA", "Africa/Algiers": "DZ", "Africa/Tunis": "TN", "Africa/Tripoli": "LY", "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Europe/Istanbul": "TR",
+    "Europe/London": "GB", "Europe/Berlin": "DE", "Europe/Paris": "FR", "Asia/Karachi": "PK", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dhaka": "BD",
+    "Asia/Manila": "PH", "Asia/Jakarta": "ID", "Africa/Addis_Ababa": "ET", "Africa/Nairobi": "KE" };
+  function countryName(tz) {
+    var cc = TZC[tz]; if (!cc) return tz ? (/^America\//.test(tz) ? (EN ? "Americas" : "الأمريكتين") : tz.split("/").pop().replace(/_/g, " ")) : "—";
+    try { return new Intl.DisplayNames([EN ? "en" : "ar"], { type: "region" }).of(cc); } catch (e) { return cc; }
+  }
+  var SRC = { "google": EN ? "Google" : "قوقل", "bing": "Bing", "t.co": "X", "x.com": "X", "twitter": "X", "tiktok": EN ? "TikTok" : "تيك توك",
+    "instagram": EN ? "Instagram" : "انستقرام", "snapchat": EN ? "Snapchat" : "سناب شات", "facebook": EN ? "Facebook" : "فيسبوك", "youtube": EN ? "YouTube" : "يوتيوب",
+    "linkedin": "LinkedIn", "whatsapp": EN ? "WhatsApp" : "واتساب", "salla": EN ? "Salla store" : "متجر سلة", "infa-ksa.com": EN ? "Salla store (infa-ksa.com)" : "متجر سلة (infa-ksa.com)" };
+  function srcName(k) {
+    if (!k) return T.vT.direct;
+    var low = k.toLowerCase(), hit = Object.keys(SRC).filter(function (x) { return low.indexOf(x) > -1; })[0];
+    return hit ? SRC[hit] + (SRC[hit] === k ? "" : " · " + k) : k;
+  }
+  function visitsView(D) {
+    var wrap = h('<div class="acc-visits"><div class="acc-filters"><label>' + T.vT.days + " " + select("days", [[7, fmt(T.vT.d, 7)], [30, fmt(T.vT.d, 30)], [90, fmt(T.vT.d, 90)], [365, fmt(T.vT.d, 365)]], 30) +
+      '</label></div><div class="acc-vbody"><p class="acc-msg">' + T.loading + '</p></div><p class="acc-guide">' + T.vT.note + "</p></div>");
+    var out = wrap.querySelector(".acc-vbody"), sel = wrap.querySelector("select");
+    function pageName(path) {
+      var m = path.match(/^\/(en\/)?store\/([a-z0-9-]+)\/$/), p = m && D.products.find(function (x) { return x.slug === m[2]; });
+      var names = { "/": EN ? "Home" : "الرئيسية", "/store/": EN ? "Store" : "المتجر", "/search/": EN ? "Search" : "البحث" };
+      return (p ? (p.name_ar || p.slug) + " · " : names[path.replace(/^\/en\//, "/")] ? names[path.replace(/^\/en\//, "/")] + " · " : "") + path;
+    }
+    function bars(title, rows, label) {
+      if (!rows || !rows.length) return "";
+      var max = Math.max.apply(null, rows.map(function (r) { return r.n; }));
+      return '<div class="acc-card acc-vbox"><h3 class="acc-h3">' + title + "</h3>" + rows.map(function (r) {
+        return '<div class="acc-vrow"><span class="acc-vrow__k" title="' + esc(r.k || "") + '">' + esc(label(r.k)) + '</span><span class="acc-vrow__bar"><i style="width:' +
+          Math.max(3, Math.round(r.n / max * 100)) + '%"></i></span><b>' + r.n.toLocaleString(EN ? "en-US" : "ar-SA") + "</b></div>";
+      }).join("") + "</div>";
+    }
+    function load() {
+      out.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
+      sb.rpc("visit_stats", { p_days: parseInt(sel.value, 10) }).then(function (r) {
+        if (r.error) { out.innerHTML = '<p class="acc-msg">' + esc(fail(r.error)) + "</p>"; return; }
+        var v = r.data || {}, days = v.days || [];
+        if (!v.total) { out.innerHTML = '<p class="acc-msg">' + T.vT.none + "</p>"; return; }
+        var max = Math.max.apply(null, days.map(function (d) { return d.views; }).concat([1]));
+        var nf = function (n) { return Number(n || 0).toLocaleString(EN ? "en-US" : "ar-SA"); };
+        out.innerHTML = '<div class="acc-nums"><div><b>' + nf(v.unique) + "</b><small>" + T.vT.people + "</small></div><div><b>" + nf(v.total) + "</b><small>" + T.vT.views +
+          "</small></div><div><b>" + nf(Math.round(v.total / Math.max(1, days.length))) + "</b><small>" + T.vT.perDay + "</small></div></div>" +
+          '<div class="acc-card acc-vbox"><h3 class="acc-h3">' + T.vT.perDay + '</h3><div class="acc-vchart">' + days.map(function (d) {
+            return '<span title="' + esc(d.day + " · " + d.views + " / " + d.visitors) + '"><i style="height:' + Math.max(2, Math.round(d.views / max * 100)) + '%"></i></span>';
+          }).join("") + "</div></div>" +
+          '<div class="acc-vgrid">' + bars(T.vT.sources, v.sources, srcName) + bars(T.vT.pages, v.pages, pageName) +
+          bars(T.vT.countries, v.countries, countryName) + bars(T.vT.devices, v.devices, function (k) { return T.vT.dev[k] || k || "—"; }) +
+          bars(T.vT.langs, v.langs, function (k) { return k || "—"; }) + "</div>";
+      });
+    }
+    sel.onchange = load; load();
+    return wrap;
+  }
+  function reviewsAdmin(D, q) {
+    var wrap = h('<div><p class="acc-guide" style="margin:0 0 12px">' + T.rT.guide + '</p><ul class="acc-list"><li>' + T.loading + "</li></ul></div>"), list = wrap.querySelector("ul");
+    function pname(slug) { var p = D.products.find(function (x) { return x.slug === slug; }); return p ? (p.name_ar || slug) : slug; }
+    function load() {
+      sb.from("product_reviews").select("*").order("created_at", { ascending: false }).limit(300).then(function (r) {
+        var rows = (r.data || []).filter(function (x) { return !q || qmatch([x.name, x.body, pname(x.slug), x.slug].join(" "), q); });
+        rows.sort(function (a, b) { return (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1); });
+        list.innerHTML = rows.length ? "" : "<li>" + (q ? T.findNone : T.rT.none) + "</li>";
+        rows.forEach(function (x) {
+          var li = h('<li class="acc-req"><div><b>' + esc(x.name) + ' <span class="acc-stars">' + "★★★★★".slice(0, x.rating) + "☆☆☆☆☆".slice(0, 5 - x.rating) + "</span></b>" +
+            "<small> · " + esc(pname(x.slug)) + " · " + date(x.created_at) + '</small><p class="acc-sub" style="white-space:pre-line"></p></div>' +
+            '<div class="acc-actions"><span class="acc-badge is-' + (x.status === "approved" ? "approved" : x.status === "pending" ? "pending" : "rejected") + '">' + T.rT[x.status] + "</span></div></li>");
+          li.querySelector("p").textContent = x.body || "";
+          var acts = li.querySelector(".acc-actions");
+          function btn(label, cls, fn) { var b = h('<button type="button" class="infa-btn ' + cls + '">' + label + "</button>"); b.onclick = fn; acts.appendChild(b); }
+          function set(st) { sb.from("product_reviews").update({ status: st }).eq("id", x.id).then(load); }
+          if (x.status !== "approved") btn(T.rT.approve, "infa-btn--amber", function () { set("approved"); });
+          if (x.status !== "hidden") btn(T.rT.hide, "infa-btn--ghost", function () { set("hidden"); });
+          btn(T.rT.del, "acc-btn-danger", function () { ask(T.rT.qDel, { danger: true, ok: T.rT.del }).then(function (ok) { if (ok) sb.from("product_reviews").delete().eq("id", x.id).then(load); }); });
+          list.appendChild(li);
+        });
+      });
+    }
+    load();
+    return wrap;
+  }
+
   function linkForm(D, done) {
     var owners = D.people.filter(function (p) { return p.role === "partner"; });
     var lf = h('<form class="acc-card acc-form" style="margin-top:16px"><h3 style="margin:0">' + T.link + "</h3>" + guide("link") +
-      '<div class="acc-2">' + field(T.productSlug, input("slug", "", ' dir="ltr" required pattern="[a-z0-9]+(-[a-z0-9]+)*"'), "a_l_slug") +
+      '<div class="acc-2">' + field(T.productSlug, '<select name="slug" required><option value="">' + T.choose + "</option></select>", "a_l_slug") +
       field(T.chooseOwner, select("owner", owners.map(function (p) { return [p.id, p.brand_ar || p.full_name || p.email]; }), ""), "a_l_owner") + "</div>" +
       '<div class="acc-2">' + field(T.nameAr, input("name_ar", "", ' maxlength="60"'), "a_l_name") + field(T.nameEn, input("name_en", "", ' dir="ltr" maxlength="60"'), "a_l_name") + "</div>" +
       '<div class="acc-2">' + field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "infa"), "a_how") +
       field(T.leadDays, input("lead_days", "7", ' type="number" min="0"'), "a_lead") + "</div>" +
       '<div class="acc-2">' + field(T.stockQty, input("stock_qty", "0", ' type="number" min="0"'), "a_stock") + field(T.payoutPer, input("payout_per_unit", "0", ' type="number" min="0" step="0.01"'), "a_payout") + "</div>" +
       '<button class="infa-btn infa-btn--main" type="submit">' + T.linkBtn + '</button><p class="acc-note" hidden></p></form>');
+    var lprice = {};
+    cat().then(function (c) {
+      c.forEach(function (x) {
+        lprice[x.slug] = x.price;
+        lf.slug.appendChild(h('<option value="' + esc(x.slug) + '">' + esc(x.name_ar || x.slug) + (x.brand ? " · " + esc(x.brand) : "") + "</option>"));
+      });
+    });
+    lf.slug.addEventListener("change", function () {
+      var x = D.products.find(function (p) { return p.slug === lf.slug.value; }), o = lf.slug.selectedOptions[0];
+      lf.name_ar.value = x && x.name_ar ? x.name_ar : (o && o.value ? o.textContent.split(" · ")[0] : "");
+      if (x) {
+        if (x.owner_id) lf.owner.value = x.owner_id;
+        ["fulfillment", "lead_days", "stock_qty", "payout_per_unit"].forEach(function (k) { if (x[k] != null) lf[k].value = x[k]; });
+      }
+    });
+    splitLine(lf, function () { return lprice[lf.slug.value]; });
     lf.onsubmit = function (e) {
       e.preventDefault(); var n = lf.querySelector(".acc-note");
       var row = { slug: lf.slug.value.trim(), owner_id: lf.owner.value || null, stage: "live", fulfillment: lf.fulfillment.value,

@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://lab.infa-ksa.com/store/">
 <link rel="alternate" hreflang="ar" href="https://lab.infa-ksa.com/store/">
-<meta name="theme-color" content="#1d1d1f">
+<meta name="theme-color" content="#0a1430">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:site_name" content="معمل مصنع الابتكار">
@@ -23,7 +23,10 @@
 <meta name="twitter:title" content="متجر المعمل | منتجات مبتكرة تُصنع في مصنع الابتكار">
 <meta name="twitter:description" content="منتجات مبتكرة ونادرة تُصنع في معمل مصنع الابتكار بالرياض: ابتكارات مبتكرين ومنتجات من تصميمنا وتعاون مع فنانين">
 <meta name="twitter:image" content="https://lab.infa-ksa.com/images/store/wooden-desk-organizer-mxe799c7-1.jpeg">
-<link rel="icon" href="/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css">
@@ -45,7 +48,12 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
 .site-foot h4{color:#fff;margin:0 0 10px;font-size:16px}
 .site-foot a{color:#b8b8bd;text-decoration:none;display:block}
 .site-foot a:hover{color:#e39b2d}
-.site-foot__copy{max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px solid #333;font-size:13px}
+.site-foot__copy{max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px solid #333;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.site-foot__pol{display:flex;flex-wrap:wrap;gap:6px 16px;flex-basis:100%;margin-bottom:6px}
+.site-foot__pol a{font-size:13px}
+.site-foot__soc{display:flex;align-items:center;gap:10px;margin-top:14px}.site-foot__soc span{font-size:14px;color:#fff;font-weight:700}
+.site-foot__soc a{display:grid!important;place-items:center;width:40px;height:40px;border-radius:50%;background:#2a2a2e}.site-foot__soc a:hover{background:#e39b2d}
+.site-foot__soc svg{width:19px;height:19px;fill:#fff}
 .wa-float{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 .site-head__inv{color:#9a5f0a!important;opacity:1!important;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #e39b2d;background:#fbf1e0}
@@ -208,6 +216,21 @@ html .site-head nav a.is-here{box-shadow:inset 0 -2px 0 #3d6df2}
 .st-buynow{width:100%;justify-content:center;font-size:17px;padding:16px}
 .st-pay{font-size:13.5px;color:var(--mute);text-align:center;margin:10px 0 0}
 .st-or{font-size:14px;font-weight:700;margin:18px 0 8px}
+.st-rv{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
+.st-rv h2{margin:0 0 14px}.st-rv h3{margin:0;font-size:18px}
+.st-rv__sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}.st-rv__big{font-size:40px;line-height:1;color:var(--ink)}
+.st-rv__st{color:#e39b2d;letter-spacing:2px;font-size:18px}.st-rv__sum small,.st-rv__top small{color:var(--mute)}
+.st-rv__list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.st-rv__list li{padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.st-rv__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.st-rv__list p{margin:8px 0 0;color:var(--ink-2);line-height:1.9;white-space:pre-line}
+.st-rv__empty{color:var(--ink-2);margin:0 0 18px}
+.st-rv__form{display:grid;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.st-rv__form label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--ink)}
+.st-rv__form input,.st-rv__form textarea{font:inherit;font-weight:400;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.st-rv__form small{color:var(--mute)}.st-rv__form .infa-btn{justify-self:start}
+.st-rv__stars{display:flex;gap:4px}.st-rv__stars button{font-size:30px;line-height:1;background:none;border:0;padding:2px;cursor:pointer;color:var(--line)}
+.st-rv__stars button.is-on{color:#e39b2d}
+.st-rv__msg{margin:0;font-weight:700;color:#1e8e5a}.st-rv__msg.is-bad{color:#c0392b}
 .st-story{margin-top:clamp(36px,5vw,60px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
 .st-story h2{font-size:22px;margin:0 0 10px}.st-story p{margin:0;font-size:16.5px;line-height:2;color:#3a3a3c}
 @media(max-width:980px){.st-grid{grid-template-columns:repeat(2,1fr)}.st-prod{grid-template-columns:1fr}.st-gallery__main{aspect-ratio:1}}
@@ -289,7 +312,8 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 })();
 </script></main>
 <footer class="site-foot"><div class="site-foot__in">
-  <div><h4>معمل مصنع الابتكار</h4><p>مهندسون ومبرمجون ومصممون في الرياض، ومعهم شبكة من أصحاب الخبرة في مجالات كثيرة. نحوّل فكرتك إلى منتج حقيقي، من البحث والتطوير لين التصنيع، ونساعدك تحمي ابتكارك وتوصل للمستثمر.</p></div>
+  <div><h4>معمل مصنع الابتكار</h4><p>مهندسون ومبرمجون ومصممون في الرياض، ومعهم شبكة من أصحاب الخبرة في مجالات كثيرة. نحوّل فكرتك إلى منتج حقيقي، من البحث والتطوير لين التصنيع، ونساعدك تحمي ابتكارك وتوصل للمستثمر.</p>
+    <div class="site-foot__soc"><span>تابعنا</span><a href="https://www.tiktok.com/@lab_infa" target="_blank" rel="noopener" aria-label="TikTok @lab_infa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg></a><a href="https://x.com/Lab_INFA_ksa" target="_blank" rel="noopener" aria-label="X @Lab_INFA_ksa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a></div></div>
   <div><h4>خدماتنا</h4>
     <a href="https://infa-ksa.com/ar/research-and-proof-of-concept/page-246913440">البحث والتطوير</a>
     <a href="https://infa-ksa.com/ar/pcb-electronics-design/page-2111128494">الإلكترونيات وPCB</a>
@@ -308,8 +332,17 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735">جهّز ابتكارك للمستثمر</a>
     <a href="mailto:alkaf@lab.infa-ksa.com">تواصل مع الإدارة:<br><bdi dir="ltr" style="white-space:nowrap">alkaf@lab.infa-ksa.com</bdi></a>
   </div>
-</div><div class="site-foot__copy">© معمل مصنع الابتكار. جميع الحقوق محفوظة.</div></footer>
+</div><div class="site-foot__copy"><nav class="site-foot__pol"><a href="/policies/privacy/">سياسة الخصوصية</a><a href="/policies/terms/">الشروط والأحكام</a><a href="/policies/returns/">الاستبدال والاسترجاع</a><a href="/policies/shipping/">الشحن والاستلام</a><a href="/policies/partners/">اتفاقية الشراكة</a></nav>
+  <span>© معمل مصنع الابتكار. جميع الحقوق محفوظة.</span> <span class="site-foot__fl">وثيقة العمل الحر رقم <bdi dir="ltr">FL-740951207</bdi></span></div></footer>
 <a class="wa-float" href="https://wa.me/966595833167" aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<script>(function(){try{var c={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"},p=location.pathname;
+if(/\/account\//.test(p)||/^(localhost|127\.|\[::1\])/.test(location.hostname)||navigator.webdriver)return;
+var v="";try{v=localStorage.getItem("infa_vid");if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("infa_vid",v)}}catch(e){}
+var r="";try{if(document.referrer){var u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.hostname.replace(/^www\./,"")}}catch(e){}
+var q=new URLSearchParams(location.search),m=/iPad|Tablet/i.test(navigator.userAgent)?"tablet":/Mobi|Android|iPhone/i.test(navigator.userAgent)?"mobile":"desktop";
+var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+fetch(c.url+"/rest/v1/rpc/track_visit",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json"},
+body:JSON.stringify({p_path:p,p_ref:r,p_utm:q.get("utm_source")||"",p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
 <script>/**
  * INFA custom interactions: scroll reveal, process image sync, WhatsApp booking form.
  * Loaded on every page; each feature no-ops when its markup is absent.
@@ -559,4 +592,48 @@ if (document.readyState === 'loading') {
     }).catch(function(){ badges(); });
   }
 })();</script>
+<script>
+(function(){
+  var box=document.querySelector('.st-rv'), c=window.INFA_SB;
+  if(!box||!c||!c.url){ if(box) box.hidden=true; return; }
+  var EN=document.documentElement.lang==='en', slug=box.dataset.slug, H={apikey:c.key,Authorization:'Bearer '+c.key};
+  var L=EN?{of:'out of 5',n:function(k){return k+(k===1?' review':' reviews');},ok:'Thank you! Your review will show once we check it.',soon:'You already reviewed this product today.',
+            busy:'Lots of reviews right now, please try again later.',need:'Pick a rating and write your name.',err:'It could not be sent, please try again.',loc:'en-GB'}
+         :{of:'من 5',n:function(k){return k===1?'رأي واحد':k===2?'رأيين':k+(k<11?' آراء':' رأي');},ok:'شكراً لك! رأيك يظهر بعد ما نراجعه.',soon:'سبق وقيّمت هالمنتج اليوم.',
+            busy:'فيه ضغط حالياً، جرّب بعد شوي.',need:'اختر التقييم واكتب اسمك.',err:'ما انرسل، جرّب مرة ثانية.',loc:'ar-SA-u-ca-gregory'};
+  var list=box.querySelector('.st-rv__list'), sum=box.querySelector('.st-rv__sum'), empty=box.querySelector('.st-rv__empty');
+  function stars(n){ return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n); }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  fetch(c.url+'/rest/v1/product_reviews?select=name,rating,body,created_at&status=eq.approved&slug=eq.'+encodeURIComponent(slug)+'&order=created_at.desc&limit=60',{headers:H})
+    .then(function(r){ return r.ok?r.json():[]; }).then(function(rows){
+      if(!rows.length) return;
+      empty.hidden=true;
+      var avg=rows.reduce(function(a,x){ return a+x.rating; },0)/rows.length;
+      sum.hidden=false; sum.innerHTML=''; sum.appendChild(el('b','st-rv__big',avg.toFixed(1)));
+      sum.appendChild(el('span','st-rv__st',stars(Math.round(avg)))); sum.appendChild(el('small','',L.of+' · '+L.n(rows.length)));
+      rows.forEach(function(x){
+        var li=el('li'); var top=el('div','st-rv__top');
+        top.appendChild(el('b','',x.name)); top.appendChild(el('span','st-rv__st',stars(x.rating)));
+        top.appendChild(el('small','',new Date(x.created_at).toLocaleDateString(L.loc,{year:'numeric',month:'long',day:'numeric'})));
+        li.appendChild(top); if(x.body) li.appendChild(el('p','',x.body)); list.appendChild(li);
+      });
+    }).catch(function(){});
+  var f=box.querySelector('form'), msg=box.querySelector('.st-rv__msg'), rating=0, btns=f.querySelectorAll('.st-rv__stars button');
+  [].forEach.call(btns,function(b){ b.addEventListener('click',function(){ rating=+b.dataset.r;
+    [].forEach.call(btns,function(x){ var on=+x.dataset.r<=rating; x.classList.toggle('is-on',on); x.setAttribute('aria-checked',String(+x.dataset.r===rating)); }); }); b.setAttribute('role','radio'); });
+  function say(t,bad){ msg.textContent=t; msg.hidden=false; msg.classList.toggle('is-bad',!!bad); }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var name=f.elements['name'].value.trim();
+    if(!rating||name.length<2) return say(L.need,true);
+    var v=''; try{ v=localStorage.getItem('infa_vid'); if(!v){ v=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('infa_vid',v); } }catch(_){}
+    var btn=f.querySelector('[type=submit]'); btn.disabled=true;
+    fetch(c.url+'/rest/v1/rpc/submit_review',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
+      body:JSON.stringify({p_slug:slug,p_name:name,p_rating:rating,p_body:f.elements['body'].value.trim(),p_vid:v})})
+      .then(function(r){ return r.json(); }).then(function(out){
+        if(out==='ok'){ say(L.ok); f.reset(); rating=0; [].forEach.call(btns,function(x){ x.classList.remove('is-on'); }); }
+        else say(out==='too_soon'?L.soon:out==='busy'?L.busy:L.need,true);
+      }).catch(function(){ say(L.err,true); }).then(function(){ btn.disabled=false; });
+  });
+})();
+</script>
 </body></html>
