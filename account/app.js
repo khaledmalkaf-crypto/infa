@@ -106,7 +106,9 @@
     periods: { "30": "Last 30 days", "90": "Last 3 months", "365": "Last year", all: "All time" },
     allProducts: "All products", searchOrders: "Search by order number or product", late: "Late", pieces: "Pieces",
     perProduct: "By product", byMonth: "Pieces ordered per month", ordersN: "Orders", noMatch: "No orders match this filter.",
-    noProductsAll: "No products yet.", total: "Total"
+    noProductsAll: "No products yet.", total: "Total",
+    terms: "I confirm that I own this product or hold the rights to sell it, and that it does not infringe anyone else's intellectual property (patents, designs, trademarks, copyright, software) and complies with the laws and regulations in force in Saudi Arabia. INFA Innovation Lab is a sales platform only and is not responsible for the product or its ownership; I alone bear full legal responsibility for it.",
+    termsNeed: "Please read and accept the statement before sending.", termsOk: "Owner accepted the ownership and responsibility statement on", termsNo: "Sent before the ownership statement existed."
   } : {
     sortBy: "الترتيب", sorts: { smart: "الأهم أول (المطلوب منك)", newest: "الأحدث", oldest: "الأقدم", due: "موعد التسليم", payout: "الأعلى مستحق" },
     psorts: { views: "الأكثر مشاهدة", sold: "الأكثر مبيع", requests: "الأكثر طلب", newest: "الأحدث" },
@@ -114,7 +116,9 @@
     periods: { "30": "آخر 30 يوم", "90": "آخر 3 شهور", "365": "آخر سنة", all: "كل الفترات" },
     allProducts: "كل المنتجات", searchOrders: "ابحث برقم الطلب أو اسم المنتج", late: "متأخر", pieces: "القطع",
     perProduct: "حسب المنتج", byMonth: "القطع المطلوبة كل شهر", ordersN: "الطلبات", noMatch: "ما فيه طلبات تطابق الفرز.",
-    noProductsAll: "ما فيه منتجات للحين.", total: "المجموع"
+    noProductsAll: "ما فيه منتجات للحين.", total: "المجموع",
+    terms: "أقرّ بأن هذا المنتج ملكي أو أملك حق بيعه، وأنه لا يتعدى على أي ملكية فكرية لغيري (براءات اختراع، تصاميم، علامات تجارية، حقوق نشر، برمجيات)، وأنه مطابق للأنظمة والقوانين المعمول بها في المملكة العربية السعودية. معمل مصنع الابتكار منصة بيع فقط، وغير مسؤول عن المنتج أو ملكيته، وأتحمل وحدي المسؤولية القانونية الكاملة عنه.",
+    termsNeed: "اقرأ الإقرار ووافق عليه قبل الإرسال.", termsOk: "وافق صاحب المنتج على إقرار الملكية والمسؤولية بتاريخ", termsNo: "انرسل قبل إضافة إقرار الملكية."
   };
   Object.keys(T2).forEach(function (k) { T[k] = T2[k]; });
   var SOCIALS = [["instagram", "Instagram"], ["x", "X"], ["tiktok", "TikTok"], ["snapchat", "Snapchat"], ["linkedin", "LinkedIn"], ["website", EN ? "Website" : "الموقع"]];
@@ -472,10 +476,12 @@
       field(T.payoutPer, input("payout_per_unit", "", ' type="number" min="0" step="0.01"')) +
       field(T.images, '<input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>') +
       field(T.files, '<input name="files" type="file" multiple>') +
+      '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
     f.onsubmit = function (e) {
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
+      if (!f.terms.checked) return msg(n, T.termsNeed, true);
       var isNew = !f.slug.value;
       if (isNew && (!f.name_ar.value.trim() || !f.images.files.length)) return msg(n, T.needOne, true);
       btn.disabled = true; msg(n, T.loading);
@@ -486,6 +492,7 @@
       ["price", "lead_days", "stock_qty"].forEach(function (k) { if (f[k].value !== "") payload[k] = parseInt(f[k].value, 10); });
       if (f.payout_per_unit.value !== "") payload.payout_per_unit = parseFloat(f.payout_per_unit.value);
       if (fa.length) payload.features = fa.map(function (a, i) { return { ar: a, en: fe[i] || "" }; });
+      payload.terms_accepted_at = new Date().toISOString();
       upload(f.images.files, "partner-files", "images").then(function (imgs) {
         if (imgs.length) payload.images = imgs.map(function (p) { return { path: p, alt_ar: payload.name_ar || "", alt_en: payload.name_en || "" }; });
         return upload(f.files.files, "partner-files", "files");
@@ -606,6 +613,7 @@
     var card = h('<form class="acc-card acc-review acc-form"><div class="acc-card__head"><h3>' + esc(pl.name_ar || pl.brand_ar || r.slug || T.newProduct) + "</h3>" +
       '<span class="acc-badge is-' + r.status + '">' + (T.kind[r.kind] || r.kind) + "</span></div>" +
       '<p class="acc-sub">' + T.owner + ": " + esc(owner ? (owner.brand_ar || owner.full_name) : "—") + " · " + date(r.created_at) + "</p>" +
+      (isProfile ? "" : '<p class="acc-sub">' + (pl.terms_accepted_at ? T.termsOk + " " + date(pl.terms_accepted_at) : T.termsNo) + "</p>") +
       fields + '<div class="acc-thumbs" data-s="img"></div><div class="acc-files" data-s="fil"></div>' +
       field(T.note, input("note")) +
       '<div class="acc-actions"><button type="button" class="infa-btn infa-btn--amber" data-a="ok">' + T.approve + "</button>" +
