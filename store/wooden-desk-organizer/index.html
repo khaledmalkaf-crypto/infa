@@ -294,6 +294,18 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
 .st-mono{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1c3a8a,#0a1430 70%);color:#f1c06a;box-shadow:inset 0 0 0 1.5px #e3a646,0 1px 3px rgba(0,0,0,.25);font-style:normal;font-weight:800;font-size:11.5px;line-height:1;flex:none;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}.st-mono--lg{width:36px;height:36px;font-size:17px;box-shadow:inset 0 0 0 2px #e3a646,0 2px 6px rgba(0,0,0,.25)}.st-mono--xl{width:96px;height:96px;font-size:44px;border-radius:24px;box-shadow:inset 0 0 0 3px #e3a646,0 10px 30px -10px rgba(10,20,48,.6)}
 .st-story{margin-top:clamp(36px,5vw,60px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
 .st-story h2{font-size:22px;margin:0 0 10px}.st-story p{margin:0;font-size:16.5px;line-height:2;color:var(--ink-2)}
+.st-shop{transition:background .3s}
+.st-shop.is-themed{background:var(--shop-bg)}
+.st-shop.is-themed .st-card__img .st-badge{background:var(--card)!important;color:var(--ink)!important}
+.st-shop.is-themed .st-hero,.st-shop.is-themed .st-hero .infa-title,.st-shop.is-themed .st-hero .infa-lead,.st-shop.is-themed .st-crumb,.st-shop.is-themed .st-crumb a,
+.st-shop.is-themed .st-makerhero__h,.st-shop.is-themed .st-hero .infa-eyebrow{color:var(--shop-onbg)!important}
+.st-shop.has-image .st-hero{padding-top:clamp(70px,10vw,130px)!important}
+.st-shop.has-image .st-hero .infa-title,.st-shop.has-image .st-hero .infa-lead,.st-shop.has-image .st-crumb a,.st-shop.has-image .st-makerhero__h,.st-shop.has-image .st-hero .infa-eyebrow,.st-shop.has-image .st-crumb{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.st-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 4px;font-size:13.5px;font-weight:700;color:var(--mute)}
+.st-share button{display:inline-flex;align-items:center;gap:6px;height:38px;min-width:38px;justify-content:center;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+.st-share button:hover{border-color:var(--amber)}
+.st-share svg{width:18px;height:18px;fill:currentColor}.st-share__copy svg,.st-share__more svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.st-share__ok{color:#16a34a;font-weight:700}
 .st-card__maker{display:flex!important;align-items:center;gap:5px;margin:0!important;font-size:11.5px!important;font-weight:600!important;color:var(--mute)!important;min-width:0}.st-card__maker>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-card__maker img,.st-card__maker .st-mono{width:20px;height:20px;border-radius:50%;object-fit:cover;background:#fff;flex:none;font-size:11px}
 .st-maker{display:flex!important;width:fit-content;max-width:100%;padding:6px 14px 6px 6px!important;margin:6px 0 12px!important}
@@ -377,6 +389,15 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
         <a class="infa-btn infa-btn--amber" id="st-buy" href="#" target="_blank" rel="noopener">اطلب عبر الواتساب <i>←</i></a>
       </div>
       <p class="st-note">تُصنع القطعة بعد طلبك، ومدة التصنيع 4 أيام تقريباً، ونأكد معك موعد التوصيل.</p>
+      <div class="st-share" data-title="صينية (تلال) الخشبية"><span>شارك المنتج</span>
+        <button type="button" data-s="whatsapp" aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></button>
+        <button type="button" data-s="x" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></button>
+        <button type="button" data-s="telegram" aria-label="تيليجرام"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.7c.9-.3 1.6.2 1.4 1.6z"/></svg></button>
+        <button type="button" data-s="snapchat" aria-label="سناب شات"><svg viewBox="0 0 24 24"><path d="M12 2c3 0 5.3 2.3 5.3 5.6v2.6c.4.2 1 .1 1.5-.1.6-.2 1.2.4.6 1-.5.4-1.6.7-2 1 .5 1.6 2 3.1 3.9 3.6.5.1.4.8-.1 1-.8.3-1.8.3-2 .7-.1.4 0 1-.6 1-.7 0-1.6-.3-2.8.4C14.9 20.3 13.9 22 12 22s-2.9-1.7-4-2.4c-1.2-.7-2.1-.4-2.8-.4-.6 0-.5-.6-.6-1-.2-.4-1.2-.4-2-.7-.5-.2-.6-.9-.1-1 1.9-.5 3.4-2 3.9-3.6-.4-.3-1.5-.6-2-1-.6-.6 0-1.2.6-1 .5.2 1.1.3 1.5.1V7.6C6.7 4.3 9 2 12 2z"/></svg></button>
+        <button type="button" data-s="copy" class="st-share__copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><b>انسخ الرابط</b></button>
+        <button type="button" data-s="app" class="st-share__more" aria-label="مشاركة" hidden><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+        <small class="st-share__ok" hidden>تم نسخ الرابط ✓</small>
+      </div>
       <p class="st-date">أُضيف للمتجر في 8 ديسمبر 2026</p>
     </div>
   </div>
@@ -385,6 +406,27 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 </div></section>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "صينية (تلال) الخشبية", "description": "منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل", "image": ["https://lab.infa-ksa.com/images/store/wooden-desk-organizer-mxe799c7-1.jpeg", "https://lab.infa-ksa.com/images/store/wooden-desk-organizer-mxe799px-2.jpeg", "https://lab.infa-ksa.com/images/store/wooden-desk-organizer-mxee73rz-4.jpg"], "brand": {"@type": "Brand", "name": "معمل مصنع الابتكار"}, "keywords": "خشب، طبيعة، زينة، منظم، طاولة، مدخل، صاله، مكتب، فخم، تزيين،", "offers": {"@type": "Offer", "price": 270, "priceCurrency": "SAR", "url": "https://lab.infa-ksa.com/store/wooden-desk-organizer/", "availability": "https://schema.org/PreOrder"}}</script>
+<script>
+(function(){
+  var box=document.querySelector('.st-share'); if(!box) return;
+  var title=box.dataset.title, base=location.origin+location.pathname;
+  function link(s){ return base+'?utm_source=share-'+s; }
+  var more=box.querySelector('[data-s="app"]'); if(navigator.share) more.hidden=false;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; var s=b.dataset.s, u=link(s), t=title+' | متجر معمل مصنع الابتكار';
+    if(s==='whatsapp') window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener');
+    else if(s==='x') window.open('https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u),'_blank','noopener');
+    else if(s==='telegram') window.open('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t),'_blank','noopener');
+    else if(s==='snapchat') window.open('https://www.snapchat.com/scan?attachmentUrl='+encodeURIComponent(u),'_blank','noopener');
+    else if(s==='app') navigator.share({title:t,url:u}).catch(function(){});
+    else if(s==='copy'){
+      var ok=box.querySelector('.st-share__ok');
+      function done(){ ok.hidden=false; setTimeout(function(){ ok.hidden=true; },2000); }
+      if(navigator.clipboard) navigator.clipboard.writeText(u).then(done,function(){ window.prompt('',u); }); else window.prompt('',u);
+    }
+  });
+})();
+</script>
 <script>
 (function(){
   var lines=["【طلب منتج】", "━━━━━━━━━━━━", "*المنتج:* صينية (تلال) الخشبية", "*السعر:* 270 ر.س", "*الكمية:* QTY", "*الرابط:* https://lab.infa-ksa.com/store/wooden-desk-organizer/", "━━━━━━━━━━━━", "السلام عليكم، أبغى أطلب هذا المنتج."], qty=1;
@@ -427,8 +469,11 @@ var v="";try{v=localStorage.getItem("infa_vid");if(!v){v=Math.random().toString(
 var r="";try{if(document.referrer){var u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.hostname.replace(/^www\./,"")}}catch(e){}
 var q=new URLSearchParams(location.search),m=/iPad|Tablet/i.test(navigator.userAgent)?"tablet":/Mobi|Android|iPhone/i.test(navigator.userAgent)?"mobile":"desktop";
 var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var ua=navigator.userAgent,s=q.get("utm_source")||"";
+if(!s){if(q.get("gclid")||q.get("gbraid")||q.get("wbraid"))s="google-ads";else if(q.get("ttclid"))s="tiktok-ads";else if(q.get("ScCid")||q.get("sccid"))s="snapchat-ads";else if(q.get("fbclid"))s="facebook";else if(q.get("twclid"))s="x-ads"}
+if(!s&&!r){if(/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua))s="tiktok-app";else if(/Instagram/i.test(ua))s="instagram-app";else if(/Snapchat/i.test(ua))s="snapchat-app";else if(/FBAN|FBAV|FB_IAB/i.test(ua))s="facebook-app";else if(/Twitter/i.test(ua))s="x-app";else if(/LinkedInApp/i.test(ua))s="linkedin-app";else if(/Telegram/i.test(ua))s="telegram-app"}
 fetch(c.url+"/rest/v1/rpc/track_visit",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json"},
-body:JSON.stringify({p_path:p,p_ref:r,p_utm:q.get("utm_source")||"",p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
+body:JSON.stringify({p_path:p,p_ref:r,p_utm:s.slice(0,60),p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
 <script>window.INFA_AI={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"};</script>
 <style>
 .infa-ai{--ai-ink:#0a1430;--ai-blue:#3d6df2;--ai-gold:#e3a646;position:fixed;z-index:70;bottom:20px;inset-inline-end:20px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}

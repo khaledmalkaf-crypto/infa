@@ -41,8 +41,18 @@
     images: "Product photos", files: "Design files (3D, drawings, PCB…) — private", needOne: "A new product needs at least a name and one photo.",
     sent: "Sent for approval.", tellInfa: "Tell INFA on WhatsApp", uploadFail: "A file could not be uploaded:", tooBig: "is larger than 50 MB",
     noteFromAdmin: "Note from INFA:", error: "Something went wrong:",
-    admin: "Admin", aTabs: { queue: "Waiting for you", orders: "Orders", products: "Products", partners: "Partners", visits: "Visitors", reviews: "Reviews", bans: "Ban list" },
-    vT: { days: "Period", d: "last %s days", views: "Page views", people: "Visitors", perDay: "Visits per day", sources: "Where they came from", pages: "Most viewed pages",
+    admin: "Admin", aTabs: { queue: "Waiting for you", stats: "Statistics", orders: "Orders", products: "Products", partners: "Partners", visits: "Visitors", reviews: "Reviews", bans: "Ban list" },
+    sT: { now: "Visits right now", h1: "Last hour", h6: "Last 6 hours", h12: "Last 12 hours", h24: "Last 24 hours", visitors: "visitors", views: "page views",
+          title: "INFA Innovation Lab platform in numbers", main: "Key numbers", visitorsAll: "Visitors (all time)", since: "since %s", pageViews: "Page views",
+          visitors30: "Visitors, last 30 days", visitors7: "Visitors, last 7 days", sales: "Sales (orders)", last30: "%s in the last 30 days", pieces: "Pieces sold",
+          delivered: "%s delivered", revenue: "Sales value", sar: "SAR, at current product prices", requests: "WhatsApp order requests", partners: "Registered partners",
+          activeN: "%s active", brands: "Partner stores", new30: "%s joined in 30 days", productsLive: "Products in the store", ofAll: "of %s in total",
+          productViews: "Product page views", rating: "Customer rating", reviewsN: "from %s reviews", payPaid: "Paid to partners (SAR)", payDue: "%s SAR due",
+          byMonth: "Visitors by month", topProducts: "Best-selling products (pieces)", copy: "Copy the summary", share: "Share", print: "Print / save as PDF",
+          copied: "Summary copied. Paste it anywhere.", foot: "Visitors are counted without names or IP addresses; the same person on the same page counts once a minute." },
+    vT: { groups: "Kind of source", gShare: "Shared from the site", gPartner: "Partner's link", inApp: "in-app browser",
+          g: { search: "Search engines (Google…)", social: "Social media", share: "Shared with the site's share button", partner: "Partners' links", ads: "Paid ads", sites: "Other websites", direct: "Direct (typed, saved, WhatsApp or other apps)" },
+          days: "Period", d: "last %s days", views: "Page views", people: "Visitors", perDay: "Visits per day", sources: "Where they came from", pages: "Most viewed pages",
           devices: "Devices", countries: "Countries", langs: "Browser language", direct: "Direct (typed or saved link, WhatsApp, apps)", none: "No visits recorded yet.",
           dev: { mobile: "Mobile", desktop: "Computer", tablet: "Tablet" }, note: "Counted without names or IP addresses. The same person on the same page counts once a minute; your own visits from this computer count too." },
     rT: { pending: "Waiting for approval", approved: "Shown in the store", hidden: "Hidden", approve: "Approve and show", hide: "Hide", del: "Delete", edit: "Edit", rName: "Name shown", rStars: "Rating", rBody: "Review text", rSaved: "Saved.", rNoPhoto: "Remove the customer's photo",
@@ -93,8 +103,18 @@
     images: "صور المنتج", files: "ملفات التصميم (3D، رسومات، PCB…) — خاصة", needOne: "للمنتج الجديد لازم اسم وصورة وحدة على الأقل.",
     sent: "انرسل للموافقة.", tellInfa: "بلّغ المعمل على الواتساب", uploadFail: "ما قدرنا نرفع ملف:", tooBig: "أكبر من 50 ميجا",
     noteFromAdmin: "ملاحظة من INFA:", error: "صار خطأ:",
-    admin: "الإدارة", aTabs: { queue: "بانتظارك", orders: "الطلبات", products: "المنتجات", partners: "الشركاء", visits: "الزوار", reviews: "آراء العملاء", bans: "قائمة الحظر" },
-    vT: { days: "المدة", d: "آخر %s يوم", views: "مشاهدات الصفحات", people: "الزوار", perDay: "الزيارات كل يوم", sources: "من وين جاو", pages: "أكثر الصفحات زيارة",
+    admin: "الإدارة", aTabs: { queue: "بانتظارك", stats: "الإحصائيات", orders: "الطلبات", products: "المنتجات", partners: "الشركاء", visits: "الزوار", reviews: "آراء العملاء", bans: "قائمة الحظر" },
+    sT: { now: "الزيارات الحين", h1: "آخر ساعة", h6: "آخر 6 ساعات", h12: "آخر 12 ساعة", h24: "آخر 24 ساعة", visitors: "زائر", views: "مشاهدة",
+          title: "منصة معمل مصنع الابتكار بالأرقام", main: "الأرقام الرئيسية", visitorsAll: "إجمالي الزوار", since: "من %s", pageViews: "مشاهدات الصفحات",
+          visitors30: "زوار آخر 30 يوم", visitors7: "زوار آخر 7 أيام", sales: "المبيعات (طلبات)", last30: "%s في آخر 30 يوم", pieces: "القطع المباعة",
+          delivered: "%s تم تسليمها", revenue: "قيمة المبيعات", sar: "ر.س بأسعار المنتجات الحالية", requests: "طلبات الشراء عبر الواتساب", partners: "الشركاء المسجلين",
+          activeN: "%s مفعّل", brands: "متاجر الشركاء", new30: "%s انضموا آخر 30 يوم", productsLive: "المنتجات في المتجر", ofAll: "من أصل %s",
+          productViews: "مشاهدات صفحات المنتجات", rating: "تقييم العملاء", reviewsN: "من %s رأي", payPaid: "المدفوع للشركاء (ر.س)", payDue: "%s ر.س مستحقة",
+          byMonth: "الزوار كل شهر", topProducts: "الأكثر مبيعاً (قطع)", copy: "انسخ الملخص", share: "شارك", print: "اطبع / احفظ PDF",
+          copied: "تم نسخ الملخص، الصقه وين ما تبي.", foot: "الزوار محسوبين بدون أسماء أو عناوين IP، ونفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة." },
+    vT: { groups: "نوع المصدر", gShare: "مشاركة من الموقع", gPartner: "رابط شريك", inApp: "من داخل التطبيق",
+          g: { search: "محركات البحث (قوقل وغيره)", social: "السوشال ميديا", share: "روابط مشاركة من زر «شارك»", partner: "روابط الشركاء", ads: "إعلانات مدفوعة", sites: "مواقع ثانية", direct: "مباشر (كتب الرابط، أو محفوظ، أو من واتساب وتطبيقات ما ترسل المصدر)" },
+          days: "المدة", d: "آخر %s يوم", views: "مشاهدات الصفحات", people: "الزوار", perDay: "الزيارات كل يوم", sources: "من وين جاو", pages: "أكثر الصفحات زيارة",
           devices: "الأجهزة", countries: "الدول", langs: "لغة المتصفح", direct: "مباشر (رابط مكتوب أو محفوظ، واتساب، تطبيقات)", none: "ما فيه زيارات مسجلة للحين.",
           dev: { mobile: "جوال", desktop: "كمبيوتر", tablet: "تابلت" }, note: "تنحسب بدون أسماء ولا عناوين IP. نفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة، وزياراتك أنت من جهازك تنحسب بعد." },
     rT: { pending: "بانتظار موافقتك", approved: "ظاهر في المتجر", hidden: "مخفي", approve: "وافق وأظهره", hide: "أخفِه", del: "احذف", edit: "عدّل", rName: "الاسم اللي يظهر", rStars: "التقييم", rBody: "نص الرأي", rSaved: "انحفظ.", rNoPhoto: "احذف صورة العميل",
@@ -492,6 +512,11 @@
     cols: { inventors: "Inventors' innovations", creators: "Celebrity & creator editions", artists: "Rare art pieces by artists", digital: "Software, apps & games for sale", infa: "Lab products" },
     handle: "Public account name (optional)",
     noEdit: "Published products can't be changed from here. To change one, tell INFA and they will update it for you.", askEdit: "Ask INFA on WhatsApp",
+    thTitle: "My store's look", thGuide: "Choose how your store page looks to customers: a ready look, your own colours, or a background photo. It changes as soon as you save.",
+    thDefault: "The site's look", thBg: "Background colour", thAccent: "Accent colour (buttons and prices)", thPhoto: "Background photo", thNoPhoto: "Remove the photo",
+    thPreview: "Preview of your store", thSave: "Save the look", thOpen: "Open my store", thSaved: "Saved. Customers see the new look now.", thUploading: "Uploading the photo…",
+    thTooBig: "The photo is too large (2 MB at most).",
+    copyLink: "Copy my product link", shareIt: "Share", linkCopied: "Link copied. Share it anywhere; visits from it count as yours.",
     withdraw: "Delete my listing", withdrawQ: "Delete the listing «%s» from the store? It disappears right away and you can't bring it back yourself; to restore it, contact INFA.",
     withdrawn: "Your listing was removed from the store. It disappears within about a minute.", addedOn: "Added on",
     editPub: "Edit a published product", choose: "Choose a product…", open: "Open for editing", saveLive: "Save and publish the changes", newImgs: "Add new photos",
@@ -515,6 +540,11 @@
     cols: { inventors: "ابتكارات مبتكرين", creators: "إصدارات المشاهير والمؤثرين", artists: "منتجات فنية نادرة لفنانين", digital: "برامج وتطبيقات وألعاب للبيع", infa: "منتجات المعمل" },
     handle: "اسم الحساب الظاهر للعملاء (اختياري)",
     noEdit: "المنتجات المنشورة ما تتعدّل من هنا. إذا تبي تعدّل منتج منشور، بلّغ المعمل ويعدّله لك.", askEdit: "اطلب التعديل على الواتساب",
+    thTitle: "مظهر متجري", thGuide: "اختر شكل صفحة متجرك اللي يشوفها الزبون: شكل جاهز، أو ألوان من اختيارك، أو صورة خلفية. يتغير على طول بعد الحفظ.",
+    thDefault: "شكل الموقع", thBg: "لون الخلفية", thAccent: "اللون المميز (الأزرار والأسعار)", thPhoto: "صورة خلفية", thNoPhoto: "شيل الصورة",
+    thPreview: "معاينة متجرك", thSave: "احفظ المظهر", thOpen: "افتح متجري", thSaved: "انحفظ. الزبائن يشوفون الشكل الجديد الحين.", thUploading: "جاري رفع الصورة…",
+    thTooBig: "الصورة كبيرة (الحد 2 ميجا).",
+    copyLink: "انسخ رابط منتجي", shareIt: "شارك", linkCopied: "تم نسخ الرابط. شاركه وين ما تبي، والزيارات منه تنحسب لك.",
     withdraw: "حذف إعلاني", withdrawQ: "تحذف إعلان «%s» من المتجر؟ بيختفي على طول، وما تقدر ترجعه بنفسك. لإعادته تواصل مع المعمل.",
     withdrawn: "انحذف إعلانك من المتجر، ويختفي خلال دقيقة تقريباً.", addedOn: "أُضيف في",
     editPub: "تعديل منتج منشور", choose: "اختر منتج…", open: "افتح للتعديل", saveLive: "احفظ التعديل وانشره", newImgs: "أضف صور جديدة",
@@ -923,6 +953,15 @@
         body.innerHTML = "";
         if (k === "products") body.appendChild(productsView(V.products, data.stats, q ? T.findNone : T.noProducts, { actions: function (box, p) {
           if (p.stage !== "live") return;
+          // the partner's own link: visits from it show as theirs on the admin's Visitors tab
+          var url = location.origin + "/store/" + p.slug + "/?utm_source=partner-" + encodeURIComponent((profile && profile.maker_slug) || "p");
+          var cp = h('<button type="button" class="infa-btn infa-btn--amber">' + T.copyLink + "</button>");
+          cp.onclick = function () {
+            var ok = function () { var x = h('<p class="acc-note is-ok">' + T.linkCopied + '</p>'); box.appendChild(x); setTimeout(function () { x.remove(); }, 2500); };
+            (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(ok, function () { window.prompt("", url); });
+          };
+          box.appendChild(cp);
+          if (navigator.share) { var sh = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.shareIt + "</button>"); sh.onclick = function () { navigator.share({ title: p.name_ar || p.slug, url: url }).catch(function () {}); }; box.appendChild(sh); }
           var b = h('<button type="button" class="infa-btn infa-btn--ghost acc-danger">' + T.withdraw + "</button>");
           b.onclick = function () {
             ask(fmt(T.withdrawQ, p.name_ar || p.slug), { danger: true, ok: T.withdraw }).then(function (ok) {
@@ -936,7 +975,7 @@
         if (k === "requests") body.innerHTML = '<ul class="acc-list">' + (V.reqs.length ? V.reqs.map(function (r) { return requestRow(r); }).join("") : "<li>" + (q ? T.findNone : T.noRequests) + "</li>") + "</ul>";
         if (k === "orders") body.appendChild(ownerOrders(V));
         if (k === "submit") body.appendChild(productForm(data.products, function () { data = null; }));
-        if (k === "profile") body.appendChild(profileForm(function () { data = null; }));
+        if (k === "profile") { body.appendChild(profileForm(function () { data = null; })); body.appendChild(themeEditor(profile, false)); }
         if (k === "settings") body.appendChild(settingsView());
       });
     }
@@ -1238,7 +1277,7 @@
   function renderAdmin() {
     root.innerHTML = ""; root.appendChild(header());
     var body = h('<div class="acc-body"></div>'), cur = "queue", q = "";
-    var bar = tabs(T.aTabs, ["queue", "orders", "products", "partners", "visits", "reviews", "bans"], function (k) { cur = k; show(k); });
+    var bar = tabs(T.aTabs, ["queue", "stats", "orders", "products", "partners", "visits", "reviews", "bans"], function (k) { cur = k; show(k); });
     var fb = searchBox(T.find);
     root.appendChild(bar); root.appendChild(fb.el); root.appendChild(body);
     var D = null;
@@ -1354,6 +1393,7 @@
           (Object.keys(so).length ? "<dt>" + T.socials + '</dt><dd dir="ltr">' + esc(Object.keys(so).map(function (k) { return k + ": " + so[k]; }).join(" · ")) + "</dd>" : "") + "</dl>" +
           '<div class="acc-nums acc-nums--top"><div><b>' + prods.length + "</b><small>" + T.pProducts + "</small></div><div><b>" + ords.length + "</b><small>" + T.ordersN + "</small></div>" +
           "<div><b>" + money(due) + "</b><small>" + T.pDue + "</small></div><div><b>" + money(paid) + "</b><small>" + T.pPaid + "</small></div></div></div>"));
+        if (p.role === "partner") body.appendChild(themeEditor(p, true));
         body.appendChild(h('<div class="acc-card"><h3 class="acc-h3">' + T.pProducts + '</h3><ul class="acc-list" style="margin-top:10px">' + (prods.length ? prods.map(function (x) {
           return '<li class="acc-req"><div><b>' + esc(x.name_ar || x.slug) + "</b><small> · " + T.addedOn + " " + dt(x.created_at) + '</small></div><span class="acc-badge is-' + x.stage + '">' + (T.stage[x.stage] || x.stage) + "</span></li>";
         }).join("") : "<li>—</li>") + "</ul></div>"));
@@ -1403,12 +1443,69 @@
         if (k === "partners") body.appendChild(partners(Object.assign({}, D, { people: V.people, help: V.help, openFile: function (p) { partnerFile(p); } }), function () { reload("partners"); }));
         if (k === "bans") body.appendChild(bans(Object.assign({}, D, { bans: V.bans }), function () { reload("bans"); }));
         if (k === "visits") body.appendChild(visitsView(D));
+        if (k === "stats") body.appendChild(statsReport(D));
         if (k === "reviews") body.appendChild(reviewsAdmin(D, q));
       });
     }
     show("queue");
   }
 
+
+  // the look of a partner's store page: a ready look, their own colours or a background photo; saved at once
+  function themeEditor(person, asAdmin) {
+    var S = window.INFA_SHOP; if (!S) return h("<div></div>");
+    var cur = Object.assign({}, person.store_theme || {}), keys = ["default", "white", "dark", "wood", "nature", "sand", "rose", "ocean", "custom"];
+    var sw = keys.map(function (k) {
+      var p = S.presets[k] || {}, c = k === "default" ? "#0a1430" : k === "custom" ? "conic-gradient(#e11d48,#f59e0b,#16a34a,#2563eb,#9333ea,#e11d48)" : p.bg;
+      return '<button type="button" class="acc-sw" data-k="' + k + '"><i style="background:' + c + '">' + (p.accent ? '<em style="background:' + p.accent + '"></em>' : "") + "</i><span>" +
+        (k === "default" ? T.thDefault : EN ? p.en : p.name) + "</span></button>";
+    }).join("");
+    var el = h('<div class="acc-card acc-theme"><h3 class="acc-h3">' + T.thTitle + '</h3><p class="acc-sub">' + T.thGuide + "</p>" +
+      '<div class="acc-sws">' + sw + "</div>" +
+      '<div class="acc-2 acc-theme__custom"><label>' + T.thBg + '<input type="color" name="bg" value="' + (cur.bg || "#f6f6f4") + '"></label><label>' + T.thAccent +
+      '<input type="color" name="accent" value="' + (cur.accent || "#2563eb") + '"></label></div>' +
+      '<div class="acc-theme__img"><label class="infa-btn infa-btn--ghost">' + T.thPhoto + '<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>' +
+      '<button type="button" class="infa-btn infa-btn--ghost" data-a="noimg" hidden>' + T.thNoPhoto + "</button></div>" +
+      '<div class="acc-theme__pv"><div class="acc-theme__shop"><div class="acc-theme__hero"><b>' + esc(person.brand_ar || person.full_name || "—") + "</b><small>" + T.thPreview + "</small></div>" +
+      '<div class="acc-theme__cards"><div><i></i><span></span><b>120 ' + (EN ? "SAR" : "ر.س") + '</b></div><div><i></i><span></span><b>85 ' + (EN ? "SAR" : "ر.س") + "</b></div></div></div></div>" +
+      '<div class="acc-actions"><button type="button" class="infa-btn infa-btn--amber" data-a="save">' + T.thSave + "</button>" +
+      (person.maker_slug ? '<a class="infa-btn infa-btn--ghost" target="_blank" rel="noopener" href="/store/maker/' + esc(person.maker_slug) + '/">' + T.thOpen + "</a>" : "") +
+      '</div><p class="acc-note" hidden></p></div>');
+    var shop = el.querySelector(".acc-theme__shop"), note = el.querySelector(".acc-note"), custom = el.querySelector(".acc-theme__custom");
+    var file = el.querySelector('input[type="file"]'), noimg = el.querySelector('[data-a="noimg"]');
+    function paint() {
+      if (!cur.preset) cur.preset = "default";
+      [].forEach.call(el.querySelectorAll(".acc-sw"), function (b) { b.setAttribute("aria-pressed", b.dataset.k === cur.preset ? "true" : "false"); });
+      custom.hidden = cur.preset !== "custom";
+      noimg.hidden = !cur.image;
+      S.apply(shop, cur, cfg);
+    }
+    el.querySelector(".acc-sws").onclick = function (e) {
+      var b = e.target.closest(".acc-sw"); if (!b) return; cur.preset = b.dataset.k;
+      if (cur.preset === "custom") { cur.bg = el.querySelector('[name="bg"]').value; cur.accent = el.querySelector('[name="accent"]').value; } else { delete cur.bg; delete cur.accent; }
+      paint();
+    };
+    ["bg", "accent"].forEach(function (k) { el.querySelector('[name="' + k + '"]').oninput = function () { cur[k] = this.value; paint(); }; });
+    file.onchange = function () {
+      var f = file.files[0]; if (!f) return; msg(note, T.thUploading);
+      shrink(f, "images").then(function (g) {
+        var ext = g.type === "image/webp" ? "webp" : g.type === "image/png" ? "png" : "jpg", path = person.id + "/theme/bg-" + Date.now().toString(36) + "." + ext;
+        if (g.size > 2000000) throw new Error(T.thTooBig);
+        return sb.storage.from("partner-logos").upload(path, g, { upsert: false, contentType: g.type }).then(function (r) { if (r.error) throw r.error; cur.image = path; note.hidden = true; paint(); });
+      }).catch(function (e) { msg(note, fail(e), true); });
+      file.value = "";
+    };
+    noimg.onclick = function () { delete cur.image; paint(); };
+    el.querySelector('[data-a="save"]').onclick = function () {
+      var b = this; b.disabled = true;
+      sb.rpc("set_store_theme", asAdmin ? { p_theme: cur, p_user: person.id } : { p_theme: cur }).then(function (r) {
+        b.disabled = false; if (r.error) return msg(note, fail(r.error), true);
+        person.store_theme = r.data; msg(note, T.thSaved);
+      });
+    };
+    paint();
+    return el;
+  }
   var PEOPLE = [];
   // who owns the product (its store): the lab by default, or a registered partner picked by name, store or mobile
   function ownerPicker(cur) {
@@ -1639,14 +1736,45 @@
     var cc = TZC[tz]; if (!cc) return tz ? (/^America\//.test(tz) ? (EN ? "Americas" : "الأمريكتين") : tz.split("/").pop().replace(/_/g, " ")) : "—";
     try { return new Intl.DisplayNames([EN ? "en" : "ar"], { type: "region" }).of(cc); } catch (e) { return cc; }
   }
-  var SRC = { "google": EN ? "Google" : "قوقل", "bing": "Bing", "t.co": "X", "x.com": "X", "twitter": "X", "tiktok": EN ? "TikTok" : "تيك توك",
+  var SRC = { "google-ads": EN ? "Google Ads" : "إعلانات قوقل", "tiktok-ads": EN ? "TikTok ads" : "إعلانات تيك توك", "snapchat-ads": EN ? "Snapchat ads" : "إعلانات سناب",
+    "x-ads": EN ? "X ads" : "إعلانات X", "google": EN ? "Google" : "قوقل", "yahoo": "Yahoo", "duckduckgo": "DuckDuckGo", "yandex": "Yandex", "telegram": EN ? "Telegram" : "تيليجرام", "bing": "Bing", "t.co": "X", "x.com": "X", "twitter": "X", "tiktok": EN ? "TikTok" : "تيك توك",
     "instagram": EN ? "Instagram" : "انستقرام", "snapchat": EN ? "Snapchat" : "سناب شات", "facebook": EN ? "Facebook" : "فيسبوك", "youtube": EN ? "YouTube" : "يوتيوب",
     "linkedin": "LinkedIn", "whatsapp": EN ? "WhatsApp" : "واتساب", "salla": EN ? "Salla store" : "متجر سلة", "infa-ksa.com": EN ? "Salla store (infa-ksa.com)" : "متجر سلة (infa-ksa.com)" };
+  var SHARE = { whatsapp: EN ? "WhatsApp" : "واتساب", x: "X", telegram: EN ? "Telegram" : "تيليجرام", snapchat: EN ? "Snapchat" : "سناب شات", copy: EN ? "copied link" : "رابط منسوخ", app: EN ? "phone share menu" : "قائمة المشاركة بالجوال" };
   function srcName(k) {
     if (!k) return T.vT.direct;
+    if (/^share-/.test(k)) return T.vT.gShare + " · " + (SHARE[k.slice(6)] || k.slice(6));
+    if (/^partner-/.test(k)) {
+      var ps = k.slice(8), who = PEOPLE.filter(function (x) { return x.maker_slug === ps; })[0];
+      return T.vT.gPartner + " · " + (who ? (who.brand_ar || who.full_name) : ps);
+    }
+    if (/-app$/.test(k)) { var base = k.replace(/-app$/, ""); return (SRC[base] || base) + " · " + T.vT.inApp; }
     var low = k.toLowerCase(), hit = Object.keys(SRC).filter(function (x) { return low.indexOf(x) > -1; })[0];
     return hit ? SRC[hit] + (SRC[hit] === k ? "" : " · " + k) : k;
   }
+  function group(k) {
+    var low = String(k || "").toLowerCase();
+    if (!low) return "direct";
+    if (/^partner-/.test(low)) return "partner";
+    if (/^share-/.test(low)) return "share";
+    if (/-ads$/.test(low)) return "ads";
+    if (/google|bing|yahoo|duckduckgo|yandex|baidu|ecosia/.test(low)) return "search";
+    if (/tiktok|instagram|snapchat|facebook|t\.co|x\.com|twitter|^x(-|$)|youtube|linkedin|telegram|whatsapp|threads/.test(low)) return "social";
+    return "sites";
+  }
+  function groups(rows) {
+    var g = {}; (rows || []).forEach(function (r) { var k = group(r.k); g[k] = (g[k] || 0) + Number(r.n || 0); });
+    return Object.keys(g).map(function (k) { return { k: k, n: g[k] }; }).sort(function (a, b) { return b.n - a.n; });
+  }
+  function bars(title, rows, label) {
+    if (!rows || !rows.length) return "";
+    var max = Math.max.apply(null, rows.map(function (r) { return r.n; }));
+    return '<div class="acc-card acc-vbox"><h3 class="acc-h3">' + title + "</h3>" + rows.map(function (r) {
+      return '<div class="acc-vrow"><span class="acc-vrow__k" title="' + esc(r.k || "") + '">' + esc(label(r.k)) + '</span><span class="acc-vrow__bar"><i style="width:' +
+        Math.max(3, Math.round(r.n / max * 100)) + '%"></i></span><b>' + r.n.toLocaleString(EN ? "en-US" : "ar-SA") + "</b></div>";
+    }).join("") + "</div>";
+  }
+  function nf(n) { return Number(n || 0).toLocaleString(EN ? "en-US" : "ar-SA"); }
   function visitsView(D) {
     var wrap = h('<div class="acc-visits"><div class="acc-filters"><label>' + T.vT.days + " " + select("days", [[7, fmt(T.vT.d, 7)], [30, fmt(T.vT.d, 30)], [90, fmt(T.vT.d, 90)], [365, fmt(T.vT.d, 365)]], 30) +
       '</label></div><div class="acc-vbody"><p class="acc-msg">' + T.loading + '</p></div><p class="acc-guide">' + T.vT.note + "</p></div>");
@@ -1655,14 +1783,6 @@
       var m = path.match(/^\/(en\/)?store\/([a-z0-9-]+)\/$/), p = m && D.products.find(function (x) { return x.slug === m[2]; });
       var names = { "/": EN ? "Home" : "الرئيسية", "/store/": EN ? "Store" : "المتجر", "/search/": EN ? "Search" : "البحث" };
       return (p ? (p.name_ar || p.slug) + " · " : names[path.replace(/^\/en\//, "/")] ? names[path.replace(/^\/en\//, "/")] + " · " : "") + path;
-    }
-    function bars(title, rows, label) {
-      if (!rows || !rows.length) return "";
-      var max = Math.max.apply(null, rows.map(function (r) { return r.n; }));
-      return '<div class="acc-card acc-vbox"><h3 class="acc-h3">' + title + "</h3>" + rows.map(function (r) {
-        return '<div class="acc-vrow"><span class="acc-vrow__k" title="' + esc(r.k || "") + '">' + esc(label(r.k)) + '</span><span class="acc-vrow__bar"><i style="width:' +
-          Math.max(3, Math.round(r.n / max * 100)) + '%"></i></span><b>' + r.n.toLocaleString(EN ? "en-US" : "ar-SA") + "</b></div>";
-      }).join("") + "</div>";
     }
     function load() {
       out.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
@@ -1677,12 +1797,71 @@
           '<div class="acc-card acc-vbox"><h3 class="acc-h3">' + T.vT.perDay + '</h3><div class="acc-vchart">' + days.map(function (d) {
             return '<span title="' + esc(d.day + " · " + d.views + " / " + d.visitors) + '"><i style="height:' + Math.max(2, Math.round(d.views / max * 100)) + '%"></i></span>';
           }).join("") + "</div></div>" +
-          '<div class="acc-vgrid">' + bars(T.vT.sources, v.sources, srcName) + bars(T.vT.pages, v.pages, pageName) +
+          '<div class="acc-vgrid">' + bars(T.vT.groups, groups(v.sources), function (k) { return T.vT.g[k] || k; }) + bars(T.vT.sources, v.sources, srcName) + bars(T.vT.pages, v.pages, pageName) +
           bars(T.vT.countries, v.countries, countryName) + bars(T.vT.devices, v.devices, function (k) { return T.vT.dev[k] || k || "—"; }) +
           bars(T.vT.langs, v.langs, function (k) { return k || "—"; }) + "</div>";
       });
     }
     sel.onchange = load; load();
+    var now = h('<div class="acc-recent"></div>'); wrap.insertBefore(now, wrap.firstChild);
+    sb.rpc("platform_stats").then(function (r) { if (!r.error && r.data) now.innerHTML = recentTiles(r.data.visits || {}); });
+    return wrap;
+  }
+  function recentTiles(v) {
+    return '<h3 class="acc-h3">' + T.sT.now + '</h3><div class="acc-tiles acc-tiles--4">' + [["h1", "u1", T.sT.h1], ["h6", "u6", T.sT.h6], ["h12", "u12", T.sT.h12], ["h24", "u24", T.sT.h24]].map(function (x) {
+      return '<div class="acc-tile"><small>' + x[2] + "</small><b>" + nf(v[x[1]]) + "</b><span>" + T.sT.visitors + " · " + nf(v[x[0]]) + " " + T.sT.views + "</span></div>";
+    }).join("") + "</div>";
+  }
+  // ---- one-page statistics report: everything in numbers, to read at a glance, screenshot or share
+  function statsReport(D) {
+    var wrap = h('<div class="acc-report-wrap"><div class="acc-actions acc-report__btns"><button type="button" class="infa-btn infa-btn--amber" data-a="copy">' + T.sT.copy +
+      '</button><button type="button" class="infa-btn infa-btn--ghost" data-a="share">' + T.sT.share + '</button><button type="button" class="infa-btn infa-btn--ghost" data-a="print">' + T.sT.print +
+      '</button></div><p class="acc-note" hidden></p><div class="acc-report"><p class="acc-msg">' + T.loading + "</p></div></div>");
+    var box = wrap.querySelector(".acc-report"), note = wrap.querySelector(".acc-note"), summary = "";
+    Promise.all([sb.rpc("platform_stats"), fetch("/store/catalog.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })]).then(function (res) {
+      var r = res[0]; if (r.error) { box.innerHTML = '<p class="acc-msg">' + esc(fail(r.error)) + "</p>"; return; }
+      var d = r.data || {}, v = d.visits || {}, u = d.users || {}, pr = d.products || {}, o = d.orders || {}, rv = d.reviews || {};
+      var price = {}, name = {}; (res[1] || []).forEach(function (c) { price[c.slug] = Number(c.price) || 0; name[c.slug] = c.name_ar || c.slug; });
+      D.products.forEach(function (p) { if (!name[p.slug]) name[p.slug] = p.name_ar || p.slug; });
+      var revenue = (o.by_product || []).reduce(function (a, x) { return a + (price[x.slug] || 0) * Number(x.qty || 0); }, 0);
+      var day = function (t) { return t ? new Date(t).toLocaleDateString(EN ? "en-GB" : "ar-SA", { year: "numeric", month: "long", day: "numeric" }) : "—"; };
+      var tiles = [
+        [T.sT.visitorsAll, v.unique, fmt(T.sT.since, day(d.since))], [T.sT.pageViews, v.total, ""], [T.sT.visitors30, v.u30, nf(v.d30) + " " + T.sT.views],
+        [T.sT.visitors7, v.u7, nf(v.d7) + " " + T.sT.views], [T.sT.sales, o.sales, fmt(T.sT.last30, nf(o.sales_30))], [T.sT.pieces, o.pieces, fmt(T.sT.delivered, nf(o.delivered))],
+        [T.sT.revenue, revenue, T.sT.sar], [T.sT.requests, o.requests, fmt(T.sT.last30, nf(o.requests_30))], [T.sT.partners, u.partners, fmt(T.sT.activeN, nf(u.active_partners))],
+        [T.sT.brands, u.brands, fmt(T.sT.new30, nf(u.new_30))], [T.sT.productsLive, pr.live, fmt(T.sT.ofAll, nf(pr.all))], [T.sT.productViews, pr.views, ""],
+        [T.sT.rating, rv.avg ? Number(rv.avg).toFixed(1) + " ★" : "—", fmt(T.sT.reviewsN, nf(rv.count))], [T.sT.payPaid, o.payout_paid, fmt(T.sT.payDue, nf(o.payout_due))]];
+      var months = v.months || [], mmax = Math.max.apply(null, months.map(function (m) { return m.visitors; }).concat([1]));
+      var top = (o.by_product || []).slice(0, 8).map(function (x) { return { k: name[x.slug] || x.slug, n: Number(x.qty) }; });
+      box.innerHTML = '<div class="acc-report__head"><img src="/logo-lab.webp" alt=""><div><b>' + T.sT.title + "</b><small>lab.infa-ksa.com · " + day(d.generated_at) + "</small></div></div>" +
+        recentTiles(v) +
+        '<h3 class="acc-h3">' + T.sT.main + '</h3><div class="acc-tiles">' + tiles.map(function (t) {
+          return '<div class="acc-tile"><small>' + t[0] + "</small><b>" + (typeof t[1] === "string" ? esc(t[1]) : nf(t[1])) + "</b>" + (t[2] ? "<span>" + t[2] + "</span>" : "") + "</div>";
+        }).join("") + "</div>" +
+        (months.length ? '<div class="acc-card acc-vbox"><h3 class="acc-h3">' + T.sT.byMonth + '</h3><div class="acc-mchart">' + months.map(function (m) {
+          return '<span><em>' + nf(m.visitors) + '</em><i style="height:' + Math.max(3, Math.round(m.visitors / mmax * 100)) + '%"></i><small>' + m.m.slice(5) + "/" + m.m.slice(2, 4) + "</small></span>";
+        }).join("") + "</div></div>" : "") +
+        '<div class="acc-vgrid">' + bars(T.vT.groups, groups(v.sources), function (k) { return T.vT.g[k] || k; }) + bars(T.vT.sources, (v.sources || []).slice(0, 10), srcName) +
+        bars(T.vT.devices, v.devices, function (k) { return T.vT.dev[k] || k || "—"; }) + bars(T.vT.countries, v.countries, countryName) +
+        bars(T.sT.topProducts, top, function (k) { return k; }) + "</div>" +
+        '<p class="acc-report__foot">' + T.sT.foot + "</p>";
+      summary = [T.sT.title + " — " + day(d.generated_at), "",
+        T.sT.visitorsAll + ": " + nf(v.unique) + " (" + T.sT.pageViews + ": " + nf(v.total) + ")",
+        T.sT.visitors30 + ": " + nf(v.u30), T.sT.h24 + ": " + nf(v.u24) + " " + T.sT.visitors,
+        T.sT.sales + ": " + nf(o.sales) + " · " + T.sT.pieces + ": " + nf(o.pieces), T.sT.revenue + ": " + nf(revenue) + " " + T.sT.sar,
+        T.sT.requests + ": " + nf(o.requests), T.sT.partners + ": " + nf(u.partners) + " · " + T.sT.brands + ": " + nf(u.brands),
+        T.sT.productsLive + ": " + nf(pr.live), T.sT.rating + ": " + (rv.avg ? Number(rv.avg).toFixed(1) + "/5 (" + nf(rv.count) + ")" : "—"), "", "https://lab.infa-ksa.com"].join("\n");
+    });
+    wrap.querySelector('[data-a="copy"]').onclick = function () {
+      if (!summary) return;
+      (navigator.clipboard ? navigator.clipboard.writeText(summary) : Promise.reject()).then(function () { msg(note, T.sT.copied); }, function () { window.prompt("", summary); });
+    };
+    wrap.querySelector('[data-a="share"]').onclick = function () {
+      if (!summary) return;
+      if (navigator.share) navigator.share({ title: T.sT.title, text: summary }).catch(function () {});
+      else wrap.querySelector('[data-a="copy"]').click();
+    };
+    wrap.querySelector('[data-a="print"]').onclick = function () { document.body.classList.add("acc-printing"); window.print(); setTimeout(function () { document.body.classList.remove("acc-printing"); }, 500); };
     return wrap;
   }
   function reviewsAdmin(D, q) {

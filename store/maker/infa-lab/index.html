@@ -294,6 +294,18 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
 .st-mono{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1c3a8a,#0a1430 70%);color:#f1c06a;box-shadow:inset 0 0 0 1.5px #e3a646,0 1px 3px rgba(0,0,0,.25);font-style:normal;font-weight:800;font-size:11.5px;line-height:1;flex:none;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}.st-mono--lg{width:36px;height:36px;font-size:17px;box-shadow:inset 0 0 0 2px #e3a646,0 2px 6px rgba(0,0,0,.25)}.st-mono--xl{width:96px;height:96px;font-size:44px;border-radius:24px;box-shadow:inset 0 0 0 3px #e3a646,0 10px 30px -10px rgba(10,20,48,.6)}
 .st-story{margin-top:clamp(36px,5vw,60px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
 .st-story h2{font-size:22px;margin:0 0 10px}.st-story p{margin:0;font-size:16.5px;line-height:2;color:var(--ink-2)}
+.st-shop{transition:background .3s}
+.st-shop.is-themed{background:var(--shop-bg)}
+.st-shop.is-themed .st-card__img .st-badge{background:var(--card)!important;color:var(--ink)!important}
+.st-shop.is-themed .st-hero,.st-shop.is-themed .st-hero .infa-title,.st-shop.is-themed .st-hero .infa-lead,.st-shop.is-themed .st-crumb,.st-shop.is-themed .st-crumb a,
+.st-shop.is-themed .st-makerhero__h,.st-shop.is-themed .st-hero .infa-eyebrow{color:var(--shop-onbg)!important}
+.st-shop.has-image .st-hero{padding-top:clamp(70px,10vw,130px)!important}
+.st-shop.has-image .st-hero .infa-title,.st-shop.has-image .st-hero .infa-lead,.st-shop.has-image .st-crumb a,.st-shop.has-image .st-makerhero__h,.st-shop.has-image .st-hero .infa-eyebrow,.st-shop.has-image .st-crumb{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.st-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 4px;font-size:13.5px;font-weight:700;color:var(--mute)}
+.st-share button{display:inline-flex;align-items:center;gap:6px;height:38px;min-width:38px;justify-content:center;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+.st-share button:hover{border-color:var(--amber)}
+.st-share svg{width:18px;height:18px;fill:currentColor}.st-share__copy svg,.st-share__more svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.st-share__ok{color:#16a34a;font-weight:700}
 .st-card__maker{display:flex!important;align-items:center;gap:5px;margin:0!important;font-size:11.5px!important;font-weight:600!important;color:var(--mute)!important;min-width:0}.st-card__maker>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-card__maker img,.st-card__maker .st-mono{width:20px;height:20px;border-radius:50%;object-fit:cover;background:#fff;flex:none;font-size:11px}
 .st-maker{display:flex!important;width:fit-content;max-width:100%;padding:6px 14px 6px 6px!important;margin:6px 0 12px!important}
@@ -338,7 +350,7 @@ a.addEventListener('click',function(){h.classList.remove('is-open');b.setAttribu
 b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 <script>(function(){var m=document.querySelector('.site-head__mode');if(m)m.addEventListener('click',function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('infa-theme',n);}catch(e){}});
 var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,en=p.indexOf('/en/')===0||p==='/en';l.setAttribute('href',(en?(p.slice(3)||'/'):'/en'+p)+location.hash);}})();</script>
-<main><div class="infa">
+<main><div class="infa st-shop" data-shop="infa-lab">
 <section class="infa-sec st-hero"><div class="infa-wrap">
   <nav class="st-crumb"><a href="/store/">متجر المعمل</a> ‹ المتاجر</nav>
   <div class="st-makerhero"><img src="/logo-lab.webp" alt="معمل مصنع الابتكار"><div><span class="infa-eyebrow">المتجر</span>
@@ -356,7 +368,12 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
   </div>
 </a>
 </div></div></section>
-</div></main>
+</div>
+<script src="/shop-themes.js"></script>
+<script>window.addEventListener('load',function(){ var el=document.querySelector('.st-shop'), c=window.INFA_SB; if(!el||!c||!window.INFA_SHOP) return;
+  fetch(c.url+'/rest/v1/rpc/store_theme',{method:'POST',headers:{'Content-Type':'application/json',apikey:c.key,Authorization:'Bearer '+c.key},body:JSON.stringify({p_slug:el.dataset.shop})})
+    .then(function(r){ return r.ok?r.json():{}; }).then(function(t){ INFA_SHOP.apply(el,t||{},c); }).catch(function(){});
+});</script></main>
 <footer class="site-foot"><div class="site-foot__in">
   <div><h4>معمل مصنع الابتكار</h4><p>مهندسون ومبرمجون ومصممون في الرياض، ومعهم شبكة من أصحاب الخبرة في مجالات كثيرة. نحوّل فكرتك إلى منتج حقيقي، من البحث والتطوير لين التصنيع، ونساعدك تحمي ابتكارك وتوصل للمستثمر.</p>
     <div class="site-foot__soc"><span>تابعنا</span><a href="https://www.tiktok.com/@lab_infa" target="_blank" rel="noopener" aria-label="TikTok @lab_infa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg></a><a href="https://x.com/Lab_INFA_ksa" target="_blank" rel="noopener" aria-label="X @Lab_INFA_ksa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a></div></div>
@@ -387,8 +404,11 @@ var v="";try{v=localStorage.getItem("infa_vid");if(!v){v=Math.random().toString(
 var r="";try{if(document.referrer){var u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.hostname.replace(/^www\./,"")}}catch(e){}
 var q=new URLSearchParams(location.search),m=/iPad|Tablet/i.test(navigator.userAgent)?"tablet":/Mobi|Android|iPhone/i.test(navigator.userAgent)?"mobile":"desktop";
 var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var ua=navigator.userAgent,s=q.get("utm_source")||"";
+if(!s){if(q.get("gclid")||q.get("gbraid")||q.get("wbraid"))s="google-ads";else if(q.get("ttclid"))s="tiktok-ads";else if(q.get("ScCid")||q.get("sccid"))s="snapchat-ads";else if(q.get("fbclid"))s="facebook";else if(q.get("twclid"))s="x-ads"}
+if(!s&&!r){if(/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua))s="tiktok-app";else if(/Instagram/i.test(ua))s="instagram-app";else if(/Snapchat/i.test(ua))s="snapchat-app";else if(/FBAN|FBAV|FB_IAB/i.test(ua))s="facebook-app";else if(/Twitter/i.test(ua))s="x-app";else if(/LinkedInApp/i.test(ua))s="linkedin-app";else if(/Telegram/i.test(ua))s="telegram-app"}
 fetch(c.url+"/rest/v1/rpc/track_visit",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json"},
-body:JSON.stringify({p_path:p,p_ref:r,p_utm:q.get("utm_source")||"",p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
+body:JSON.stringify({p_path:p,p_ref:r,p_utm:s.slice(0,60),p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
 <script>window.INFA_AI={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"};</script>
 <style>
 .infa-ai{--ai-ink:#0a1430;--ai-blue:#3d6df2;--ai-gold:#e3a646;position:fixed;z-index:70;bottom:20px;inset-inline-end:20px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
