@@ -481,6 +481,161 @@ var q=new URLSearchParams(location.search),m=/iPad|Tablet/i.test(navigator.userA
 var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
 fetch(c.url+"/rest/v1/rpc/track_visit",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json"},
 body:JSON.stringify({p_path:p,p_ref:r,p_utm:q.get("utm_source")||"",p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
+<script>window.INFA_AI={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"};</script>
+<style>
+.infa-ai{--ai-ink:#0a1430;--ai-blue:#3d6df2;--ai-gold:#e3a646;position:fixed;z-index:70;bottom:20px;inset-inline-end:20px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.infa-ai__fab{display:flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 8px;border-radius:999px;border:0;cursor:pointer;color:#fff;font:700 14px/1 inherit;
+  background:linear-gradient(135deg,#1c3a8a,#0a1430);box-shadow:0 10px 30px -8px rgba(10,20,48,.55),inset 0 0 0 1.5px rgba(227,166,70,.7)}
+.infa-ai__fab img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#0a1430}
+.infa-ai__fab .dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 2px #0a1430}
+.infa-ai__panel{position:absolute;bottom:0;inset-inline-end:0;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;
+  background:var(--card,#fff);color:var(--ink,#0a1430);border:1px solid var(--line,#dde3ef);border-radius:20px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(4,10,30,.6)}
+.infa-ai__panel[hidden],.infa-ai__fab[hidden],.infa-ai__bar[hidden]{display:none}
+.infa-ai__head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,#1c3a8a,#0a1430);color:#fff}
+.infa-ai__head img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--ai-gold)}
+.infa-ai__head b{display:block;font-size:14.5px}.infa-ai__head small{display:block;font-size:11.5px;color:#c3cce0}
+.infa-ai__head .sp{flex:1;min-width:0}
+.infa-ai__head button{width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.infa-ai__head button:hover{background:rgba(255,255,255,.22)}
+.infa-ai__log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--paper,#f3f5fa);overscroll-behavior:contain}
+.infa-ai__m{max-width:86%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-wrap:break-word}
+.infa-ai__m.bot{align-self:flex-start;background:var(--card,#fff);border:1px solid var(--line,#dde3ef);border-start-start-radius:4px}
+.infa-ai__m.me{align-self:flex-end;background:var(--ai-ink);color:#fff;border-start-end-radius:4px}
+.infa-ai__m a{color:var(--ai-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}.infa-ai__m.me a{color:#fff}
+.infa-ai__m.typing{color:var(--mute,#5c6680)}
+.infa-ai__chips{display:flex;flex-wrap:wrap;gap:6px}
+.infa-ai__chips button{font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line,#dde3ef);background:var(--card,#fff);color:var(--ink,#0a1430);cursor:pointer}
+.infa-ai__form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line,#dde3ef);background:var(--card,#fff)}
+.infa-ai__form textarea{flex:1;min-width:0;resize:none;height:42px;max-height:110px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#dde3ef);background:var(--paper,#f3f5fa);color:var(--ink,#0a1430);font:inherit;font-size:14px;line-height:1.5;overflow-y:hidden;box-sizing:border-box}
+.infa-ai__form button{flex:none;width:42px;height:42px;border-radius:12px;border:0;background:var(--ai-blue);color:#fff;font-size:18px;cursor:pointer}
+.infa-ai__form button:disabled{opacity:.5}
+.infa-ai__foot{font-size:10.5px;color:var(--mute,#5c6680);text-align:center;padding:0 8px 6px;background:var(--card,#fff)}
+.infa-ai__bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:999px;border:0;cursor:pointer;background:var(--ai-ink);color:#fff;font:700 13px/1 inherit;box-shadow:0 8px 24px -8px rgba(10,20,48,.6)}
+.infa-ai__bar img{width:30px;height:30px;border-radius:50%}
+@media (max-width:560px){.infa-ai{bottom:12px;inset-inline-end:12px}.infa-ai__panel{position:fixed;inset:auto 8px 8px 8px;width:auto;height:min(76vh,600px)}
+  .infa-ai__fab span.t{display:none}.infa-ai__fab{padding:0 8px}}
+</style>
+<div class="infa-ai" id="infa-ai" dir="rtl">
+  <button type="button" class="infa-ai__fab" aria-label="مساعد المعمل"><img src="/icon-192.png" alt=""><span class="t">مساعد المعمل</span><i class="dot"></i></button>
+  <button type="button" class="infa-ai__bar" hidden aria-label="افتح المحادثة"><img src="/icon-192.png" alt=""><span>المحادثة مستمرة</span></button>
+  <section class="infa-ai__panel" hidden role="dialog" aria-label="مساعد المعمل">
+    <header class="infa-ai__head"><img src="/icon-192.png" alt=""><div class="sp"><b>مساعد المعمل</b><small>يساعدك تلقى المنتج وترتّب طلبك</small></div>
+      <button type="button" data-ai="new" title="محادثة جديدة" aria-label="محادثة جديدة">↺</button>
+      <button type="button" data-ai="min" title="تصغير" aria-label="تصغير">–</button>
+      <button type="button" data-ai="close" title="إغلاق" aria-label="إغلاق">×</button></header>
+    <div class="infa-ai__log" aria-live="polite"></div>
+    <form class="infa-ai__form"><textarea rows="1" maxlength="800" placeholder="اكتب سؤالك هنا…" aria-label="رسالتك"></textarea><button type="submit" aria-label="إرسال">➤</button></form>
+    <p class="infa-ai__foot">قد يخطئ المساعد أحياناً؛ للطلب والتأكيد تواصل معنا على الواتساب.</p>
+  </section>
+</div>
+<script>(function(){
+  var root=document.getElementById('infa-ai'), c=window.INFA_AI; if(!root||!c||!c.url) { if(root) root.hidden=true; return; }
+  var EN=document.documentElement.lang==='en';
+  var L=EN?{hi:'Hi{n}! I’m the INFA Lab assistant. What are you looking for today?',chips:['Find a product','Develop my idea','I’m a partner','Orders & delivery'],
+            err:'Sorry, I couldn’t answer just now. Try again, or message us on WhatsApp 0595833167.',busy:'You’ve sent a lot of messages; please try again a bit later or message us on WhatsApp.',ph:'Type your question…',more:'Conversation continues',typing:'Typing…'}
+         :{hi:'هلا{n}! أنا مساعد المعمل. وش تدوّر عليه اليوم؟',chips:['أبحث عن منتج','أبغى أطوّر فكرتي','أنا شريك وأحتاج مساعدة','الطلب والتوصيل'],
+            err:'المعذرة، ما قدرت أرد الحين. جرّب مرة ثانية أو كلمنا على الواتساب 0595833167.',busy:'وصلت للحد المسموح من الرسائل، جرّب بعد شوي أو كلمنا على الواتساب.',ph:'اكتب سؤالك هنا…',more:'المحادثة مستمرة',typing:'يكتب…'};
+  if(EN){ root.dir='ltr'; root.querySelector('.infa-ai__fab .t').textContent='INFA assistant'; root.querySelector('.infa-ai__head b').textContent='INFA Lab assistant';
+    root.querySelector('.infa-ai__head small').textContent='Finds products and helps with your order'; root.querySelector('textarea').placeholder=L.ph;
+    root.querySelector('.infa-ai__bar span').textContent=L.more; root.querySelector('.infa-ai__foot').textContent='The assistant can make mistakes; to order or confirm, message us on WhatsApp.'; }
+  var K='infa_ai_v1', st;
+  function load(){ try{ st=JSON.parse(localStorage.getItem(K)||'null'); }catch(e){ st=null; }
+    if(!st||!st.t||Date.now()-st.t>36*3600e3) st={t:Date.now(),open:false,min:false,msgs:[]}; }
+  function save(){ st.t=Date.now(); try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} }
+  function who(){ var n='',r=''; try{ n=localStorage.getItem('infa_name')||''; r=localStorage.getItem('infa_role')||''; }catch(e){} return {name:n.split(' ')[0],role:r}; }
+  function vid(){ var v=''; try{ v=localStorage.getItem('infa_vid'); if(!v){ v=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('infa_vid',v);} }catch(e){} return v; }
+  var fab=root.querySelector('.infa-ai__fab'), bar=root.querySelector('.infa-ai__bar'), panel=root.querySelector('.infa-ai__panel'), log=root.querySelector('.infa-ai__log'),
+      form=root.querySelector('form'), ta=form.querySelector('textarea'), send=form.querySelector('button');
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
+  function md(s){   // safe: escape everything, then allow **bold** and links to this site / WhatsApp / the Salla store only
+    s=esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+    return s.replace(/\[([^\]]{1,120})\]\(((?:\/|https:\/\/lab\.infa-ksa\.com\/|https:\/\/wa\.me\/|https:\/\/infa-ksa\.com)[^)\s]{0,300})\)/g,function(_,t,u){
+      var ext=/^https:\/\/(wa\.me|infa-ksa\.com)/.test(u); return '<a href="'+u+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+t+'</a>'; });
+  }
+  function bubble(role,text){ var d=document.createElement('div'); d.className='infa-ai__m '+(role==='user'?'me':'bot'); d.innerHTML=md(text); log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
+  function render(){
+    log.innerHTML=''; var w=who();
+    bubble('assistant',L.hi.replace('{n}',w.name?(EN?' '+w.name:' '+w.name):''));
+    if(!st.msgs.length){ var ch=document.createElement('div'); ch.className='infa-ai__chips';
+      L.chips.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=function(){ ask(t); }; ch.appendChild(b); }); log.appendChild(ch); }
+    st.msgs.forEach(function(m){ bubble(m.role,m.content); });
+  }
+  function show(){ fab.hidden=st.open||st.min; bar.hidden=!st.min; panel.hidden=!st.open; if(st.open){ render(); setTimeout(function(){ ta.focus(); },50); } }
+  fab.onclick=function(){ st.open=true; st.min=false; save(); show(); };
+  bar.onclick=fab.onclick;
+  root.querySelector('[data-ai=min]').onclick=function(){ st.open=false; st.min=st.msgs.length>0; save(); show(); };
+  root.querySelector('[data-ai=close]').onclick=function(){ st.open=false; st.min=false; save(); show(); };
+  root.querySelector('[data-ai=new]').onclick=function(){ st.msgs=[]; save(); render(); };
+  ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); form.requestSubmit?form.requestSubmit():form.onsubmit(e); } });
+  ta.addEventListener('input',function(){ ta.style.height='42px'; ta.style.height=Math.min(110,ta.scrollHeight)+'px'; ta.style.overflowY=ta.scrollHeight>110?'auto':'hidden'; });
+  form.onsubmit=function(e){ e&&e.preventDefault&&e.preventDefault(); var t=ta.value.trim(); if(t){ ta.value=''; ta.style.height='42px'; ask(t); } };
+  var busy=false;
+  // ---- free mode: answers from the site's own content, in the browser (no key, no cost)
+  var KB=null;
+  function kb(){ return KB?Promise.resolve(KB):fetch('/assistant-kb.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){ KB=d; return d; }); }
+  function norm(t){ return String(t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0600-\u06FFa-z0-9 ]/g,' '); }
+  var STOP=' في من على الى عن ما هل كم وش ايش او و ان انا انت هذا هذي ابي ابغى ابغي ابغا ودي ابي عندكم عندك لو يا الله شي اللي the a an is are i you to of for and do does what how '.split(' ');
+  STOP=STOP.map(norm);
+  function words(t){ return norm(t).split(/\s+/).filter(function(w){ return w.length>1 && STOP.indexOf(w)<0; }).map(function(w){ return w.length>4&&w.slice(0,2)==='ال'?w.slice(2):w; }); }
+  function score(q,text){ var t=norm(text), s=0; q.forEach(function(w){ if(t.indexOf(w)>-1) s+= w.length>3?2:1; }); return s; }
+  function localAnswer(text){
+    return kb().then(function(d){
+      var q=words(text), w=who(), name=w.name?w.name+'، ':'';
+      if(/^(هلا|اهلا|مرحبا|السلام|سلام|hi|hello|hey)/.test(norm(text).trim())&&q.length<=2) return (EN?'Hi! ':'هلا والله '+name)+(EN?'How can I help? Ask me about a product, an order or the partner portal.':'كيف أقدر أساعدك؟ اسألني عن منتج، أو الطلب والتوصيل، أو بوابة الشركاء.');
+      if(/(شكرا|يعطيك العافيه|مشكور|thanks|thank you)/.test(norm(text))) return EN?'You’re welcome! Anything else?':'العفو، حاضرين! تبي شي ثاني؟';
+      var prods=(d.products||[]).map(function(p){ return {p:p,s:score(q,[p.name,p.name_en,p.summary,p.keywords,(p.features||[]).join(' '),p.section,p.by].join(' '))*2}; }).filter(function(x){return x.s>1;}).sort(function(a,b){return b.s-a.s;});
+      var ints=(d.intents||[]).map(function(x,i){ var r=score(q,x.k); return {a:x.a,r:r,s:r+i*0.001}; }).filter(function(x){return x.r>0;}).sort(function(a,b){return b.s-a.s;});
+      var faqs=(d.faq||[]).map(function(x){ return {a:'**'+x.q+'**\n'+x.a,s:score(q,x.q)*1.5}; }).filter(function(x){return x.s>1;}).sort(function(a,b){return b.s-a.s;});
+      var pages=(d.pages||[]).map(function(x){ return {x:x,s:score(q,x.title+' '+x.text)*0.5}; }).filter(function(x){return x.s>1.5;}).sort(function(a,b){return b.s-a.s;});
+      var out=[];
+      var top=Math.max(prods[0]?prods[0].s:0, ints[0]?ints[0].s*2:0, faqs[0]?faqs[0].s:0);
+      if(!prods.length && /(منتجات|منتجاتكم|متجر|تبيعون|عندكم ايش|هديه|هدايا|products|store|shop|gift)/.test(norm(text)) && (d.products||[]).length){
+        out.push((name||'')+'هذي منتجات المتجر حالياً:');
+        d.products.slice(0,6).forEach(function(p){ out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability); });
+        out.push('وتقدر تتصفح كل الأقسام في [المتجر](/store/). وش تدوّر عليه بالضبط؟');
+      } else if(prods.length && prods[0].s>=top){
+        out.push((name||'')+(prods.length>1?'لقيت لك هالمنتجات:':'لقيت لك:'));
+        prods.slice(0,3).forEach(function(x){ var p=x.p; out.push('• ['+p.name+']('+p.url+') — '+p.price_sar+' ر.س · '+p.availability+(p.summary?'\n  '+p.summary:'')); });
+        if(ints.length && ints[0].s>=2) out.push(ints[0].a); else out.push('تبي تطلب؟ افتح المنتج واضغط «اطلب عبر الواتساب».');
+      } else if(ints.length && ints[0].s*2>=top){
+        out.push(ints[0].a);
+      } else if(faqs.length){
+        out.push(faqs[0].a);
+      } else if(pages.length){
+        var pg=pages[0].x; out.push('هذا ممكن يفيدك: ['+pg.title+']('+pg.url+')');
+      } else {
+        out.push((name||'')+'ما لقيت شي مطابق لسؤالك بالضبط. جرّب تكتب اسم المنتج أو وش تحتاج (مثل: «هدية مكتب»، «الشحن»، «أضيف منتج»)، أو كلمنا مباشرة على [الواتساب](https://wa.me/966595833167) ونخدمك.');
+      }
+      return out.join('\n');
+    });
+  }
+  function ask(text){
+    if(busy) return; busy=true; send.disabled=true;
+    var ch=log.querySelector('.infa-ai__chips'); if(ch) ch.remove();
+    st.msgs.push({role:'user',content:text.slice(0,800)}); if(st.msgs.length>30) st.msgs=st.msgs.slice(-30); save(); bubble('user',text);
+    var b=bubble('assistant',L.typing); b.classList.add('typing'); var got='';
+    var w=who();
+    if(c.mode!=='ai'){
+      localAnswer(text).catch(function(){ return L.err; }).then(function(a){
+        setTimeout(function(){ b.classList.remove('typing'); b.innerHTML=md(a); log.scrollTop=log.scrollHeight;
+          st.msgs.push({role:'assistant',content:a}); save(); busy=false; send.disabled=false; }, 450);
+      });
+      return;
+    }
+    fetch(c.url+'/functions/v1/assistant',{method:'POST',headers:{'Content-Type':'application/json',apikey:c.key,Authorization:'Bearer '+c.key},
+      body:JSON.stringify({messages:st.msgs.slice(-20),page:location.pathname,title:document.title,lang:EN?'en':'ar',name:w.name,role:w.role,vid:vid()})})
+    .then(function(r){
+      if(r.status===429) throw new Error('busy');
+      if(!r.ok||!r.body) throw new Error('fail');
+      var rd=r.body.getReader(), dec=new TextDecoder();
+      function pump(){ return rd.read().then(function(x){ if(x.done) return; got+=dec.decode(x.value,{stream:true}); b.classList.remove('typing'); b.innerHTML=md(got); log.scrollTop=log.scrollHeight; return pump(); }); }
+      return pump();
+    }).then(function(){ if(!got.trim()) throw new Error('empty'); st.msgs.push({role:'assistant',content:got}); save(); })
+    .catch(function(e){ b.classList.remove('typing'); b.innerHTML=md(e.message==='busy'?L.busy:L.err); st.msgs.pop(); save(); })
+    .then(function(){ busy=false; send.disabled=false; });
+  }
+  load(); show();
+})();</script>
 <script>/**
  * INFA custom interactions: scroll reveal, process image sync, WhatsApp booking form.
  * Loaded on every page; each feature no-ops when its markup is absent.

@@ -1874,6 +1874,7 @@
       }
       return sb.from("profiles").select("*").eq("id", me.id).single().then(function (p) {
         profile = p.data || { full_name: "", role: "partner", active: false };
+        try { localStorage.setItem("infa_name", profile.full_name || ""); localStorage.setItem("infa_role", profile.role || ""); } catch (e) {}   // the site assistant greets them by name
         profile.role === "admin" ? renderAdmin() : renderOwner();
         showFlash();
       });
@@ -1881,7 +1882,7 @@
   }
   sb.auth.onAuthStateChange(function (ev) {
     if (ev === "PASSWORD_RECOVERY") { recovering = true; renderNewPassword(null); }
-    if (ev === "SIGNED_OUT") start();
+    if (ev === "SIGNED_OUT") { try { localStorage.removeItem("infa_name"); localStorage.removeItem("infa_role"); } catch (e) {} start(); }
   });
   if (/type=recovery/.test(location.hash)) recovering = true;
   function showFlash() {
