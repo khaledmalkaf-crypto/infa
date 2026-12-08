@@ -152,6 +152,7 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
   .st-filters::-webkit-scrollbar{display:none}
   .st-filters button{flex:none;white-space:nowrap;font-size:13px!important;padding:7px 13px!important}
   .st-bar{gap:8px!important;margin-bottom:16px!important}
+  .st-more select,.st-sort select{padding:5px 12px!important;min-height:0!important}.st-more{gap:6px!important}
   .ph--home{min-height:min(78vh,700px)!important}
   html .infa .infa-promise{gap:10px}html .infa .infa-promise>div{padding:14px 16px!important;min-height:0!important}html .infa .infa-promise .e{font-size:22px}html .infa .infa-promise b{font-size:16px;margin-top:4px}
   .wa-float{width:48px;height:48px;bottom:14px;inset-inline-start:14px}.wa-float svg{width:26px;height:26px}
@@ -275,7 +276,22 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
 .st-lb__x{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#0a1430;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .st-mono{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1c3a8a,#0a1430 70%);color:#f1c06a;box-shadow:inset 0 0 0 1.5px #e3a646,0 1px 3px rgba(0,0,0,.25);font-style:normal;font-weight:800;font-size:11.5px;line-height:1;flex:none;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}.st-mono--lg{width:36px;height:36px;font-size:17px;box-shadow:inset 0 0 0 2px #e3a646,0 2px 6px rgba(0,0,0,.25)}.st-mono--xl{width:96px;height:96px;font-size:44px;border-radius:24px;box-shadow:inset 0 0 0 3px #e3a646,0 10px 30px -10px rgba(10,20,48,.6)}
 .st-story{margin-top:clamp(36px,5vw,60px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
-.st-story h2{font-size:22px;margin:0 0 10px}.st-story p{margin:0;font-size:16.5px;line-height:2;color:#3a3a3c}
+.st-story h2{font-size:22px;margin:0 0 10px}.st-story p{margin:0;font-size:16.5px;line-height:2;color:var(--ink-2)}
+.st-card__maker{display:flex!important;align-items:center;gap:6px;margin:4px 0 2px!important;color:var(--ink-2)!important}
+.st-card__maker img,.st-card__maker .st-mono{width:20px;height:20px;border-radius:50%;object-fit:cover;background:#fff;flex:none;font-size:11px}
+.st-maker{display:flex!important;width:fit-content;max-width:100%;padding:6px 14px 6px 6px!important;margin:6px 0 12px!important}
+.st-maker img,.st-maker .st-mono{width:40px!important;height:40px!important}
+.st-maker small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.st-maker em{font-style:normal;color:var(--amber);font-weight:700;font-size:12.5px;margin-inline-start:6px;white-space:nowrap}
+.st-brands{margin:0 0 20px}.st-brands h2,.st-rel h2{font-size:17px;margin:0 0 10px}
+.st-brands__row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.st-brands__row::-webkit-scrollbar{display:none}
+.st-brands__row a{flex:none;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700}
+.st-brands__row a:hover{border-color:var(--amber)}
+.st-brands__row img,.st-brands__row .st-mono{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.st-brands__row small{display:block;font-weight:500;color:var(--mute);font-size:11.5px;direction:ltr;text-align:end}
+.st-rel{margin-top:clamp(30px,4vw,48px)}
+.st-rel .st-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,250px);gap:14px;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
+.st-rel .st-card{opacity:1!important;transform:none!important}
 @media(max-width:980px){.st-grid{grid-template-columns:repeat(2,1fr)}.st-prod{grid-template-columns:1fr}.st-gallery__main{aspect-ratio:1}}
 @media(max-width:560px){.st-grid{grid-template-columns:1fr}.st-join{justify-content:center;text-align:center}}
 </style>
@@ -331,17 +347,18 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <label class="st-sort"><span>Sort by</span><select id="st-sort">
       <option value="default">Suggested</option><option value="new">Newest</option>
       <option value="views">Most viewed</option><option value="sold">Best-selling</option></select></label></div>
-  <div class="st-more">
+  <div class="st-more"><select id="st-brand" aria-label="Store"><option value="">كل المتاجر</option><option value="infa-lab">INFA Innovation Lab</option></select>
     <select id="st-status" aria-label="Availability"><option value="">Any availability</option><option value="stock">In stock</option><option value="made">Made to order</option></select>
     <select id="st-price" aria-label="Price"><option value="">All prices</option><option value="0-100">Under 100 SAR</option><option value="100-300">100 to 300 SAR</option><option value="300-1000">300 to 1000 SAR</option><option value="1000-">Over 1000 SAR</option></select>
     <button type="button" id="st-clear" hidden>Clear search</button><span class="st-count" id="st-count" aria-live="polite"></span></div>
   <p class="st-none" id="st-none" hidden>No products match your search. Try another word or clear the filters.</p>
+  <div class="st-brands"><h2>تسوّق حسب المتجر</h2><div class="st-brands__row"><a href="/en/store/maker/infa-lab/"><img src="/logo-lab.webp" alt="" loading="lazy"><span>INFA Innovation Lab<small>@lab_infa</small></span></a></div></div>
   <div class="st-grid">
-<a class="st-card" href="/en/store/wooden-desk-organizer/" data-col="inventors" data-slug="wooden-desk-organizer" data-added="2026-12-08" data-price="270" data-status="made" data-maker="" data-search="صينية (تلال) الخشبية منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل خشب، طبيعة، زينة، منظم، طاولة، مدخل، صاله، مكتب، فخم، تزيين،" data-reveal>
+<a class="st-card" href="/en/store/wooden-desk-organizer/" data-col="inventors" data-slug="wooden-desk-organizer" data-added="2026-12-08" data-price="270" data-status="made" data-maker="infa-lab" data-search="صينية (تلال) الخشبية منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل خشب، طبيعة، زينة، منظم، طاولة، مدخل، صاله، مكتب، فخم، تزيين، معمل مصنع الابتكار @lab_infa" data-reveal>
   <div class="st-card__img"><img src="/images/store/wooden-desk-organizer-mxe799c7-1.jpeg" alt="صينية (تلال) الخشبية" loading="lazy"></div>
   <div class="st-card__body">
     <span class="st-card__col">Inventors' innovations</span>
-    <span class="st-card__name">صينية (تلال) الخشبية</span>
+    <span class="st-card__name">صينية (تلال) الخشبية</span><span class="st-card__maker"><img src="/logo-lab.webp" alt="" loading="lazy">INFA Innovation Lab</span>
     <span class="st-card__tag">منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل</span>
     <div class="st-card__row"><span class="st-price">270 <small>SAR</small></span><span class="st-badge is-made">Made to order</span></div>
   </div>
@@ -826,6 +843,13 @@ if (document.readyState === 'loading') {
   }
   window.INFA_TRACK={ order:function(q){ if(window.INFA_PRODUCT) rpc('track_order_request',{p_slug:window.INFA_PRODUCT,p_qty:q||1,p_visitor:vid}).catch(function(){}); } };
   if(window.INFA_PRODUCT) rpc('track_view',{p_slug:window.INFA_PRODUCT,p_visitor:vid}).catch(function(){});
+  var best=document.querySelector('.st-rel--best .st-row');
+  if(best){
+    rpc('product_public_stats').then(function(r){ return r.ok? r.json():[]; }).then(function(rows){
+      var n={}; (rows||[]).forEach(function(s){ n[s.slug]=Number(s.sold)*1000+Number(s.requests); });
+      [].slice.call(best.children).sort(function(a,b){ return (n[b.dataset.slug]||0)-(n[a.dataset.slug]||0); }).forEach(function(c){ best.appendChild(c); });
+    }).catch(function(){});
+  }
   if(grid){
     rpc('product_public_stats').then(function(r){ return r.ok? r.json():[]; }).then(function(rows){
       (rows||[]).forEach(function(s){ stats[s.slug]=s; }); badges(); sort();
