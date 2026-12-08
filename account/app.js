@@ -45,7 +45,7 @@
     vT: { days: "Period", d: "last %s days", views: "Page views", people: "Visitors", perDay: "Visits per day", sources: "Where they came from", pages: "Most viewed pages",
           devices: "Devices", countries: "Countries", langs: "Browser language", direct: "Direct (typed or saved link, WhatsApp, apps)", none: "No visits recorded yet.",
           dev: { mobile: "Mobile", desktop: "Computer", tablet: "Tablet" }, note: "Counted without names or IP addresses. The same person on the same page counts once a minute; your own visits from this computer count too." },
-    rT: { pending: "Waiting for approval", approved: "Shown in the store", hidden: "Hidden", approve: "Approve and show", hide: "Hide", del: "Delete",
+    rT: { pending: "Waiting for approval", approved: "Shown in the store", hidden: "Hidden", approve: "Approve and show", hide: "Hide", del: "Delete", edit: "Edit", rName: "Name shown", rStars: "Rating", rBody: "Review text", rSaved: "Saved.",
           qDel: "Delete this review for good? It can't be brought back.", none: "No reviews yet.", guide: "Customers' reviews show on the product page only after you approve them. Hide anything with phone numbers, links, ads or abuse." },
     queueEmpty: "Nothing is waiting.", owner: "Owner", slug: "Page link (lowercase English and dashes, e.g. desk-lamp)",
     makerSlug: "Brand page link (lowercase English and dashes, e.g. d-robotics)", approve: "Approve and publish", reject: "Reject",
@@ -55,7 +55,7 @@
     privateNote: "Note (INFA only)", fulfiller: "Who makes it", dueDate: "Ready-by date (maker hands it to INFA)", payoutTotal: "Partner's share of this order (SAR)",
     notify: "Notify the partner on WhatsApp", markPaid: "Mark payout as paid", status: "Status",
     channels: { whatsapp: "WhatsApp", salla: "Salla store", email: "Email", transfer: "Bank transfer", other: "Other" },
-    link: "Link a product to an owner", linkBtn: "Link", productSlug: "Product in the store", chooseOwner: "Owner",
+    link: "Link a product to an owner", linkBtn: "Link", linkedShown: "Linked. The partner's name will show on the product page within a minute.", linkedNoBrand: "Linked to the partner's account. Their name won't show on the product page yet: they have no approved brand profile. Ask them to fill in «My profile»; once you approve it, their name shows on all their products.", productSlug: "Product in the store", chooseOwner: "Owner",
     active: "Active", inactive: "Paused", activate: "Reactivate", suspend: "Pause", del: "Delete", sure: "Sure? Delete for good",
     resetLink: "Password reset link", copy: "Copy", sendWa: "Send on WhatsApp", banAlso: "Also ban this email and mobile",
     unban: "Remove ban", bansEmpty: "No one is banned.", deleted: "Deleted.", socials: "Accounts",
@@ -96,7 +96,7 @@
     vT: { days: "المدة", d: "آخر %s يوم", views: "مشاهدات الصفحات", people: "الزوار", perDay: "الزيارات كل يوم", sources: "من وين جاو", pages: "أكثر الصفحات زيارة",
           devices: "الأجهزة", countries: "الدول", langs: "لغة المتصفح", direct: "مباشر (رابط مكتوب أو محفوظ، واتساب، تطبيقات)", none: "ما فيه زيارات مسجلة للحين.",
           dev: { mobile: "جوال", desktop: "كمبيوتر", tablet: "تابلت" }, note: "تنحسب بدون أسماء ولا عناوين IP. نفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة، وزياراتك أنت من جهازك تنحسب بعد." },
-    rT: { pending: "بانتظار موافقتك", approved: "ظاهر في المتجر", hidden: "مخفي", approve: "وافق وأظهره", hide: "أخفِه", del: "احذف",
+    rT: { pending: "بانتظار موافقتك", approved: "ظاهر في المتجر", hidden: "مخفي", approve: "وافق وأظهره", hide: "أخفِه", del: "احذف", edit: "عدّل", rName: "الاسم اللي يظهر", rStars: "التقييم", rBody: "نص الرأي", rSaved: "انحفظ.",
           qDel: "تحذف هالرأي نهائياً؟ ما تقدر ترجعه.", none: "ما فيه آراء للحين.", guide: "آراء العملاء ما تظهر في صفحة المنتج إلا بعد موافقتك. أخفِ أي رأي فيه أرقام تواصل أو روابط أو إعلانات أو إساءة." },
     queueEmpty: "ما فيه شي بانتظارك.", owner: "صاحب المنتج", slug: "رابط الصفحة (حروف إنجليزية صغيرة وشرطة، مثل desk-lamp)",
     makerSlug: "رابط صفحة العلامة (حروف إنجليزية صغيرة وشرطة، مثل d-robotics)", approve: "موافقة ونشر", reject: "رفض",
@@ -106,7 +106,7 @@
     privateNote: "ملاحظة (للمعمل فقط)", fulfiller: "مين يصنعه", dueDate: "آخر موعد يسلّم فيه الصانع القطعة للمعمل", payoutTotal: "نصيب الشريك من هالطلب (ر.س)",
     notify: "بلّغ الشريك على الواتساب", markPaid: "حوّلت المستحق", status: "الحالة",
     channels: { whatsapp: "واتساب", salla: "متجر سلة", email: "إيميل", transfer: "تحويل بنكي", other: "أخرى" },
-    link: "ربط منتج بصاحبه", linkBtn: "ربط", productSlug: "المنتج من المتجر", chooseOwner: "صاحب المنتج",
+    link: "ربط منتج بصاحبه", linkBtn: "ربط", linkedShown: "انربط. اسم الشريك يطلع في صفحة المنتج خلال دقيقة.", linkedNoBrand: "انربط بحساب الشريك. بس اسمه ما راح يطلع في صفحة المنتج للحين، لأنه ما عنده ملف علامة معتمد. اطلب منه يعبّي «ملفي»، ولما توافق عليه يطلع اسمه وشعاره على كل منتجاته.", productSlug: "المنتج من المتجر", chooseOwner: "صاحب المنتج",
     active: "مفعّل", inactive: "موقوف", activate: "إعادة تفعيل", suspend: "إيقاف", del: "حذف", sure: "متأكد؟ احذف نهائياً",
     resetLink: "رابط استعادة كلمة السر", copy: "نسخ", sendWa: "أرسل على الواتساب", banAlso: "احظر الإيميل والجوال كمان",
     unban: "رفع الحظر", bansEmpty: "ما فيه أحد محظور.", deleted: "انحذف.", socials: "الحسابات",
@@ -1441,6 +1441,14 @@
             : { request_id: r.id, slug: card.slug ? card.slug.value.trim() : undefined, publish: true, overrides: o });
         })
           .then(function () {
+            if (r.kind !== "profile" || direct || !r.owner_id) return;
+            return sb.from("products").select("slug").eq("owner_id", r.owner_id).eq("stage", "live").then(function (q) {
+              return (q.data || []).reduce(function (ch, p) {
+                return ch.then(function () { return call("publish-product", { direct: true, slug: p.slug, publish: true, overrides: {} }).catch(function () {}); });
+              }, Promise.resolve());
+            });
+          })
+          .then(function () {
             if (note && r.id) sb.from("change_requests").update({ admin_note: note }).eq("id", r.id);
             msg(n, T.published); setTimeout(done, 1500);
           }).catch(function (e) { msg(n, fail(e), true); card.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); });
@@ -1600,6 +1608,22 @@
           function set(st) { sb.from("product_reviews").update({ status: st }).eq("id", x.id).then(load); }
           if (x.status !== "approved") btn(T.rT.approve, "infa-btn--amber", function () { set("approved"); });
           if (x.status !== "hidden") btn(T.rT.hide, "infa-btn--ghost", function () { set("hidden"); });
+          btn(T.rT.edit, "infa-btn--ghost", function () {
+            if (li.querySelector(".acc-rvedit")) return;
+            var fm = h('<form class="acc-form acc-rvedit" style="flex-basis:100%;margin-top:10px"><div class="acc-2">' +
+              field(T.rT.rName, input("name", x.name, ' maxlength="40" required')) +
+              field(T.rT.rStars, select("rating", [[5, "★★★★★"], [4, "★★★★☆"], [3, "★★★☆☆"], [2, "★★☆☆☆"], [1, "★☆☆☆☆"]], x.rating)) + "</div>" +
+              field(T.rT.rBody, area("body", x.body, ' maxlength="600" rows="3"')) +
+              '<div class="acc-actions"><button class="infa-btn infa-btn--amber" type="submit">' + T.save + '</button><button type="button" class="infa-btn infa-btn--ghost" data-x>' + T.no + '</button></div><p class="acc-note" hidden></p></form>');
+            fm.querySelector("[data-x]").onclick = function () { fm.remove(); };
+            fm.onsubmit = function (e) {
+              e.preventDefault(); var n = fm.querySelector(".acc-note"), name = fm.elements["name"].value.trim();
+              if (name.length < 2) return msg(n, T.rT.rName, true);
+              sb.from("product_reviews").update({ name: name, rating: parseInt(fm.elements["rating"].value, 10), body: fm.elements["body"].value.trim() }).eq("id", x.id)
+                .then(function (r) { if (r.error) return msg(n, fail(r.error), true); msg(n, T.rT.rSaved); setTimeout(load, 600); });
+            };
+            li.style.flexWrap = "wrap"; li.appendChild(fm); fm.elements["name"].focus();
+          });
           btn(T.rT.del, "acc-btn-danger", function () { ask(T.rT.qDel, { danger: true, ok: T.rT.del }).then(function (ok) { if (ok) sb.from("product_reviews").delete().eq("id", x.id).then(load); }); });
           list.appendChild(li);
         });
@@ -1642,7 +1666,14 @@
         payout_per_unit: parseFloat(lf.payout_per_unit.value || "0"), updated_at: new Date().toISOString() };
       if (lf.name_ar.value.trim()) row.name_ar = lf.name_ar.value.trim();
       if (lf.name_en.value.trim()) row.name_en = lf.name_en.value.trim();
-      sb.from("products").upsert(row).then(function (r) { if (r.error) return msg(n, fail(r.error), true); msg(n, T.saved); setTimeout(done, 800); });
+      sb.from("products").upsert(row).then(function (r) {
+        if (r.error) return msg(n, fail(r.error), true);
+        var owner = D.people.find(function (p) { return p.id === row.owner_id; });
+        if (!owner || !owner.maker_slug) { msg(n, T.linkedNoBrand); setTimeout(done, 6000); return; }
+        msg(n, T.publishing);
+        call("publish-product", { direct: true, slug: row.slug, publish: true, overrides: {} })
+          .then(function () { msg(n, T.linkedShown); setTimeout(done, 2500); }).catch(function (e) { msg(n, fail(e), true); });
+      });
     };
     return lf;
   }
@@ -1662,7 +1693,7 @@
     var wrap = h("<div></div>");
     var hl = h('<div class="acc-card" style="margin-bottom:16px"><h3 class="acc-h3">' + T.helpT + "</h3>" + guide("help") + '<ul class="acc-list" style="margin-top:10px"></ul></div>');
     var hul = hl.querySelector("ul");
-    if (!D.help.length) hul.innerHTML = "<li>" + T.helpEmpty + "</li>";
+    if (!D.help.length) { hl.className = "acc-helpnone"; hl.innerHTML = "<span>" + T.helpT + ":</span> " + T.helpEmpty; }
     D.help.forEach(function (q) {
       var p = D.people.find(function (x) { return x.id === q.user_id; });
       var li = h('<li class="acc-req"><div><b dir="ltr">' + esc(q.email) + "</b><small> · " + (q.method === "email" ? T.viaEmail : T.viaWa) + " · " + date(q.created_at) +
@@ -1675,15 +1706,25 @@
     });
     wrap.appendChild(hl);
     wrap.appendChild(h(guide("partners")));
-    var list = h('<ul class="acc-list"></ul>'); wrap.appendChild(list);
+    var list = h('<ul class="acc-list acc-ptn"></ul>'); wrap.appendChild(list);
+    var IC = {
+      file: '<svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5M8 13h8M8 17h6"/></svg>',
+      edit: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>',
+      pause: '<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>',
+      play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></svg>',
+      key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>',
+      del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
+    };
+    function pbtn(icon, label, cls) { return h('<button type="button" class="acc-pbtn' + (cls ? " " + cls : "") + '" title="' + esc(label) + '">' + IC[icon] + "<span>" + label + "</span></button>"); }
     D.people.filter(function (p) { return p.role !== "admin"; }).forEach(function (p) {
       var so = p.socials || {};
-      var li = h('<li class="acc-req"><div><b>' + esc(p.brand_ar || p.full_name || "—") + "</b><small> · " + esc(p.full_name) + " · " + esc(p.phone) + " · " + esc(p.email) + "</small>" +
-        (Object.keys(so).length ? '<p class="acc-sub">' + T.socials + ": " + esc(Object.keys(so).map(function (k) { return k + ": " + so[k]; }).join(" · ")) + "</p>" : "") +
-        '</div><div class="acc-actions"><span class="acc-badge ' + (p.active ? "is-approved" : "is-pending") + '">' + (p.active ? T.active : T.inactive) + "</span></div>" +
-        '<p class="acc-note" hidden></p></li>');
+      var li = h('<li class="acc-req acc-prow' + (p.active ? "" : " is-off") + '"><div class="acc-prow__who"><span class="acc-prow__av" aria-hidden="true">' + esc((p.brand_ar || p.full_name || "؟").trim().charAt(0)) + "</span>" +
+        '<div class="acc-prow__txt"><b>' + esc(p.brand_ar || p.full_name || "—") + ' <i class="acc-dot ' + (p.active ? "is-on" : "") + '" title="' + (p.active ? T.active : T.inactive) + '"></i><em>' + (p.active ? T.active : T.inactive) + "</em></b>" +
+        "<small>" + [p.brand_ar ? p.full_name : "", p.phone ? '<bdi dir="ltr">' + esc(p.phone) + "</bdi>" : "", p.email ? '<bdi dir="ltr">' + esc(p.email) + "</bdi>" : ""].filter(Boolean).map(function (x) { return x.charAt(0) === "<" ? x : esc(x); }).join(" · ") +
+        (Object.keys(so).length ? " · " + esc(Object.keys(so).map(function (k) { return k + ": " + so[k]; }).join(" · ")) : "") + "</small></div></div>" +
+        '<div class="acc-actions acc-prow__acts"></div><p class="acc-note" hidden></p></li>');
       var acts = li.querySelector(".acc-actions"), n = li.querySelector(".acc-note");
-      var tog = h('<button type="button" class="infa-btn infa-btn--ghost">' + (p.active ? T.suspend : T.activate) + "</button>");
+      var tog = pbtn(p.active ? "pause" : "play", p.active ? T.suspend : T.activate, p.active ? "" : "acc-pbtn--go");
       var nm = p.brand_ar || p.full_name || p.email;
       tog.onclick = function () {
         ask(fmt(p.active ? T.qSuspend : T.qActivate, nm), { danger: p.active }).then(function (y) {
@@ -1691,11 +1732,11 @@
           call("admin-partner", { action: "set_active", user_id: p.id, active: !p.active }).then(done).catch(function (e) { tog.disabled = false; msg(n, fail(e), true); });
         });
       };
-      var reset = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.resetLink + "</button>");
+      var reset = pbtn("key", T.resetLink);
       reset.onclick = function () { ask(fmt(T.qReset, nm)).then(function (y) { if (!y) return; reset.disabled = true; resetBox(p, li, n).then(function () { reset.disabled = false; }); }); };
-      var edit = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.editContact + "</button>");
+      var edit = pbtn("edit", T.editContact);
       edit.onclick = function () {
-        if (li.querySelector(".acc-editc")) return;
+        var open = li.querySelector(".acc-editc"); if (open) { open.remove(); return; }
         var ef = h('<form class="acc-form acc-editc" style="flex-basis:100%"><div class="acc-2">' + field(T.name, input("full_name", p.full_name, ' maxlength="80"'), "a_e_name") +
           field(T.phone, input("phone", p.phone, ' type="tel" maxlength="15"'), "a_e_phone") + "</div>" + field(T.newEmail, input("email", p.email, ' type="email" dir="ltr"'), "a_e_email") +
           '<button class="infa-btn infa-btn--amber" type="submit">' + T.saveChanges + "</button></form>");
@@ -1709,7 +1750,7 @@
         };
         li.appendChild(ef);
       };
-      var del = h('<button type="button" class="infa-btn infa-btn--ghost acc-danger">' + T.del + "</button>"), ban = h("<span hidden></span>");
+      var del = pbtn("del", T.del, "acc-pbtn--danger"), ban = h("<span hidden></span>");
       del.onclick = function () {
         ask(fmt(T.qDelete, nm), { danger: true, ok: T.sure, check: T.qBan, checked: true }).then(function (res) {
           if (!res || !res.ok) return; del.disabled = true;
@@ -1717,7 +1758,7 @@
             .catch(function (e) { del.disabled = false; msg(n, fail(e), true); });
         });
       };
-      var fileBtn = h('<button type="button" class="infa-btn infa-btn--main">' + T.pfile + "</button>");
+      var fileBtn = pbtn("file", T.pfile, "acc-pbtn--main");
       fileBtn.onclick = function () { if (D.openFile) D.openFile(p); };
       acts.appendChild(fileBtn); acts.appendChild(tog); acts.appendChild(edit); acts.appendChild(reset); acts.appendChild(del); acts.appendChild(ban);
       list.appendChild(li);
