@@ -138,7 +138,8 @@ collections:
       - { name: desc_ar, label: "وصف قصير (عربي)", widget: text }
       - { name: desc_en, label: "وصف قصير (English)", widget: text }
       - { name: price, label: "السعر (ر.س)", widget: number, value_type: int, min: 0 }
-      - { name: salla_url, label: "رابط الحجز في متجر سلة", widget: string }
+      - { name: book_whatsapp, label: "الحجز عن طريق الواتساب فقط (يخفي رابط سلة)", widget: boolean, default: false }
+      - { name: salla_url, label: "رابط الحجز في متجر سلة", widget: string, required: false }
       - name: details
         label: "تفاصيل تظهر على البطاقة (مثل المدة، نظري وعملي، خصم المجموعات)"
         label_singular: "تفصيل"
