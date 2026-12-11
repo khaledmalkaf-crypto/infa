@@ -139,6 +139,15 @@ collections:
       - { name: desc_en, label: "وصف قصير (English)", widget: text }
       - { name: price, label: "السعر (ر.س)", widget: number, value_type: int, min: 0 }
       - { name: salla_url, label: "رابط الحجز في متجر سلة", widget: string }
+      - name: details
+        label: "تفاصيل تظهر على البطاقة (مثل المدة، نظري وعملي، خصم المجموعات)"
+        label_singular: "تفصيل"
+        widget: list
+        required: false
+        summary: "{{fields.ar}}"
+        fields:
+          - { name: ar, label: "عربي", widget: string }
+          - { name: en, label: "English", widget: string }
       - { name: partner_badge, label: "إظهار شارة الشريك (التجمع العربي للطباعة ثلاثية الأبعاد)", widget: boolean, default: false }
 
   - name: makers
