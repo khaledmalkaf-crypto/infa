@@ -179,6 +179,8 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
   .wa-float{width:48px;height:48px;bottom:14px;inset-inline-start:14px}.wa-float svg{width:26px;height:26px}
 }
 @media(max-width:400px){.site-head__logo img{height:13px}.site-head__logo img.site-head__mark{height:28px}}
+/* very small phones (iPhone SE 1st gen, Galaxy S9+, 320-380px): tighter spacing so logo, tools and menu stay on one row */
+@media(max-width:380px){.site-head__in{gap:4px;padding:8px}.site-head__tools{gap:4px}.site-head__lang,.site-head__mode{min-width:32px;height:32px;padding:0 6px}.site-head__menu{width:36px;height:36px}.site-head__menu span{top:17px;inset-inline-start:8px}.site-head__logo{gap:5px}.site-head__logo img{height:11px}.site-head__logo img.site-head__mark{height:26px}}
 </style>
 <script>/* light / dark: saved choice, otherwise dark */(function(){var t;try{t=localStorage.getItem('infa-theme');}catch(e){}if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
