@@ -29,7 +29,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="معمل الابتكار">
+<meta name="apple-mobile-web-app-title" content="Innovation Lab">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -396,10 +396,12 @@ html[lang=en] .ph h1,html[lang=en] .lh h1{letter-spacing:-.01em}
   </div>
   <button class="site-head__menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   <nav>
-    <a href="/en/innovation/">Innovation</a>
-    <a href="/en/academy/">Courses</a>
     <a href="/en/store/">Store</a>
-    <a class="site-head__inv" href="/en/investors/">Investors</a>
+    <a href="/en/innovation/">Innovate</a>
+    <a href="/en/investors/">Investors</a>
+    <a href="/en/factories/">For factories</a>
+    <a href="/en/partners/">Sell your products</a>
+    <a href="/en/academy/">Courses</a>
     <a class="site-head__cta" href="/en/#infa-book">Book a meeting</a>
   </nav>
 </div></header>
@@ -570,7 +572,7 @@ html.is-app .app-get{display:none!important}
       <button type="button" data-ai="min" title="تصغير" aria-label="تصغير">–</button>
       <button type="button" data-ai="close" title="Close" aria-label="Close">×</button></header>
     <div class="infa-ai__log" aria-live="polite"></div>
-    <form class="infa-ai__form"><textarea rows="1" maxlength="800" placeholder="اكتب سؤالك هنا…" aria-label="رسالتك"></textarea><button type="submit" aria-label="إرسال">➤</button></form>
+    <form class="infa-ai__form"><textarea rows="1" maxlength="800" placeholder="اكتب سؤالك هنا…" aria-label="رسالتك"></textarea><button type="submit" aria-label="Send">➤</button></form>
     <p class="infa-ai__foot">قد يخطئ المساعد أحياناً؛ للطلب والتأكيد تواصل معنا على الواتساب.</p>
   </section>
 </div>
@@ -579,7 +581,7 @@ html.is-app .app-get{display:none!important}
   var EN=document.documentElement.lang==='en';
   var L=EN?{hi:'Hi{n}! I’m the INFA Lab assistant. What are you looking for today?',chips:['Find a product','Develop my idea','I’m a partner','Orders & delivery'],
             err:'Sorry, I couldn’t answer just now. Try again, or message us on WhatsApp 0595833167.',busy:'You’ve sent a lot of messages; please try again a bit later or message us on WhatsApp.',ph:'Type your question…',more:'Conversation continues',typing:'Typing…'}
-         :{hi:'هلا{n}! أنا مساعد المعمل. وش تدوّر عليه اليوم؟',chips:['أبحث عن منتج','أبغى أطوّر فكرتي','أنا شريك وأحتاج مساعدة','الطلب والتوصيل'],
+         :{hi:'هلا{n}! أنا مساعد المعمل. وش تدوّر عليه اليوم؟',chips:['I\'m looking for a product','I want to develop my idea','I\'m a partner and need help','الطلب والتوصيل'],
             err:'المعذرة، ما قدرت أرد الحين. جرّب مرة ثانية أو كلمنا على الواتساب 0595833167.',busy:'وصلت للحد المسموح من الرسائل، جرّب بعد شوي أو كلمنا على الواتساب.',ph:'اكتب سؤالك هنا…',more:'المحادثة مستمرة',typing:'يكتب…'};
   if(EN){ root.dir='ltr'; root.querySelector('.infa-ai__fab .t').textContent='INFA assistant'; root.querySelector('.infa-ai__head b').textContent='INFA Lab assistant';
     root.querySelector('.infa-ai__head small').textContent='Finds products and helps with your order'; root.querySelector('textarea').placeholder=L.ph;
@@ -659,7 +661,7 @@ html.is-app .app-get{display:none!important}
       if(/^(هلا|اهلا|مرحبا|السلام|سلام|مساء|صباح|hi|hello|hey)/.test(nt)&&q.length<=3) return (EN?'Hi! How can I help? Ask me about a product, an order or the partner portal.':'هلا والله '+name+'كيف أقدر أساعدك؟ اسألني عن منتج، أو الطلب والتوصيل، أو بوابة الشركاء.');
       if(/(شكرا|يعطيك العافيه|مشكور|تسلم|thanks|thank you)/.test(nt)) return EN?'You’re welcome! Anything else?':'العفو، حاضرين! تبي شي ثاني؟';
       // «مين انتم» is made only of small words the matcher skips, so it is caught here
-      if(/(^|\s)(مين|من) (انتم|انتو|نتم|حنا|نحن)(\s|$)|عرفني عليكم|who are you/.test(nt)){ var ab=(d.intents||[]).filter(function(it){ return it.g[0]==='من نحن'; })[0]; if(ab) return ab.a; }
+      if(/(^|\s)(مين|من) (انتم|انتو|نتم|حنا|نحن)(\s|$)|عرفني عليكم|who are you/.test(nt)){ var ab=(d.intents||[]).filter(function(it){ return it.g[0]==='About us'; })[0]; if(ab) return ab.a; }
       var M=topics(q,d,false); if(!Object.keys(M).length) M=topics(q,d,true); var keys=Object.keys(M);
       // shopping topics add their words, so «هدية للمكتب» finds desk products
       var qx=q.slice(); ['هديه','مكتب','مدخل','خشب'].forEach(function(k){ if(M[k]) (d.groups[k]||[]).concat([k]).forEach(function(v){ words(v).forEach(function(x){ if(qx.indexOf(x)<0) qx.push(x); }); }); });

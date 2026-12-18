@@ -10,6 +10,7 @@
   var EN = document.documentElement.lang === "en";
   var WA = "966595833167";
   var T = EN ? {
+    dockGuide: "Partner guide (PDF)", dockTerms: "Terms", dockAfter: "After the sale", dockMoney: "My money", dockT: "Partner help",
     partnerRulesH: "What you need to know as a partner", partnerRulesLink: "Read the full partnership agreement",
     partnerRules: ["Your price + the platform fee (usually 20 SAR per piece, negotiable) = the price customers pay.",
       "If you make it: send it to INFA within the making time; INFA ships it to the customer. You never ship to customers directly.",
@@ -18,6 +19,7 @@
       "If you made it and a fault is confirmed, you bear the customer's return shipping and the replacement and its shipping, or the full refund. If INFA made it for you, INFA bears it.",
       "A customer may return a ready-made (not made-to-order) product within 7 days without a fault, as the law allows: the sale is cancelled and the product comes back to you.",
       "No product that breaks Saudi law or someone else's intellectual property. No adverts for other stores or platforms in text or photos.",
+      "No phone number, email, account or link in text, photos, backgrounds or the logo. All contact with customers goes through INFA.",
       "Patent or registered-design mark: give us the number and certificate to check; the number is never shown."],
     buyerRulesH: "Warranty and returns", buyerRulesLink: "Read the returns policy",
     buyerRules: ["Ready-made product: you can return it within 7 days of receipt even without a fault, if unused and in its original packaging; return shipping is on you.",
@@ -44,7 +46,10 @@
     noProducts: "No products are linked to your account yet.", noRequests: "No requests yet.", noOrders: "No orders yet.",
     due: "Due to you", paid: "Paid to you", open: "Open orders", deliverBy: "Deliver by", qty: "Qty", payout: "Your payout", order: "Order",
     brandAr: "Brand name (Arabic)", brandEn: "Brand name (English)", bioAr: "About the brand (Arabic) — no adverts for other stores",
-    bioEn: "About the brand (English) — no adverts for other stores", logo: "Logo", noAds: "Please remove adverts for other stores or selling platforms (Amazon, Noon, another store…). Contact details are fine.", socialsT: "Your social accounts (shown on your brand page when INFA approves; no adverts for other stores or selling platforms)",
+    bioEn: "About the brand (English) — no adverts for other stores", logo: "Logo", noAds: "Please remove adverts for other stores or selling platforms (Amazon, Noon, another store…).",
+    noContact: "Please remove any phone number, email, account, link or website. Customers reach you only through INFA.",
+    contactWarnH: "Important",
+    contactWarn: "Do not add any phone number, email, account, link or website, and do not advertise another platform: not in the name, the description or the story, and not on product photos, backgrounds or your logo. All contact with customers goes through INFA, and INFA reviews everything you send before it is published.", socialsT: "Your social accounts (shown on your brand page when INFA approves; no adverts for other stores or selling platforms)",
     showSocials: "Show these accounts on the brand page",
     profileSent: "Sent. Your public profile changes appear after INFA approves them.",
     whichProduct: "Product", newProduct: "A new product", nameAr: "Product name (Arabic)", nameEn: "Product name (English)",
@@ -89,6 +94,7 @@
     unban: "Remove ban", bansEmpty: "No one is banned.", deleted: "Deleted.", socials: "Accounts",
     notReady: "The partner portal is being set up and will open soon."
   } : {
+    dockGuide: "دليل الشريك (PDF)", dockTerms: "الشروط", dockAfter: "ما بعد البيع", dockMoney: "فلوسي وحسابي", dockT: "مساعدة الشريك",
     partnerRulesH: "أهم اللي يخصك كشريك", partnerRulesLink: "اقرأ اتفاقية الشراكة كاملة",
     partnerRules: ["سعرك + رسوم المنصة (عادة 20 ر.س للقطعة، وتقبل التفاوض) = السعر اللي يدفعه العميل.",
       "إذا أنت تصنعه: ترسله للمعمل خلال مدة التصنيع، والمعمل يوصله للعميل. وما تشحن للعميل مباشرة.",
@@ -97,6 +103,7 @@
       "إذا أنت صنعت المنتج وثبت فيه عيب، تتحمل شحن الإرجاع اللي دفعه العميل، والبديل وشحنه أو ترجيع المبلغ كامل. وإذا المعمل صنعه عنك، يتحمله المعمل.",
       "العميل يقدر يرجّع المنتج الجاهز (مو المصنوع عند الطلب) خلال 7 أيام بدون عيب، مثل ما يسمح النظام: ينلغي البيع ويرجع لك المنتج.",
       "ممنوع أي منتج يخالف أنظمة الدولة أو عليه ملكية فكرية لغيرك، وممنوع الإعلان عن متاجر أو منصات ثانية في النص أو الصور.",
+      "ممنوع أي رقم جوال أو إيميل أو حساب أو رابط للتواصل، في النص أو الصور أو الخلفية أو الشعار. التواصل مع العملاء كله عن طريق المعمل.",
       "وسم براءة الاختراع أو التصميم المسجّل: ترسل لنا الرقم والشهادة للتحقق، والرقم ما ينعرض لأحد."],
     buyerRulesH: "الضمان والاسترجاع", buyerRulesLink: "اقرأ سياسة الاسترجاع",
     buyerRules: ["المنتج الجاهز: تقدر ترجعه خلال 7 أيام من استلامك حتى بدون عيب، إذا ما استخدمته وبتغليفه الأصلي، وشحن الإرجاع عليك.",
@@ -123,7 +130,10 @@
     noProducts: "ما فيه منتجات مربوطة بحسابك للحين.", noRequests: "ما فيه طلبات للحين.", noOrders: "ما فيه طلبات شراء للحين.",
     due: "مستحقاتك", paid: "المحوّل لك", open: "طلبات مفتوحة", deliverBy: "التسليم قبل", qty: "الكمية", payout: "مستحقك", order: "طلب",
     brandAr: "اسم العلامة (عربي)", brandEn: "اسم العلامة (إنجليزي)", bioAr: "نبذة عن العلامة (عربي) — بدون إعلان لمتاجر ثانية",
-    bioEn: "نبذة عن العلامة (إنجليزي) — بدون إعلان لمتاجر ثانية", logo: "الشعار", noAds: "شيل الإعلان عن متاجر أو منصات بيع ثانية (أمازون، نون، متجر ثاني…). أرقام وحسابات التواصل مسموحة.", socialsT: "حساباتك في التواصل الاجتماعي (تظهر في صفحة متجرك إذا وافق المعمل، وممنوع الإعلان عن متاجر أو منصات بيع ثانية)",
+    bioEn: "نبذة عن العلامة (إنجليزي) — بدون إعلان لمتاجر ثانية", logo: "الشعار", noAds: "شيل الإعلان عن متاجر أو منصات بيع ثانية (أمازون، نون، متجر ثاني…).",
+    noContact: "شيل أي رقم جوال أو إيميل أو حساب أو رابط أو موقع. العملاء يتواصلون معك عن طريق المعمل فقط.",
+    contactWarnH: "تنبيه مهم",
+    contactWarn: "ممنوع تكتب أو تحط أي رقم تواصل أو إيميل أو حساب أو رابط أو موقع، أو تعلن عن أي منصة ثانية: لا في اسم المنتج ولا وصفه ولا قصته، ولا في صور المنتج أو الخلفية أو الشعار. كل التواصل مع العملاء يمر عن طريق المعمل، وكل شي ترسله يراجعه المعمل قبل ما ينشر.", socialsT: "حساباتك في التواصل الاجتماعي (تظهر في صفحة متجرك إذا وافق المعمل، وممنوع الإعلان عن متاجر أو منصات بيع ثانية)",
     showSocials: "اعرض حساباته في صفحة متجره",
     profileSent: "انرسل. تعديلات ملفك العام تظهر بعد موافقة فريق INFA.",
     whichProduct: "المنتج", newProduct: "منتج جديد", nameAr: "اسم المنتج (عربي)", nameEn: "اسم المنتج (إنجليزي)",
@@ -284,7 +294,7 @@
     brand_en: ["o", "Raml Studio", "يُستخدم الاسم العربي.", "من 3 إلى 25 حرف (الحد الأقصى 40).", ""],
     bio: ["o", "مين أنت ووش تصنع وليش", "صفحة علامتك تطلع بدون وصف، وما يأثر على النشر.", "الأفضل من 100 إلى 250 حرف (المسموح من 50 إلى 400).", "تعريف قصير يعطي الثقة. جملتين عن شغلك وأسلوبك تفرق مع العميل، بدون إعلان لمتجر أو منصة بيع ثانية."],
     logo: ["o", "صورة مربعة PNG بخلفية شفافة", "يظهر أول حرف من اسمك بدل الشعار.", "مربعة، أقل من 2 ميجا، وواضحة وهي صغيرة.", "يظهر صغير على صور منتجاتك وكبير في صفحة علامتك."],
-    socials: ["o", "@yourname", "ما يصير شي.", "اسم الحساب فقط.", "تظهر في صفحة متجرك بعد موافقة المعمل. حسابات التواصل مسموحة، والممنوع رابط أو إعلان لمتجر أو منصة بيع ثانية."],
+    socials: ["o", "@yourname", "ما يصير شي.", "اسم الحساب فقط.", "ما تظهر للعملاء إلا إذا قرر المعمل عرضها في صفحة متجرك (للفنانين والمشاهير اللي عندهم منتج خاص فيهم). وممنوع تكتبها في أي مكان ثاني."],
     avatar: ["o", "صورة واضحة لك أو لشعارك", "يظهر أول حرف من اسمك بدل الصورة.", "صورة مربعة أقل من 2 ميجا.", "إذا ما عندك شعار معتمد، تُستخدم هالصورة كشعار على منتجاتك."],
     newEmail: ["r", "name@gmail.com", "", "إيميل صحيح.", "يوصلك عليه رابط تأكيد قبل ما يتغير."]
   };
@@ -746,8 +756,11 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function h(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function msg(el, text, bad) { el.textContent = text; el.className = "acc-note" + (bad ? " is-bad" : " is-ok"); el.hidden = false; }
-  // adverts for other selling platforms or stores are not allowed in partner text (contact details are fine)
+  // partner text: no adverts for other selling platforms or stores, and no contact details (all contact goes through INFA)
   var AD = /(amazon|amzn|noon\.com|salla\.(sa|com)|zid\.(sa|store)|etsy|shein|aliexpress|temu|ebay|haraj|opensooq|shopify|trendyol|namshi|\.store\b|\.shop\b|أمازون|امازون|علي ?اكسبريس|إيباي|ايباي|حراج|السوق المفتوح|شي ?ان|تيمو|نمشي|ترينديول|متجري|متجرنا|اطلبه من|اطلبها من|اطلبوه من|متوفر في متجر|موجود في متجر|بسعر أقل في|ارخص في)/i;
+  var CONTACT = /((\+|00)?9665[0-9٠-٩]{8}|0?5[0-9٠-٩][\s-]?[0-9٠-٩]{3}[\s-]?[0-9٠-٩]{4}|[0-9٠-٩]{8,}|[\w.+-]+@[\w-]+\.[a-z]{2,}|https?:\/\/|www\.|\b[\w-]+\.(com|net|org|sa|io|me|ly|link)\b|(^|\s)@[A-Za-z0-9_.]{3,}|wa\.me|whats ?app|واتس|وتساب|سناب|snapchat|انستا|إنستا|instagram|تيك ?توك|tiktok|تلقرام|تيليجرام|telegram|تويتر|twitter|كلمني|راسلني|تواصل معي|تواصلوا معي)/i;
+  function hasContact(form) { return [].some.call(form.querySelectorAll("input:not([type=file]):not([type=hidden]):not([type=url]),textarea"), function (x) { return !/^(s_|handle$|slug$|ip_no$|phone$|email$)/.test(x.name) && CONTACT.test(x.value); }); }
+  function contactWarn() { return '<div class="acc-warn" role="note"><b>' + T.contactWarnH + "</b> " + T.contactWarn + "</div>"; }
   function hasAd(form) { return [].some.call(form.querySelectorAll("input:not([type=file]):not([type=hidden]),textarea"), function (x) { return x.type !== "url" && AD.test(x.value); }); }
   function lines(s) { return String(s || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function fail(e) {
@@ -966,6 +979,17 @@
   }
 
   // the points that matter to this kind of account, folded, with a link to the full text
+  // small fixed buttons on the side of a partner's account: the step-by-step guide, terms, after-sales, money
+  function dock(onMoney) {
+    var L = EN ? "/en" : "", ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>"; };
+    var el = h('<nav class="acc-dock" aria-label="' + T.dockT + '">' +
+      '<a href="/guides/infa-partner-guide.pdf" download="INFA-partner-guide.pdf" target="_blank" rel="noopener">' + ic('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>') + "<span>" + T.dockGuide + "</span></a>" +
+      '<a href="' + L + '/policies/partners/" target="_blank" rel="noopener">' + ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>') + "<span>" + T.dockTerms + "</span></a>" +
+      '<a href="' + L + '/policies/returns/" target="_blank" rel="noopener">' + ic('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>') + "<span>" + T.dockAfter + "</span></a>" +
+      '<button type="button">' + ic('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>') + "<span>" + T.dockMoney + "</span></button></nav>");
+    el.querySelector("button").onclick = onMoney;
+    return el;
+  }
   function rulesBox(items, title, href, linkText) {
     return h('<details class="acc-card acc-rules"><summary><b>' + title + "</b></summary><ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
       '</ul><a class="acc-link" target="_blank" rel="noopener" href="' + href + '">' + linkText + "</a></details>");
@@ -987,6 +1011,7 @@
     var fb = searchBox(T.findOwn);
     root.appendChild(rulesBox(T.partnerRules, T.partnerRulesH, (EN ? "/en" : "") + "/policies/partners/", T.partnerRulesLink));
     root.appendChild(bar); root.appendChild(fb.el); root.appendChild(body);
+    root.appendChild(dock(function () { var b = bar.querySelector('[data-k="orders"]'); if (b) { b.click(); bar.scrollIntoView({ behavior: "smooth", block: "start" }); } }));
     fb.input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { q = fb.input.value.trim(); if (["products", "orders", "requests"].indexOf(cur) < 0) cur = "products"; show(cur); }, 200); });
     var data = null;
     function pname(slug) { var p = data.products.find(function (x) { return x.slug === slug; }); return p ? [p.name_ar, p.name_en, slug].join(" ") : slug; }
@@ -1222,7 +1247,7 @@
       '<div class="acc-2">' + field(T.ipT, select("ip", [["", T.ipNone], ["patent", T.ipPatent], ["design", T.ipDesign]], ""), "ip") +
       field(T.ipNo, input("ip_no", "", ' dir="ltr" maxlength="40"')) + "</div>" +
       field(T.files, dropzone("files", "", true, T.addFiles), "files") +
-      '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
+      contactWarn() + '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
     var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el); wireDrops(f); f.querySelector(".acc-lead-slot").replaceWith(leadPicker({ lead_max: 3, lead_min: 1, lead_unit: "day" })); splitLine(f, function () { return f.price.value; });
     var autoPrice = true, FEE = 20;
@@ -1237,6 +1262,7 @@
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
       if (!f.terms.checked) return msg(n, T.termsNeed, true);
       if (hasAd(f)) return msg(n, T.noAds, true);
+      if (hasContact(f)) return msg(n, T.noContact, true);
       var isNew = !f.slug.value;
       if (isNew && (!f.name_ar.value.trim() || !f.images.files.length)) return msg(n, T.needOne, true);
       btn.disabled = true; msg(n, T.loading);
@@ -1277,7 +1303,7 @@
       '<div class="acc-2">' + field(T.bioAr, area("bio_ar", "", ' maxlength="400" rows="3"'), "bio") + field(T.bioEn, area("bio_en", "", ' dir="ltr" maxlength="400" rows="3"'), "bio_en") + "</div>" +
       field(T.handle, input("handle", "", ' dir="ltr" maxlength="30" placeholder="@"'), "handle") +
       field(T.logo, dropzone("logo", "image/png,image/jpeg,image/webp,image/svg+xml", false, T.addLogo), "logo") +
-      '<fieldset class="acc-fieldset"><legend>' + T.socialsT + "</legend>" + hint("socials") + '<div class="acc-2">' +
+      contactWarn() + '<fieldset class="acc-fieldset"><legend>' + T.socialsT + "</legend>" + hint("socials") + '<div class="acc-2">' +
       SOCIALS.map(function (s) { return field(s[1], input("s_" + s[0], so[s[0]], ' dir="ltr"')); }).join("") + "</div></fieldset>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
     wireDrops(f);
@@ -1285,6 +1311,7 @@
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
       if (hasAd(f)) return msg(n, T.noAds, true);
+      if (hasContact(f)) return msg(n, T.noContact, true);
       btn.disabled = true; msg(n, T.loading);
       var socials = {}; SOCIALS.forEach(function (s) { var v = f["s_" + s[0]].value.trim(); if (v) socials[s[0]] = v; });
       var payload = { socials: socials };

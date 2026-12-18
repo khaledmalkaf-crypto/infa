@@ -29,7 +29,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="معمل الابتكار">
+<meta name="apple-mobile-web-app-title" content="Innovation Lab">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -380,10 +380,12 @@ html[lang=en] .ph h1,html[lang=en] .lh h1{letter-spacing:-.01em}
   </div>
   <button class="site-head__menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   <nav>
-    <a href="/en/innovation/">Innovation</a>
-    <a href="/en/academy/">Courses</a>
     <a href="/en/store/">Store</a>
-    <a class="site-head__inv" href="/en/investors/">Investors</a>
+    <a href="/en/innovation/">Innovate</a>
+    <a href="/en/investors/">Investors</a>
+    <a href="/en/factories/">For factories</a>
+    <a href="/en/partners/">Sell your products</a>
+    <a href="/en/academy/">Courses</a>
     <a class="site-head__cta" href="/en/#infa-book">Book a meeting</a>
   </nav>
 </div></header>
@@ -402,17 +404,17 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 <section class="infa-sec" style="padding-top:0"><div class="infa-wrap">
   <div class="st-tools">
     <label class="st-searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
-      <input class="st-search" type="search" id="st-q" placeholder="ابحث عن منتج أو متجر أو @حساب…" aria-label="Search the store"></label>
+      <input class="st-search" type="search" id="st-q" placeholder="Search for a product, a store or an @account…" aria-label="Search the store"></label>
     <div class="st-filters" role="group" aria-label="Filter products"><button type="button" aria-pressed="true" data-filter="all">Everyone</button><button type="button" aria-pressed="false" data-filter="inventors">Inventors' innovations</button><button type="button" aria-pressed="false" data-filter="artists">Rare art pieces by artists</button><button type="button" aria-pressed="false" data-filter="creators">Celebrity & creator editions</button><button type="button" aria-pressed="false" data-filter="digital">Software, apps & games for sale</button></div>
   </div>
-  <div class="st-more"><select id="st-sort" aria-label="الترتيب">
-      <option value="default">الترتيب: المقترح</option><option value="new">Newest</option>
-      <option value="views">Most viewed</option><option value="sold">Best-selling</option></select><select id="st-brand" aria-label="Store"><option value="">كل المتاجر</option><option value="p-f38ad433">NABI lab</option></select>
+  <div class="st-more"><select id="st-sort" aria-label="Sort">
+      <option value="default">Sort: suggested</option><option value="new">Newest</option>
+      <option value="views">Most viewed</option><option value="sold">Best-selling</option></select><select id="st-brand" aria-label="Store"><option value="">All stores</option><option value="p-f38ad433">NABI lab</option></select>
     <select id="st-status" aria-label="Availability"><option value="">Any availability</option><option value="stock">In stock</option><option value="made">Made to order</option><option value="ip">★ IP-protected</option></select>
     <select id="st-price" aria-label="Price"><option value="">All prices</option><option value="0-100">Under 100 SAR</option><option value="100-300">100 to 300 SAR</option><option value="300-1000">300 to 1000 SAR</option><option value="1000-">Over 1000 SAR</option></select>
     <button type="button" id="st-clear" hidden>Clear search</button><span class="st-count" id="st-count" aria-live="polite"></span></div>
   <p class="st-none" id="st-none" hidden>No products match your search. Try another word or clear the filters.</p>
-  <div class="st-brands"><h2>تسوّق حسب المتجر</h2><div class="st-brands__row"><a href="/en/store/maker/p-f38ad433/"><img src="/images/makers/p-f38ad433-mxf3a5fh.jpeg" alt="" loading="lazy"><span>NABI lab</span></a></div></div>
+  <div class="st-brands"><h2>Shop by store</h2><div class="st-brands__row"><a href="/en/store/maker/p-f38ad433/"><img src="/images/makers/p-f38ad433-mxf3a5fh.jpeg" alt="" loading="lazy"><span>NABI lab</span></a></div></div>
   <div class="st-grid">
 <a class="st-card" href="/en/store/wooden-desk-organizer/" data-col="artists" data-slug="wooden-desk-organizer" data-added="2026-12-08" data-price="270" data-status="made" data-ip="" data-maker="p-f38ad433" data-search="صينية (تلال) الخشبية منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل خشب، طبيعة، زينة، منظم، طاولة، مدخل، صاله، مكتب، فخم، تزيين، منتجات فنية نادرة لفنانين NABI lab" data-reveal>
   <div class="st-card__img"><img src="/images/store/wooden-desk-organizer-mxe799c7-1.jpeg" alt="صينية (تلال) الخشبية" loading="lazy"><img class="st-card__alt" src="/images/store/wooden-desk-organizer-mxe799px-2.jpeg" alt="" loading="lazy"><span class="st-badge is-made">Made to order</span><span class="st-wm" aria-hidden="true"><img src="/images/makers/p-f38ad433-mxf3a5fh.jpeg" alt=""><bdi dir="auto">NABI lab</bdi></span></div>
@@ -421,7 +423,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <span class="st-card__name">صينية (تلال) الخشبية</span>
     <span class="st-card__rate" hidden></span>
     <span class="st-price">270 <small>SAR</small></span>
-    <span class="st-card__ship">يُصنع خلال من 2 إلى 4 أيام</span>
+    <span class="st-card__ship">Made in 2 to 4 days</span>
   </div>
 </a>
 <div class="st-empty" data-empty="inventors" hidden><b>Inventors' innovations</b>Products we designed and built with their inventors; every product has a story and an inventor. The first pieces are on the way.</div><div class="st-empty" data-empty="artists" hidden><b>Rare art pieces by artists</b>Rare art pieces created by artists, shown under their names and signatures and carefully made. The first pieces are on the way.</div><div class="st-empty" data-empty="creators" hidden><b>Celebrity & creator editions</b>Exclusive products designed by celebrities and creators, sold under their names and brands. The first pieces are on the way.</div><div class="st-empty" data-empty="digital" hidden><b>Software, apps & games for sale</b>Software, apps and games built by inventors and developers, delivered electronically. The first ones are on the way.</div>
@@ -599,7 +601,7 @@ html.is-app .app-get{display:none!important}
       <button type="button" data-ai="min" title="تصغير" aria-label="تصغير">–</button>
       <button type="button" data-ai="close" title="Close" aria-label="Close">×</button></header>
     <div class="infa-ai__log" aria-live="polite"></div>
-    <form class="infa-ai__form"><textarea rows="1" maxlength="800" placeholder="اكتب سؤالك هنا…" aria-label="رسالتك"></textarea><button type="submit" aria-label="إرسال">➤</button></form>
+    <form class="infa-ai__form"><textarea rows="1" maxlength="800" placeholder="اكتب سؤالك هنا…" aria-label="رسالتك"></textarea><button type="submit" aria-label="Send">➤</button></form>
     <p class="infa-ai__foot">قد يخطئ المساعد أحياناً؛ للطلب والتأكيد تواصل معنا على الواتساب.</p>
   </section>
 </div>
@@ -608,7 +610,7 @@ html.is-app .app-get{display:none!important}
   var EN=document.documentElement.lang==='en';
   var L=EN?{hi:'Hi{n}! I’m the INFA Lab assistant. What are you looking for today?',chips:['Find a product','Develop my idea','I’m a partner','Orders & delivery'],
             err:'Sorry, I couldn’t answer just now. Try again, or message us on WhatsApp 0595833167.',busy:'You’ve sent a lot of messages; please try again a bit later or message us on WhatsApp.',ph:'Type your question…',more:'Conversation continues',typing:'Typing…'}
-         :{hi:'هلا{n}! أنا مساعد المعمل. وش تدوّر عليه اليوم؟',chips:['أبحث عن منتج','أبغى أطوّر فكرتي','أنا شريك وأحتاج مساعدة','الطلب والتوصيل'],
+         :{hi:'هلا{n}! أنا مساعد المعمل. وش تدوّر عليه اليوم؟',chips:['I\'m looking for a product','I want to develop my idea','I\'m a partner and need help','الطلب والتوصيل'],
             err:'المعذرة، ما قدرت أرد الحين. جرّب مرة ثانية أو كلمنا على الواتساب 0595833167.',busy:'وصلت للحد المسموح من الرسائل، جرّب بعد شوي أو كلمنا على الواتساب.',ph:'اكتب سؤالك هنا…',more:'المحادثة مستمرة',typing:'يكتب…'};
   if(EN){ root.dir='ltr'; root.querySelector('.infa-ai__fab .t').textContent='INFA assistant'; root.querySelector('.infa-ai__head b').textContent='INFA Lab assistant';
     root.querySelector('.infa-ai__head small').textContent='Finds products and helps with your order'; root.querySelector('textarea').placeholder=L.ph;
@@ -688,7 +690,7 @@ html.is-app .app-get{display:none!important}
       if(/^(هلا|اهلا|مرحبا|السلام|سلام|مساء|صباح|hi|hello|hey)/.test(nt)&&q.length<=3) return (EN?'Hi! How can I help? Ask me about a product, an order or the partner portal.':'هلا والله '+name+'كيف أقدر أساعدك؟ اسألني عن منتج، أو الطلب والتوصيل، أو بوابة الشركاء.');
       if(/(شكرا|يعطيك العافيه|مشكور|تسلم|thanks|thank you)/.test(nt)) return EN?'You’re welcome! Anything else?':'العفو، حاضرين! تبي شي ثاني؟';
       // «مين انتم» is made only of small words the matcher skips, so it is caught here
-      if(/(^|\s)(مين|من) (انتم|انتو|نتم|حنا|نحن)(\s|$)|عرفني عليكم|who are you/.test(nt)){ var ab=(d.intents||[]).filter(function(it){ return it.g[0]==='من نحن'; })[0]; if(ab) return ab.a; }
+      if(/(^|\s)(مين|من) (انتم|انتو|نتم|حنا|نحن)(\s|$)|عرفني عليكم|who are you/.test(nt)){ var ab=(d.intents||[]).filter(function(it){ return it.g[0]==='About us'; })[0]; if(ab) return ab.a; }
       var M=topics(q,d,false); if(!Object.keys(M).length) M=topics(q,d,true); var keys=Object.keys(M);
       // shopping topics add their words, so «هدية للمكتب» finds desk products
       var qx=q.slice(); ['هديه','مكتب','مدخل','خشب'].forEach(function(k){ if(M[k]) (d.groups[k]||[]).concat([k]).forEach(function(v){ words(v).forEach(function(x){ if(qx.indexOf(x)<0) qx.push(x); }); }); });
@@ -1010,9 +1012,9 @@ if (document.readyState === 'loading') {
   var L=EN?{n:function(k){return k+(k===1?' review':' reviews');},more:'Show more',ok:'Thank you! Your review will show once we check it.',soon:'You already reviewed this product today.',
             busy:'Lots of reviews right now, please try again later.',need:'Pick a rating and write your name.',err:'It could not be sent, please try again.',loc:'en-GB',zoom:'Enlarge photo',big:'The photo is too large.',hasPh:'with photo',
             two:'Two photos at most.',fmt:'Only phone camera photos or screenshots (JPG, PNG or HEIC).',read:'We could not open this photo. Take it again as JPG and try.',ad:'Please remove adverts for other stores or selling platforms.',own:'You cannot review your own product.',done:'You already reviewed this product.',login:'Please sign in again.'}
-         :{n:function(k){return k===1?'رأي واحد':k===2?'رأيين':k+(k<11?' آراء':' رأي');},more:'Show more',ok:'شكراً لك! رأيك يظهر بعد ما نراجعه.',soon:'سبق وقيّمت هالمنتج اليوم.',
-            busy:'فيه ضغط حالياً، جرّب بعد شوي.',need:'اختر التقييم واكتب اسمك.',err:'ما انرسل، جرّب مرة ثانية.',loc:'ar-SA-u-ca-gregory',zoom:'كبّر الصورة',big:'الصورة كبيرة مرة.',hasPh:'مع صورة',
-            two:'صورتين بس كحد أقصى.',fmt:'نقبل صور كاميرا الجوال أو لقطة الشاشة فقط (JPG أو PNG أو HEIC).',read:'ما قدرنا نفتح هالصورة. صوّرها بصيغة JPG وجرّب مرة ثانية.',ad:'شيل الإعلان عن متاجر أو منصات بيع ثانية.',own:'ما تقدر تقيّم منتجك.',done:'سبق وقيّمت هالمنتج.',login:'سجّل دخول مرة ثانية.'};
+         :{n:function(k){return k===1?'1 review':k===2?'2 reviews':k+(k<11?'reviews':'review');},more:'Show more',ok:'Thank you! Your review appears after we check it.',soon:'You already reviewed this product today.',
+            busy:'فيه ضغط حالياً، جرّب بعد شوي.',need:'Choose a rating and write your name.',err:'ما انرسل، جرّب مرة ثانية.',loc:'ar-SA-u-ca-gregory',zoom:'كبّر الصورة',big:'The image is too large.',hasPh:'with a photo',
+            two:'Two photos at most.',fmt:'We accept phone-camera photos or screenshots only (JPG, PNG or HEIC).',read:'We couldn\'t open this photo. Take it as JPG and try again.',ad:'Please remove adverts for other stores or selling platforms.',own:'You can\'t review your own product.',done:'You already reviewed this product.',login:'Please sign in again.'};
   var list=box.querySelector('.st-rv__list'), avgBox=box.querySelector('.st-rv__avg'), empty=box.querySelector('.st-rv__empty'), more=box.querySelector('.st-rv__more');
   var lb=box.querySelector('.st-lb'), lbImg=lb.querySelector('img');
   function stars(n){ return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n); }

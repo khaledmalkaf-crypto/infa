@@ -29,7 +29,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="معمل الابتكار">
+<meta name="apple-mobile-web-app-title" content="Innovation Lab">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -311,10 +311,12 @@ html[lang=en] .ph h1,html[lang=en] .lh h1{letter-spacing:-.01em}
   </div>
   <button class="site-head__menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   <nav>
-    <a href="/en/innovation/">Innovation</a>
-    <a href="/en/academy/">Courses</a>
     <a href="/en/store/">Store</a>
-    <a class="site-head__inv" href="/en/investors/">Investors</a>
+    <a href="/en/innovation/">Innovate</a>
+    <a href="/en/investors/">Investors</a>
+    <a href="/en/factories/">For factories</a>
+    <a href="/en/partners/">Sell your products</a>
+    <a href="/en/academy/">Courses</a>
     <a class="site-head__cta" href="/en/#infa-book">Book a meeting</a>
   </nav>
 </div></header>
@@ -325,97 +327,134 @@ b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setA
 <script>(function(){var m=document.querySelector('.site-head__mode');if(m)m.addEventListener('click',function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('infa-theme',n);}catch(e){}});
 var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,en=p.indexOf('/en/')===0||p==='/en';l.setAttribute('href',(en?(p.slice(3)||'/'):'/en'+p)+location.hash);}})();</script>
 <main><div class="infa"><style>
-/* home hero from INFA-hero.zip: a window into the lab as the robots wake.
-   Intro clip plays once, then the robots loop; navy grade, soft focus, grain, faint digit grid. */
-.lh{--ink:#060d22;position:relative;aspect-ratio:1376/768;min-height:440px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--ink);color:#fff}
-.lh__media{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.lh__media video{pointer-events:none;-webkit-touch-callout:none}
-.lh__media video::-webkit-media-controls,.lh__media video::-webkit-media-controls-enclosure,.lh__media video::-webkit-media-controls-overlay-play-button,.lh__media video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-.lh__media video,.lh__media .lh__img,.lh__media .lh__cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .2s;filter:saturate(.6) contrast(1.12) brightness(.76) blur(.6px)}
-.lh__media .lh__cv{display:none;pointer-events:none}
-/* the clips are painted onto a canvas; the videos stay tiny and invisible, so no browser adds its own video toolbar */
-.lh__media.is-cv .lh__cv{display:block}
-.lh__media.is-cv video{inset:auto;top:0;left:0;width:2px;height:2px;opacity:.01;filter:none}
-.lh__media .lh__img{pointer-events:none;-webkit-user-drag:none}
-.lh__tint{position:absolute;inset:0;background:linear-gradient(160deg,#2457c4 0%,#0f3180 45%,#071a48 100%);mix-blend-mode:color;opacity:.6;pointer-events:none}
-.lh__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,46,.35),rgba(6,16,46,.1) 40%,rgba(4,10,30,.35));mix-blend-mode:multiply;pointer-events:none}
-.lh__chars{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.88;pointer-events:none;
- -webkit-mask-image:radial-gradient(ellipse 38% 52% at 50% 48%,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%);mask-image:radial-gradient(ellipse 38% 52% at 50% 48%,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%)}
-.lh__grain{position:absolute;inset:-50%;opacity:.13;mix-blend-mode:overlay;pointer-events:none;animation:lhGr 1s steps(4) infinite;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@keyframes lhGr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-.lh__media::after{content:"";position:absolute;inset:0;
- background:radial-gradient(ellipse 62% 78% at 52% 46%,rgba(4,10,30,0) 35%,rgba(4,10,30,.72) 100%),
-  linear-gradient(to right,rgba(4,10,30,.85) 0%,rgba(4,10,30,.45) 22%,rgba(4,10,30,0) 36%),
-  linear-gradient(to top,var(--ink) 0%,rgba(4,10,30,0) 20%)}
-.lh__copy{padding:0 0 0 max(3vw,20px);width:min(360px,24vw);box-sizing:content-box}
-.lh h1{font-size:clamp(28px,2.6vw,42px);line-height:1.15;margin:0 0 16px;font-weight:700;text-wrap:balance;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.lh h1 em{font-style:normal;color:#9fb8e8;font-weight:400}
-.lh__copy p{margin:0 0 28px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.lh__btns{display:flex;gap:12px;flex-wrap:wrap}
-.lh__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
-.lh__btn:active{transform:scale(.96)}
-.lh__btn--p{background:#fff;color:#06102a}.lh__btn--p:hover{background:#dfe8ff}
-.lh__btn--s{border:1.5px solid rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}.lh__btn--s:hover{background:rgba(255,255,255,.16)}
-@media(max-width:1200px){
- .lh{display:block;height:auto;min-height:0;aspect-ratio:auto}
- .lh__media{position:relative;inset:auto;aspect-ratio:1376/768;z-index:0}
- .lh__media::after{background:radial-gradient(ellipse 70% 80% at 50% 45%,rgba(4,10,30,0) 40%,rgba(4,10,30,.5) 100%),linear-gradient(to top,var(--ink) 0%,rgba(4,10,30,0) 24%)}
- .lh__copy{padding:8px 20px 44px;width:auto;max-width:640px}
+/* ---------- one calm theme for every page (v2) ---------- */
+.ph__grain,.ph__chars,.ph__fx,.ph__pfx,.lh__grain,.lh__chars,.ph__hint,.ph__gyro{display:none!important}
+.ph{min-height:0!important;background:var(--paper)!important;color:var(--ink)!important}
+.ph__bg,.ph__tint,.ph__shade,.ph__three{display:none!important}
+.ph__in{padding-block:clamp(48px,7vw,88px) clamp(28px,4vw,44px)!important}
+.ph h1{font-size:clamp(32px,4.4vw,54px)!important;color:var(--ink)!important;font-weight:700!important;letter-spacing:0!important}
+.ph h1 em{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--amber)!important}
+.ph p.ph__lead{color:var(--mute)!important}
+.ph .infa-eyebrow,.ph__crumb,.ph__crumb a{color:var(--mute)!important}
+.ph .infa-btn--ghost{color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important}
+.ph h1 em{-webkit-text-fill-color:var(--amber)!important}
+.ph .infa-btn--amber{background:var(--amber)!important;color:#fff!important}
+[data-reveal]{transition-duration:.5s!important}
+/* ---------- gallery (home first screen) ---------- */
+.gx{position:relative;min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:34px 0 64px;background:var(--paper);color:var(--ink)}
+.gx__in{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:clamp(24px,3.5vw,56px);align-items:center}
+.gx__eye{font-size:13px;font-weight:600;color:var(--amber);letter-spacing:.3px}
+.gx h1{font-size:clamp(30px,3vw,44px);line-height:1.2;margin:10px 0 14px;font-weight:700;color:var(--ink)}
+.gx h1 em{font-style:normal;color:var(--amber)}
+.gx__copy>p{color:var(--mute);font-size:16.5px;line-height:1.9;margin:0 0 16px;max-width:520px}
+.gx__ways{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:6px}
+.gx__ways li{font-size:15px;color:var(--mute);padding-inline-start:18px;position:relative}
+.gx__ways li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--amber);opacity:.7}
+.gx__ways b{color:var(--ink);font-weight:600}
+.gx__lens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gx__lens button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.gx__lens button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gx__all{font-size:14.5px;font-weight:600;color:var(--amber);text-decoration:none}
+.gx__stage{margin:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px}
+.gx__frame{position:relative;aspect-ratio:1/1;max-height:66vh;border-radius:20px;overflow:hidden;background:var(--paper)}
+.gx__img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s ease,transform 1.2s ease}
+.gx__img.is-out{opacity:0;transform:scale(1.02)}
+.gx__ip{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.94);color:#7a5a00;border-radius:999px;padding:5px 12px;font-size:12.5px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.gx__ip b{font-weight:600}.gx__ip[hidden]{display:none}
+.gx__cap{display:flex;flex-direction:column;gap:6px;padding:6px 4px 8px;min-width:0}
+.gx__brand{font-size:13px;color:var(--mute)}
+.gx__name{font-size:clamp(20px,1.8vw,26px);line-height:1.35;font-weight:700;color:var(--ink)}
+.gx__tag{font-size:14.5px;line-height:1.8;color:var(--mute)}
+.gx__meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.gx__price{font-size:22px;font-weight:700;color:var(--ink)}.gx__price small{font-size:13px;font-weight:500;color:var(--mute)}
+.gx__st{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
+.gx__acts{display:flex;flex-direction:column;gap:8px}
+.gx__btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;transition:background .2s}
+.gx__btn:hover{background:var(--paper)}.gx__btn[hidden]{display:none}
+.gx__btn--p{background:var(--amber);border-color:var(--amber);color:#fff}.gx__btn--p:hover{background:var(--amber);filter:brightness(1.08)}
+.gx__reel{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.gx__pick{position:relative;flex:0 0 auto;width:104px;height:104px;border-radius:18px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--card);cursor:pointer;scroll-snap-align:start;opacity:.62;transition:opacity .25s,border-color .25s,transform .25s}
+.gx__pick img{width:100%;height:100%;object-fit:cover;display:block}
+.gx__pick i{position:absolute;top:5px;inset-inline-start:5px;font-style:normal;font-size:11px;background:#fff;color:#b8860b;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.gx__pick:hover{opacity:.9}.gx__pick.is-on{opacity:1;border-color:var(--amber);transform:translateY(-3px)}
+.gx__pick[hidden]{display:none}
+.gx__down{position:absolute;bottom:18px;inset-inline-start:50%;transform:translateX(50%);font-size:13.5px;color:var(--mute);text-decoration:none}
+.gx__down i{font-style:normal;display:inline-block;margin-inline-start:4px}
+@media(max-width:900px){
+ .gx{min-height:0;padding:22px 0 56px}
+ .gx__in{grid-template-columns:1fr}
+ .gx__stage{grid-template-columns:1fr;border-radius:22px;padding:12px}
+ .gx__frame{aspect-ratio:1/1}
+ .gx__acts{flex-direction:row;flex-wrap:wrap}.gx__btn{flex:1 1 140px}
+ .gx__pick{width:72px;height:72px;border-radius:14px}
 }
-</style>
-<section class="lh">
-  <div class="lh__media">
-    <video class="lh__loop" muted loop playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false"></video>
-    <video class="lh__intro" autoplay muted playsinline preload="auto" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" oncontextmenu="return false" poster="/images/infa/infa-intro-poster.jpg"></video>
-    <canvas class="lh__cv" aria-hidden="true"></canvas>
-    <div class="lh__shade"></div><div class="lh__tint"></div>
-    <canvas class="lh__chars js-digits" aria-hidden="true"></canvas>
-    <div class="lh__grain"></div>
-  </div>
-  <div class="lh__copy">
-    <h1>We turn <em>your idea</em> into a real product</h1>
-    <p>A team of programmers, engineers and designers, with field experts on our own team. From the first sketch on paper until you hold your product in your hand.</p>
-    <div class="lh__btns">
-      <a class="lh__btn lh__btn--p" href="#infa-windows">Explore our sections</a>
-      <a class="lh__btn lh__btn--s" href="#infa-book">Book a meeting</a>
+/* ---------- doors ---------- */
+.plan{background:var(--paper)}
+.plan__head{text-align:center;margin-bottom:28px}
+.plan__head h2{font-size:clamp(26px,3vw,38px);margin:0 0 6px;color:var(--ink);font-weight:700}
+.plan__head p{margin:0;color:var(--mute)}
+.plan__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dr{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .25s,transform .25s}
+.dr:hover{border-color:var(--amber);transform:translateY(-2px)}
+.dr svg{width:30px;height:30px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.dr b{font-size:17px;font-weight:700;line-height:1.5;padding-inline-end:18px}.dr span{font-size:14.5px;line-height:1.8;color:var(--mute)}
+.dr i{position:absolute;top:22px;inset-inline-end:22px;font-style:normal;color:var(--mute);transition:transform .25s}
+.dr:hover i{transform:translateX(-4px);color:var(--amber)}
+@media(max-width:900px){.plan__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plan__grid{grid-template-columns:1fr}.dr{padding:18px}}
+.about{padding-top:0}.about__in{max-width:820px;text-align:center}.about__in p{color:var(--mute);font-size:16px;line-height:2;margin:0}.about__in b{color:var(--ink)}
+/* ---------- simple pages (factories, partners) ---------- */
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:8px 0 10px}
+.sp-card{padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.sp-card b{display:block;font-size:17px;margin-bottom:4px;color:var(--ink)}.sp-card p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.85}
+.sp-steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.sp-steps li{counter-increment:s;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:14.5px;line-height:1.75;color:var(--ink)}
+.sp-steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--amber-soft);color:var(--amber);font-weight:700;margin-bottom:8px}
+.sp-warn{border-radius:18px;padding:16px 18px;background:#fff6e0;border:1px solid #f0d58c;color:#5a4300;font-size:15px;line-height:1.9;margin:14px 0}
+[data-theme=dark] .sp-warn{background:#2a2310;border-color:#5c4a14;color:#f3dc9b}
+.sp-warn b{display:block;margin-bottom:2px}
+.sp-h{font-size:clamp(22px,2.4vw,30px);margin:34px 0 10px;color:var(--ink)}
+.sp-money{width:100%;max-width:520px;border-collapse:collapse;margin:8px 0;font-size:15px}
+.sp-money td{padding:9px 12px;border-bottom:1px solid var(--line)}.sp-money td:last-child{text-align:left;font-weight:700}
+.sp-cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+</style><section class="gx" id="store-gallery">
+  <div class="infa-wrap gx__in">
+    <div class="gx__copy">
+      <span class="gx__eye">Innovation store</span>
+      <h1>Real innovations,<br>made by <em>Saudi</em></h1>
+      <p>New and rare products, made, assembled and programmed by hand in our lab and by our partners; some are protected by a documented patent.</p>
+      <ul class="gx__ways">
+        <li><b>Buy the product</b> and try it.</li>
+        <li><b>Buy the whole innovation</b> from its owner.</li>
+        <li><b>Invest or manufacture it</b> with the inventor, arranged by the lab.</li>
+      </ul>
+      <div class="gx__lens" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-k="">Everyone</button><button type="button" aria-pressed="false" data-k="diy">Rare tech and handmade</button><button type="button" aria-pressed="false" data-k="ip">★ IP-protected</button><button type="button" aria-pressed="false" data-k="stock">Ready to buy</button></div>
+      <a class="gx__all" href="/en/store/">The whole store ←</a>
     </div>
+    <figure class="gx__stage" aria-live="polite">
+      <div class="gx__frame"><img class="gx__img" src="/images/store/wooden-desk-organizer-mxe799c7-1.jpeg" alt="صينية (تلال) الخشبية"><span class="gx__ip" hidden>★ <b></b></span></div>
+      <figcaption class="gx__cap">
+        <span class="gx__brand">NABI lab</span>
+        <b class="gx__name">صينية (تلال) الخشبية</b>
+        <span class="gx__tag">منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل</span>
+        <span class="gx__meta"><span class="gx__price">270 <small>SAR</small></span><span class="gx__st">Made to order</span></span>
+        <span class="gx__acts">
+          <a class="gx__btn gx__btn--p" data-a="buy" href="/en/store/wooden-desk-organizer/">Buy the product</a>
+          <a class="gx__btn" data-a="own" href="#" target="_blank" rel="noopener" hidden>Buy the whole innovation</a>
+          <a class="gx__btn" data-a="inv" href="#" target="_blank" rel="noopener" hidden>Invest with the inventor</a>
+        </span>
+      </figcaption>
+    </figure>
   </div>
-</section>
-<section class="infa-sec win" id="infa-windows"><div class="infa-wrap">
-  <div class="infa-head infa-head--center"><span class="infa-eyebrow">Choose your path</span>
-    <h2 class="infa-title">What would you like to do today?</h2>
-    <p class="infa-lead">Each section has its own page: open the one that matters to you.</p></div>
-  <div class="win__grid"><a class="win__card theme-innovation" href="/en/innovation/">
-    <img src="/images/infa/team-lab.webp" alt="Innovation and prototyping" loading="lazy">
-    <span class="win__tag">I have an idea</span>
-    <h2>Innovation and prototyping</h2><p>From idea to a working prototype: R&D, design, electronics, software and manufacturing.</p><span class="win__go">Enter <i>→</i></span>
-  </a><a class="win__card theme-investors" href="/en/investors/">
-    <img src="/images/infa/team-bench.webp" alt="Investment and intellectual property" loading="lazy">
-    <span class="win__tag">I'm an innovator or investor</span>
-    <h2>Investment and intellectual property</h2><p>Patents in Saudi Arabia, registered investors, and local manufacturing at scale coming soon.</p><span class="win__go">Enter <i>→</i></span>
-  </a><a class="win__card theme-academy" href="/en/academy/">
-    <img src="/images/infa/solder-engineer.webp" alt="Courses and workshops" loading="lazy">
-    <span class="win__tag">I want to learn</span>
-    <h2>Courses and workshops</h2><p>Hands-on workshops where you leave with a real project: robotics, IoT and 3D printing.</p><span class="win__go">Enter <i>→</i></span>
-  </a><a class="win__card theme-store" href="/en/store/">
-    <img src="/images/infa/robot-blue.webp" alt="Lab store" loading="lazy">
-    <span class="win__tag">Browse products</span>
-    <h2>Lab store</h2><p>Innovative, rare products made in our Riyadh lab.</p><span class="win__go">Enter <i>→</i></span>
-  </a></div>
-</div></section>
-  <section class="infa-sec">
-    <div class="infa-wrap">
-      <div class="infa-promise">
-        <div data-reveal><span class="e">🔒</span><b>Your idea is protected</b><p>A non-disclosure agreement (NDA) before any details, and a patent after the prototype.</p></div>
-        <div data-reveal data-delay="100"><span class="e">🛡️</span><b>Parts guarantee</b><p>If the parts we chose don't work out, we cover the cost.</p></div>
-        <div data-reveal data-delay="200"><span class="e">💰</span><b>Lowest possible cost</b><p>We prove the idea first, and spend only on what your project needs.</p></div>
-        <div data-reveal data-delay="300"><span class="e">👤</span><b>Innovation supervisor</b><p>One person follows up with you from the first session to delivery.</p></div>
-      </div>
-    </div>
-  </section>
-
   
+  <a class="gx__down" href="#plan" aria-label="Scroll to the options">What do you plan to do today? <i>↓</i></a>
+</section>
+<script>window.GX=[{"n": "صينية (تلال) الخشبية", "t": "منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل", "p": 270, "img": "/images/store/wooden-desk-organizer-mxe799c7-1.jpeg", "ip": "", "ipn": "", "s": "Made to order", "st": "made", "b": "NABI lab", "u": "/store/wooden-desk-organizer/", "k": ""}];</script><section class="infa-sec plan" id="plan"><div class="infa-wrap">
+  <div class="plan__head"><h2>What do you plan to do today?</h2><p>Choose your door; your first step starts here.</p></div>
+  <div class="plan__grid"><a class="dr" href="/en/partners/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Put your product up for sale today</b><span>Be our partner: you set your price, and we sell, ship and handle the warranty.</span><i>→</i></a><a class="dr" href="/en/innovation/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><b>Test the demand for your idea at the lowest cost</b><span>A quick prototype you show people, so you know before you spend on manufacturing.</span><i>→</i></a><a class="dr" href="/en/innovation/#infa-services"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><b>Start manufacturing with us</b><span>Design, electronics, programming, 3D printing and CNC, under one roof.</span><i>→</i></a><a class="dr" href="/en/investors/#infa-ip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><b>Protect your invention before someone beats you to it</b><span>We draft the patent application, file it and follow it up to the decision.</span><i>→</i></a><a class="dr" href="/en/investors/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Find your next innovation and invest in it</b><span>Innovations with tested prototypes and intellectual property, under an NDA.</span><i>→</i></a><a class="dr" href="/en/factories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V6h6v15H3z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg><b>Is your factory looking for a new product?</b><span>Ready innovations you manufacture, with a share of the profits for the inventor.</span><i>→</i></a><a class="dr" href="/en/store/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg><b>Own a piece no one else has</b><span>Rare handmade products, some protected by a patent.</span><i>→</i></a><a class="dr" href="/en/academy/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><b>Build your first robot with your own hands</b><span>Hands-on workshops and courses where you leave with a real project.</span><i>→</i></a></div>
+</div></section><section class="infa-sec about"><div class="infa-wrap about__in">
+  <p><b>INFA Innovation Lab</b> A team of programmers, engineers and designers in Riyadh, with field experts as part of our team. We turn ideas into real products, protect innovations and bring them to investors and factories, and our store shows innovative products made by the lab and its partners.</p>
+</div></section>
   
 <section class="infa-sec infa-sec--ink" id="infa-book">
   <div class="infa-wrap infa-book">
@@ -504,100 +543,36 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 </section>
 
 
-  
-  
-<section class="infa-sec infa-partners-sec">
-  <div class="infa-wrap">
-    <div class="infa-partners" data-reveal>
-      <a class="infa-partners__logo" href="https://t.me/ta3DPC" target="_blank" rel="noopener"><img src="/images/infa/partner-3dpc.webp" alt="Arab 3D Printing Community logo" loading="lazy" width="86" height="94"></a>
-      <div class="infa-partners__txt">
-        <span class="infa-eyebrow">Our partners</span>
-        <p>Our partner in 3D printing and 3D printing education: <b>Arab 3D Printing Community</b></p>
-      </div>
-      <a class="infa-btn infa-btn--ghost" href="https://t.me/ta3DPC" target="_blank" rel="noopener">Join the Arab 3D Printing Community <i>→</i></a>
-    </div>
-  </div>
-</section>
-
-
-</div></main>
+  <script>(function(){
+var D=window.GX||[],g=document.getElementById('store-gallery');if(!g||!D.length)return;
+var img=g.querySelector('.gx__img'),picks=[].slice.call(g.querySelectorAll('.gx__pick')),cur=0,timer=null,
+ q=function(s){return g.querySelector(s);},WA='https://wa.me/966595833167?text=';
+function msg(head,d,ask){return WA+encodeURIComponent(['【'+head+'】','━━━━━━━━━━━━','*Product:*'+d.n,'*Link:*'+location.origin+d.u,'━━━━━━━━━━━━',ask].join('\n'));}
+function show(i){var d=D[i];if(!d)return;cur=i;
+ picks.forEach(function(p){p.classList.toggle('is-on',+p.dataset.i===i);});
+ img.classList.add('is-out');
+ setTimeout(function(){img.src=d.img;img.alt=d.n;img.onload=function(){img.classList.remove('is-out');};if(img.complete)img.classList.remove('is-out');},220);
+ q('.gx__brand').textContent=d.b;q('.gx__name').textContent=d.n;q('.gx__tag').textContent=d.t;
+ q('.gx__price').innerHTML=d.p+'<small>SAR</small>';q('.gx__st').textContent=d.s;
+ var ip=q('.gx__ip');ip.hidden=!d.ip;ip.querySelector('b').textContent=d.ipn;
+ q('[data-a=buy]').href=d.u;
+ var own=q('[data-a=own]'),inv=q('[data-a=inv]');own.hidden=inv.hidden=!d.ip;
+ own.href=msg('Buying an innovation',d,'Hello, I\'d like to buy this whole innovation from its owner.');
+ inv.href=msg('Investing with an inventor',d,'Hello, I\'d like to invest with the inventor in this product, or manufacture it.');}
+function visible(){return picks.filter(function(p){return !p.hidden;});}
+function next(){var v=visible();if(v.length<2)return;var k=v.findIndex(function(p){return +p.dataset.i===cur;});show(+v[(k+1)%v.length].dataset.i);}
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){stop();if(!still)timer=setInterval(next,7000);}function stop(){if(timer)clearInterval(timer);timer=null;}
+picks.forEach(function(p){p.addEventListener('click',function(){show(+p.dataset.i);play();});});
+g.addEventListener('mouseenter',stop);g.addEventListener('mouseleave',play);
+[].forEach.call(g.querySelectorAll('.gx__lens button'),function(b){b.addEventListener('click',function(){
+ [].forEach.call(g.querySelectorAll('.gx__lens button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+ var k=b.dataset.k;picks.forEach(function(p){p.hidden=!!k&&(' '+p.dataset.k+' ').indexOf(' '+k+' ')<0;});
+ var v=visible();if(v.length)show(+v[0].dataset.i);play();});});
+show(0);play();})();</script></div></main>
 <script>
 /* old links like lab.infa-ksa.com/#infa-paths now live on the section pages */
 (function(){var m={"infa-services": "/innovation/", "infa-paths": "/innovation/", "infa-experts": "/innovation/", "infa-faq": "/innovation/", "infa-lab": "/innovation/", "infa-ip": "/investors/", "infa-investors": "/investors/", "infa-ksa": "/investors/", "infa-book": "/"},h=location.hash.slice(1);if(h&&!document.getElementById(h)&&m[h]&&m[h]!=='/'){location.replace(m[h]+'#'+h);}})();
-</script>
-<script>
-(function(){
-  var hero=document.querySelector('.lh'); if(!hero) return;
-  var intro=hero.querySelector('.lh__intro'), loop=hero.querySelector('.lh__loop'), switched=false, introDone=false, loopReady=false;
-  /* paint the playing clip onto a canvas: browsers (Samsung Internet, Chrome, Edge, Safari…) attach their own
-     floating video toolbars only to visible <video> elements, never to a canvas */
-  (function(){
-    var media=hero.querySelector('.lh__media'), cv=hero.querySelector('.lh__cv'), cx=cv&&cv.getContext&&cv.getContext('2d');
-    if(!cx) return;
-    media.classList.add('is-cv');
-    var poster=new Image(); poster.src=intro.getAttribute('poster')||'';
-    function size(w,h){   /* canvas resolution follows the space it fills (some engines report odd video sizes) */
-      var ratio=(w>64&&h>36)?w/h:1376/768, W=Math.min(1920,Math.round((media.clientWidth||1280)*Math.min(window.devicePixelRatio||1,2)));
-      var H=Math.round(W/ratio); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } }
-    function paint(){
-      var v=switched?loop:intro;
-      try{
-        if(v.readyState>=2&&v.videoWidth){ size(v.videoWidth,v.videoHeight); cx.drawImage(v,0,0,cv.width,cv.height); }
-        else if(poster.complete&&poster.naturalWidth&&!cv.dataset.p){ size(poster.naturalWidth,poster.naturalHeight); cx.drawImage(poster,0,0,cv.width,cv.height); cv.dataset.p='1'; }
-      }catch(e){ media.classList.remove('is-cv'); return; }
-      requestAnimationFrame(paint);
-    }
-    requestAnimationFrame(paint);
-  })();
-  /* the clips are INFA's own: they are stored scrambled and only decoded in memory here,
-     so there is no video file address for download tools to pick up */
-  var K="4e95dfc3c81e040bf84d97c4703b320f37caa25482a22a3430743e985e721318".match(/../g).map(function(h){ return parseInt(h,16); });
-  function clip(url){
-    return fetch(url,{cache:'force-cache'}).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){
-      var u=new Uint8Array(b), n=K.length; for(var i=0;i<u.length;i++) u[i]^=K[i%n]^((i>>>9)&255);
-      return URL.createObjectURL(new Blob([u],{type:'video/mp4'}));
-    });
-  }
-  /* when the device blocks autoplay (e.g. iPhone Low Power Mode), keep the still image and
-     start the clips on the first touch, click, scroll or key press */
-  var waiting=false, still=null;
-  /* Safari can show an mp4 inside an <img>, which plays by itself even when video autoplay is
-     blocked (Low Power Mode, "Never Auto-Play"): show the clips that way until the first touch */
-  function imgClips(){
-    if(still||!/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) return;
-    still=document.createElement('img'); still.className='lh__img'; still.alt=''; still.setAttribute('aria-hidden','true');
-    still.src='/images/infa/lab/v0.mp4';
-    still.onerror=function(){ if(still){ still.remove(); still=null; } };
-    intro.parentNode.insertBefore(still,intro.nextSibling);
-    setTimeout(function(){ if(still) still.src='/images/infa/lab/v1.mp4'; },5800);
-  }
-  function onGesture(){ imgClips(); if(waiting) return; waiting=true;
-    var evs=['touchstart','click','scroll','keydown'];
-    function go(){ evs.forEach(function(e){ removeEventListener(e,go,true); }); waiting=false;
-      var v=switched?loop:intro, p=v.play();
-      function drop(){ if(still){ still.remove(); still=null; } }
-      v.addEventListener('playing',drop,{once:true}); if(p&&p.catch) p.catch(function(){}); }
-    evs.forEach(function(e){ addEventListener(e,go,{capture:true,passive:true}); }); }
-  function toLoop(){ introDone=true; if(switched||!loopReady) return; switched=true; loop.currentTime=0; var p=loop.play();
-    function hide(){ intro.style.opacity='0'; } loop.addEventListener('playing',hide,{once:true}); if(p&&p.catch) p.catch(function(){ switched=false; onGesture(); }); }
-  intro.addEventListener('ended',toLoop); intro.addEventListener('error',function(){ if(plain) toLoop(); else usePlain(); });
-  hero.querySelector('.lh__media').addEventListener('contextmenu',function(e){ e.preventDefault(); });
-  [intro,loop].forEach(function(v){ v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('webkit-playsinline','');
-    v.addEventListener('dragstart',function(e){ e.preventDefault(); }); v.removeAttribute('controls'); });
-  /* Safari (iPhone, iPad, Mac) and TV browsers often refuse in-memory video: if the intro has not
-     started within a few seconds, switch both clips to the plain files */
-  var plain=false, started=false;
-  intro.addEventListener('playing',function(){ started=true; },{once:true});
-  function usePlain(){ if(plain||started) return; plain=true;
-    intro.src='/images/infa/lab/v0.mp4'; loop.src='/images/infa/lab/v1.mp4'; loopReady=true;
-    intro.load(); loop.load(); var p=intro.play(); if(p&&p.catch) p.catch(onGesture); }
-  var webkit=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)||/Web0S|webOS|SmartTV|Tizen|NetCast/i.test(navigator.userAgent);
-  if(webkit){ usePlain(); } else {
-    setTimeout(usePlain,4000);
-    clip('/images/infa/lab/v0.bin').then(function(u){ if(plain) return; intro.src=u; var p=intro.play(); if(p&&p.catch) p.catch(function(e){ if(e&&e.name==='NotAllowedError') onGesture(); else usePlain(); }); }).catch(usePlain);
-    clip('/images/infa/lab/v1.bin').then(function(u){ if(plain) return; loop.src=u; loopReady=true; if(introDone) toLoop(); }).catch(function(){});
-  }
-})();
 </script>
 <footer class="site-foot"><div class="site-foot__in">
   <div><h4>INFA Innovation Lab</h4><p>Engineers, programmers and designers in Riyadh, with experts across many fields on our own team. We turn your idea into a real product, from research and development to manufacturing, and help you protect your innovation and reach an investor.</p>
@@ -752,7 +727,7 @@ html.is-app .app-get{display:none!important}
       <button type="button" data-ai="min" title="تصغير" aria-label="تصغير">–</button>
       <button type="button" data-ai="close" title="Close" aria-label="Close">×</button></header>
     <div class="infa-ai__log" aria-live="polite"></div>
-    <form class="infa-ai__form"><textarea rows="1" maxlength="800" placeholder="اكتب سؤالك هنا…" aria-label="رسالتك"></textarea><button type="submit" aria-label="إرسال">➤</button></form>
+    <form class="infa-ai__form"><textarea rows="1" maxlength="800" placeholder="اكتب سؤالك هنا…" aria-label="رسالتك"></textarea><button type="submit" aria-label="Send">➤</button></form>
     <p class="infa-ai__foot">قد يخطئ المساعد أحياناً؛ للطلب والتأكيد تواصل معنا على الواتساب.</p>
   </section>
 </div>
@@ -761,7 +736,7 @@ html.is-app .app-get{display:none!important}
   var EN=document.documentElement.lang==='en';
   var L=EN?{hi:'Hi{n}! I’m the INFA Lab assistant. What are you looking for today?',chips:['Find a product','Develop my idea','I’m a partner','Orders & delivery'],
             err:'Sorry, I couldn’t answer just now. Try again, or message us on WhatsApp 0595833167.',busy:'You’ve sent a lot of messages; please try again a bit later or message us on WhatsApp.',ph:'Type your question…',more:'Conversation continues',typing:'Typing…'}
-         :{hi:'هلا{n}! أنا مساعد المعمل. وش تدوّر عليه اليوم؟',chips:['أبحث عن منتج','أبغى أطوّر فكرتي','أنا شريك وأحتاج مساعدة','الطلب والتوصيل'],
+         :{hi:'هلا{n}! أنا مساعد المعمل. وش تدوّر عليه اليوم؟',chips:['I\'m looking for a product','I want to develop my idea','I\'m a partner and need help','الطلب والتوصيل'],
             err:'المعذرة، ما قدرت أرد الحين. جرّب مرة ثانية أو كلمنا على الواتساب 0595833167.',busy:'وصلت للحد المسموح من الرسائل، جرّب بعد شوي أو كلمنا على الواتساب.',ph:'اكتب سؤالك هنا…',more:'المحادثة مستمرة',typing:'يكتب…'};
   if(EN){ root.dir='ltr'; root.querySelector('.infa-ai__fab .t').textContent='INFA assistant'; root.querySelector('.infa-ai__head b').textContent='INFA Lab assistant';
     root.querySelector('.infa-ai__head small').textContent='Finds products and helps with your order'; root.querySelector('textarea').placeholder=L.ph;
@@ -841,7 +816,7 @@ html.is-app .app-get{display:none!important}
       if(/^(هلا|اهلا|مرحبا|السلام|سلام|مساء|صباح|hi|hello|hey)/.test(nt)&&q.length<=3) return (EN?'Hi! How can I help? Ask me about a product, an order or the partner portal.':'هلا والله '+name+'كيف أقدر أساعدك؟ اسألني عن منتج، أو الطلب والتوصيل، أو بوابة الشركاء.');
       if(/(شكرا|يعطيك العافيه|مشكور|تسلم|thanks|thank you)/.test(nt)) return EN?'You’re welcome! Anything else?':'العفو، حاضرين! تبي شي ثاني؟';
       // «مين انتم» is made only of small words the matcher skips, so it is caught here
-      if(/(^|\s)(مين|من) (انتم|انتو|نتم|حنا|نحن)(\s|$)|عرفني عليكم|who are you/.test(nt)){ var ab=(d.intents||[]).filter(function(it){ return it.g[0]==='من نحن'; })[0]; if(ab) return ab.a; }
+      if(/(^|\s)(مين|من) (انتم|انتو|نتم|حنا|نحن)(\s|$)|عرفني عليكم|who are you/.test(nt)){ var ab=(d.intents||[]).filter(function(it){ return it.g[0]==='About us'; })[0]; if(ab) return ab.a; }
       var M=topics(q,d,false); if(!Object.keys(M).length) M=topics(q,d,true); var keys=Object.keys(M);
       // shopping topics add their words, so «هدية للمكتب» finds desk products
       var qx=q.slice(); ['هديه','مكتب','مدخل','خشب'].forEach(function(k){ if(M[k]) (d.groups[k]||[]).concat([k]).forEach(function(v){ words(v).forEach(function(x){ if(qx.indexOf(x)<0) qx.push(x); }); }); });
