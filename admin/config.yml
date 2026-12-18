@@ -79,6 +79,8 @@ collections:
       - { name: tagline_en, label: "وصف قصير (English)", widget: text }
       - { name: story_ar, label: "قصة المنتج (عربي)", widget: text, required: false }
       - { name: story_en, label: "قصة المنتج (English)", widget: text, required: false }
+      - { name: ip, label: "الحماية (بعد التحقق من الشهادة)", widget: select, required: false, options: [{ label: "بدون", value: "" }, { label: "حاصل على براءة اختراع", value: "patent" }, { label: "تصميم مسجّل (نموذج صناعي)", value: "design" }] }
+      - { name: video, label: "رابط فيديو يوتيوب (اختياري، يظهر آخر شي بعد الصور ويشتغل داخل الموقع)", widget: string, required: false }
       - name: images
         label: "الصور (الأولى هي الصورة الرئيسية)"
         label_singular: "صورة"
