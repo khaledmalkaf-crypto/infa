@@ -2229,6 +2229,7 @@
         (pend.length ? '<p class="acc-guide" style="margin:4px 0 10px">' + T.pendG + '</p><ul class="acc-list"></ul>' : '<p class="acc-sub" style="margin:4px 0 0">' + T.pendNone + "</p>") + "</div>");
       var pul = pc.querySelector("ul");
       pend.forEach(function (p) {
+        p = Object.assign({}, p, { email: p.email || ST[p.id].email || "" });
         var li = h('<li class="acc-req"><div><b>' + esc(p.full_name || "—") + (isOnline(ST[p.id]) ? ' <i class="acc-live" title="' + T.online + '"></i>' : "") + "</b><small>" +
           [p.email ? '<bdi dir="ltr">' + esc(p.email) + "</bdi>" : "", p.phone ? '<bdi dir="ltr">' + esc(p.phone) + "</bdi>" : ""].filter(Boolean).join(" · ") + "</small>" + seenLine(p) +
           '</div><div class="acc-actions"></div><p class="acc-note" hidden></p></li>');
