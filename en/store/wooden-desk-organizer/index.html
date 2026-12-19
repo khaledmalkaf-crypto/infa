@@ -394,7 +394,7 @@ var p=location.pathname;[].forEach.call(h.querySelectorAll('nav a'),function(a){
 a.addEventListener('click',function(){h.classList.remove('is-open');b.setAttribute('aria-expanded','false');});});
 b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 <script>(function(){var m=document.querySelector('.site-head__mode');if(m)m.addEventListener('click',function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('infa-theme',n);}catch(e){}});
-var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,en=p.indexOf('/en/')===0||p==='/en';l.setAttribute('href',(en?(p.slice(3)||'/'):'/en'+p)+location.hash);}})();</script>
+var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute('data-fixed')){var p=location.pathname,en=p.indexOf('/en/')===0||p==='/en';l.setAttribute('href',(en?(p.slice(3)||'/'):'/en'+p)+location.hash);}})();</script>
 <main><div class="infa">
 <section class="infa-sec st-hero"><div class="infa-wrap">
   <nav class="st-crumb"><a href="/en/store/">Lab store</a> › Inventors' innovations</nav>
@@ -527,6 +527,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <a href="https://infa-ksa.com/ar/iot-solutions/page-1445135788">Internet of Things</a>
     <a href="https://infa-ksa.com/ar/ai-projects/page-537404589">Artificial intelligence</a>
     <a href="/en/investors/#infa-ip">Patents and investors</a>
+    <a href="/articles/">Articles (in Arabic)</a>
   </div>
   <div><h4>Contact us</h4>
     <a href="https://wa.me/966595833167">WhatsApp 0595833167</a>
