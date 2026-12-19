@@ -10,6 +10,7 @@
   var EN = document.documentElement.lang === "en";
   var WA = "966595833167";
   var T = EN ? {
+    guideH: "Partner guide", guideP: "Every step with pictures: how to add your product, how your money is worked out, shipping and warranty. Read it before you start.", guideBtn: "Download the partner guide (PDF, Arabic)",
     dockGuide: "Partner guide (PDF)", dockTerms: "Terms", dockAfter: "After the sale", dockMoney: "My money", dockT: "Partner help",
     partnerRulesH: "What you need to know as a partner", partnerRulesLink: "Read the full partnership agreement",
     agreeH: "Partnership agreement", agreeErr: "We couldn't open the agreement. Check your connection and try again.", termsAgree: "I have read the partnership agreement and accept it.",
@@ -95,6 +96,7 @@
     unban: "Remove ban", bansEmpty: "No one is banned.", deleted: "Deleted.", socials: "Accounts",
     notReady: "The partner portal is being set up and will open soon."
   } : {
+    guideH: "دليل الشريك", guideP: "كل الخطوات بالصور: كيف ترفع منتجك، وكيف تنحسب فلوسك، والشحن والضمان. اقراه قبل ما تبدأ.", guideBtn: "حمّل دليل الشريك (PDF)",
     dockGuide: "دليل الشريك (PDF)", dockTerms: "الشروط", dockAfter: "ما بعد البيع", dockMoney: "فلوسي وحسابي", dockT: "مساعدة الشريك",
     partnerRulesH: "أهم اللي يخصك كشريك", partnerRulesLink: "اقرأ اتفاقية الشراكة كاملة",
     agreeH: "اتفاقية الشراكة", agreeErr: "ما قدرنا نفتح الاتفاقية. تأكد من الإنترنت وجرّب مرة ثانية.", termsAgree: "وقرأت اتفاقية الشراكة وأوافق عليها.",
@@ -746,7 +748,7 @@
   }
   var SOCIALS = [["instagram", "Instagram"], ["x", "X"], ["tiktok", "TikTok"], ["snapchat", "Snapchat"], ["linkedin", "LinkedIn"], ["website", EN ? "Website" : "الموقع"]];
 
-  var BUYER = /[?&]buyer=1/.test(location.search);
+  var BUYER = /[?&]buyer=1/.test(location.search), JOIN = /[?&]join=1/.test(location.search);
   var root = document.getElementById("acc");
   if (root) root.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-agree]"); if (a) { e.preventDefault(); showAgreement(); } });
   var cfg = window.INFA_SB || {};
@@ -863,6 +865,9 @@
         : 'بإنشاء الحساب أنت توافق على <a class="acc-link" style="margin:0" target="_blank" href="/policies/terms/">شروط الاستخدام</a> و<a class="acc-link" style="margin:0" target="_blank" href="/policies/privacy/">سياسة الخصوصية</a>. واتفاقية الشراكة كاملة تطلع لك داخل حسابك، وتوافق عليها قبل أول منتج.') + "</p>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.register + '</button><p class="acc-note" hidden></p></form></div>');
     root.appendChild(box);
+    // the partner guide, before signing up: the steps with pictures, so a new partner knows what to expect
+    if (!BUYER) root.insertBefore(h('<div class="acc-card acc-guide"><div><b>' + T.guideH + "</b><p>" + T.guideP + '</p></div>' +
+      '<a class="infa-btn infa-btn--ghost" href="/guides/infa-partner-guide.pdf" download="INFA-partner-guide.pdf" target="_blank" rel="noopener">' + T.guideBtn + "</a></div>"), box);
     box.querySelectorAll(".acc-tabs button").forEach(function (b) {
       b.onclick = function () {
         box.querySelectorAll(".acc-tabs button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
@@ -870,6 +875,7 @@
         box.querySelector('[data-f="up"]').hidden = b.dataset.t !== "up";
       };
     });
+    if (JOIN) box.querySelector('[data-t="up"]').click();
     var fup = box.querySelector('[data-f="up"]');
     function kindSync() { var b = fup.kind.value === "customer"; fup.querySelector(".acc-terms-buyer").hidden = !b; fup.querySelector(".acc-terms-partner").hidden = b; fup.phone.required = !b; }
     [].forEach.call(fup.kind, function (r) { r.onchange = kindSync; }); kindSync();
