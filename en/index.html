@@ -351,7 +351,8 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
   linear-gradient(to right,rgba(4,10,30,.85) 0%,rgba(4,10,30,.45) 22%,rgba(4,10,30,0) 36%),
   linear-gradient(to top,var(--ink) 0%,rgba(4,10,30,0) 20%)}
 .lh__copy{padding:0 0 0 max(3vw,20px);width:min(360px,24vw);box-sizing:content-box}
-.lh h1{font-size:clamp(28px,2.6vw,42px);line-height:1.15;margin:0 0 16px;font-weight:700;text-wrap:balance;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.lh__eye{display:inline-block;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#f3b552;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.lh h1{font-size:clamp(28px,2.6vw,42px);line-height:1.45;margin:0 0 14px;font-weight:700;text-wrap:balance;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .lh h1 em{font-style:normal;color:#9fb8e8;font-weight:400}
 .lh__copy p{margin:0 0 28px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .lh__btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -376,8 +377,9 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
     <div class="lh__grain"></div>
   </div>
   <div class="lh__copy">
-    <h1>We turn <em>your idea</em> into a real product</h1>
-    <p>A team of programmers, engineers and designers, with field experts on our own team. From the first sketch on paper until you hold your product in your hand.</p>
+    <span class="lh__eye">Innovation store</span>
+    <h1>Real innovations,<br>made in <em>Saudi</em></h1>
+    <p>New and rare tech products: robots, drones and smart devices, made, assembled and programmed by hand in our lab and by our partners; some are protected by a documented patent.</p>
   </div>
 </section>
 <style>
@@ -470,6 +472,7 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
 .idea{padding:clamp(30px,4vw,48px) 0 0;text-align:center;background:var(--paper)}
 .idea h2{margin:0 0 6px;font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--ink)}
 .idea p{margin:0 auto;max-width:560px;color:var(--mute);font-size:16px;line-height:1.9}
+.idea p.idea__lead{max-width:620px;margin-bottom:10px;color:var(--ink-2,var(--ink));font-size:17px}.idea__lead b{color:var(--ink);font-weight:700}.idea__lead em{font-style:normal;color:#e39b2d}
 .idea__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;max-width:640px;padding:0;list-style:none}
 .idea__chips a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);color:var(--mute);font-size:12.5px;text-decoration:none;transition:border-color .15s,color .15s}
 .idea__chips a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber)}
@@ -497,9 +500,6 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
 </style><section class="gx" id="store-gallery">
   <div class="infa-wrap gx__in">
     <div class="gx__copy">
-      <span class="gx__eye">Innovation store</span>
-      <h2>Real innovations,<br>made by <em>Saudi</em></h2>
-      <p>New and rare tech products: robots, drones and smart devices, made, assembled and programmed by hand in our lab and by our partners; some are protected by a documented patent.</p>
       <ul class="gx__ways">
         <li><b>Buy the product</b> and try it.</li>
         <li><b>Buy the whole innovation</b> from its owner.</li>
@@ -547,6 +547,7 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
   <div class="plan__grid"><a class="dr" href="/en/partners/" title="Be our partner: you set your price, and we sell, ship and handle the warranty."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Put your product up for sale today</b></a><a class="dr" href="/en/innovation/" title="A quick prototype you show people, so you know before you spend on manufacturing."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><b>Test the demand for your idea at the lowest cost</b></a><a class="dr" href="/en/innovation/#infa-services" title="Design, electronics, programming, 3D printing and CNC, under one roof."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><b>Start manufacturing with us</b></a><a class="dr" href="/en/investors/#infa-ip" title="We draft the patent application, file it and follow it up to the decision."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><b>Protect your invention before someone beats you to it</b></a><a class="dr" href="/en/investors/" title="Innovations with tested prototypes and intellectual property, under an NDA."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Find your next innovation and invest in it</b></a><a class="dr" href="/en/factories/" title="Ready innovations you manufacture, with a share of the profits for the inventor."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V6h6v15H3z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg><b>Is your factory looking for a new product?</b></a><a class="dr" href="/en/store/" title="Rare tech devices, hand-built and programmed; some are patent-protected."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg><b>Own a piece no one else has</b></a></div>
 </div></section><section class="idea" aria-label="Is your product still an idea?"><div class="infa-wrap">
   <h2>Is your product still an idea?</h2>
+  <p class="idea__lead"><b>We turn <em>your idea</em> into a real product.</b> A team of programmers, engineers and designers, with field experts on our own team. From the first sketch on paper until you hold your product in your hand.</p>
   <p>This section is for new innovations: have an idea you want us to make with you? Pick the stage you've reached below and book your meeting. If you came to shop or to list a ready product, everything you need is up in the store.</p>
   <ul class="idea__chips"><li><a href="#journey">I only have an idea</a></li><li><a href="#journey">I want a prototype</a></li><li><a href="/en/investors/#infa-ip">I want to protect my invention</a></li><li><a href="/en/innovation/#infa-services">I want to make it with you</a></li><li><a href="#infa-book">Book a meeting</a></li></ul>
 </div></section><section class="infa-sec about"><div class="infa-wrap about__in">
@@ -786,7 +787,9 @@ var ua=navigator.userAgent,s=q.get("utm_source")||"";
 if(!s){if(q.get("gclid")||q.get("gbraid")||q.get("wbraid"))s="google-ads";else if(q.get("ttclid"))s="tiktok-ads";else if(q.get("ScCid")||q.get("sccid"))s="snapchat-ads";else if(q.get("fbclid"))s="facebook";else if(q.get("twclid"))s="x-ads"}
 if(!s&&!r){if(/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua))s="tiktok-app";else if(/Instagram/i.test(ua))s="instagram-app";else if(/Snapchat/i.test(ua))s="snapchat-app";else if(/FBAN|FBAV|FB_IAB/i.test(ua))s="facebook-app";else if(/Twitter/i.test(ua))s="x-app";else if(/LinkedInApp/i.test(ua))s="linkedin-app";else if(/Telegram/i.test(ua))s="telegram-app"}
 fetch(c.url+"/rest/v1/rpc/track_visit",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json"},
-body:JSON.stringify({p_path:p,p_ref:r,p_utm:s.slice(0,60),p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){})}catch(e){}})();</script>
+body:JSON.stringify({p_path:p,p_ref:r,p_utm:s.slice(0,60),p_device:m,p_lang:(navigator.language||"").slice(0,5),p_country:tz,p_vid:v})}).catch(function(){});
+try{var t=JSON.parse(localStorage.getItem("sb-"+new URL(c.url).hostname.split(".")[0]+"-auth-token")||"null");if(t&&t.access_token&&t.expires_at*1000>Date.now())fetch(c.url+"/rest/v1/rpc/touch_seen",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+t.access_token,"Content-Type":"application/json"},body:"{}"}).catch(function(){})}catch(e){}
+}catch(e){}})();</script>
 <script>(function(){
   if('serviceWorker' in navigator) window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
   var app=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

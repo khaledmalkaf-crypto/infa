@@ -77,7 +77,7 @@
     vT: { groups: "Kind of source", gShare: "Shared from the site", gPartner: "Partner's link", inApp: "in-app browser",
           g: { app: "The INFA app (installed)", search: "Search engines (Google…)", social: "Social media", share: "Shared with the site's share button", partner: "Partners' links", ads: "Paid ads", sites: "Other websites", direct: "Direct (typed, saved, WhatsApp or other apps)" },
           days: "Period", d: "last %s days", views: "Page views", people: "Visitors", perDay: "Visits per day", sources: "Where they came from", pages: "Most viewed pages",
-          devices: "Devices", countries: "Countries", langs: "Browser language", direct: "Direct (typed or saved link, WhatsApp, apps)", none: "No visits recorded yet.",
+          devices: "Devices", countries: "Countries", continents: "Continents", langs: "Browser language", direct: "Direct (typed or saved link, WhatsApp, apps)", none: "No visits recorded yet.",
           dev: { mobile: "Mobile", desktop: "Computer", tablet: "Tablet" }, note: "Counted without names or IP addresses. The same person on the same page counts once a minute; your own visits from this computer count too." },
     rT: { pending: "Waiting for approval", approved: "Shown in the store", hidden: "Hidden", approve: "Approve and show", hide: "Hide", del: "Delete", edit: "Edit", rName: "Name shown", rStars: "Rating", rBody: "Review text", rSaved: "Saved.", rNoPhoto: "Remove the customer's photo",
           qDel: "Delete this review for good? It can't be brought back.", none: "No reviews yet.", guide: "Customers' reviews show on the product page only after you approve them. Hide anything with phone numbers, links, ads or abuse." },
@@ -163,7 +163,7 @@
     vT: { groups: "نوع المصدر", gShare: "مشاركة من الموقع", gPartner: "رابط شريك", inApp: "من داخل التطبيق",
           g: { app: "تطبيق المعمل (المثبّت على الجوال)", search: "محركات البحث (قوقل وغيره)", social: "السوشال ميديا", share: "روابط مشاركة من زر «شارك»", partner: "روابط الشركاء", ads: "إعلانات مدفوعة", sites: "مواقع ثانية", direct: "مباشر (كتب الرابط، أو محفوظ، أو من واتساب وتطبيقات ما ترسل المصدر)" },
           days: "المدة", d: "آخر %s يوم", views: "مشاهدات الصفحات", people: "الزوار", perDay: "الزيارات كل يوم", sources: "من وين جاو", pages: "أكثر الصفحات زيارة",
-          devices: "الأجهزة", countries: "الدول", langs: "لغة المتصفح", direct: "مباشر (رابط مكتوب أو محفوظ، واتساب، تطبيقات)", none: "ما فيه زيارات مسجلة للحين.",
+          devices: "الأجهزة", countries: "الدول", continents: "القارات", langs: "لغة المتصفح", direct: "مباشر (رابط مكتوب أو محفوظ، واتساب، تطبيقات)", none: "ما فيه زيارات مسجلة للحين.",
           dev: { mobile: "جوال", desktop: "كمبيوتر", tablet: "تابلت" }, note: "تنحسب بدون أسماء ولا عناوين IP. نفس الشخص على نفس الصفحة ينحسب مرة كل دقيقة، وزياراتك أنت من جهازك تنحسب بعد." },
     rT: { pending: "بانتظار موافقتك", approved: "ظاهر في المتجر", hidden: "مخفي", approve: "وافق وأظهره", hide: "أخفِه", del: "احذف", edit: "عدّل", rName: "الاسم اللي يظهر", rStars: "التقييم", rBody: "نص الرأي", rSaved: "انحفظ.", rNoPhoto: "احذف صورة العميل",
           qDel: "تحذف هالرأي نهائياً؟ ما تقدر ترجعه.", none: "ما فيه آراء للحين.", guide: "آراء العملاء ما تظهر في صفحة المنتج إلا بعد موافقتك. وأي رأي فيه أرقام تواصل أو روابط أو إعلانات أو إساءة لا تظهره." },
@@ -216,6 +216,10 @@
     settings: "Settings", avatar: "Display picture", accountT: "My account", saveChanges: "Save changes",
     newEmail: "Sign-in email", emailChange: "We sent a confirmation link to the new email. The change takes effect after you open it.",
     passT: "Change password", passChanged: "Your password was changed.", contactT: "Name and mobile",
+    phoneBad: "Write the full mobile number: 10 digits starting with 05, for example 0551234567.", emailTypo: "Your email ends with %s. Did you mean %s? Fix it, then press Create an account again.",
+    regSent: "Your account was created. We sent a confirmation link to %s. Open it and your account is activated. Not there? Check spam or junk, or send it again in a minute.",
+    pendT: "Didn't finish signing up", pendG: "They created an account but haven't opened the confirmation link, so they can't sign in yet. Check the email for typos; you can send the link again.", pendNone: "Everyone finished signing up.",
+    joined: "Signed up", seen: "Last seen", never: "not seen yet", online: "Online now", agoM: "%s min ago", agoH: "%s h ago", agoD: "%s days ago", resendDone: "Sent again.",
     helpT: "Password help requests", helpEmpty: "No open requests.", viaEmail: "By email", viaWa: "Via WhatsApp",
     noAccount: "No partner account with this email", done: "Done", makeLink: "Create reset link",
     editContact: "Edit details", contactSaved: "Details saved.",
@@ -233,6 +237,10 @@
     settings: "الإعدادات", avatar: "صورة العرض", accountT: "حسابي", saveChanges: "احفظ التعديلات",
     newEmail: "إيميل الدخول", emailChange: "أرسلنا رابط تأكيد على الإيميل الجديد. التغيير يصير بعد ما تفتحه.",
     passT: "تغيير كلمة السر", passChanged: "تغيّرت كلمة السر.", contactT: "الاسم والجوال",
+    phoneBad: "اكتب رقم الجوال كامل: 10 أرقام يبدأ بـ 05، مثل 0551234567.", emailTypo: "إيميلك ينتهي بـ %s، تقصد %s؟ صحّحه وبعدين اضغط «إنشاء حساب» مرة ثانية.",
+    regSent: "انشأ حسابك. أرسلنا رابط التأكيد إلى %s، افتحه ويتفعّل حسابك. ما وصلك؟ شوف الرسائل المزعجة (Spam)، أو أرسله مرة ثانية بعد دقيقة.",
+    pendT: "ما كمّلوا التسجيل", pendG: "سوّوا حساب بس ما فتحوا رابط التأكيد، فما يقدرون يدخلون للحين. تأكد إن الإيميل مكتوب صح، وتقدر ترسل لهم الرابط مرة ثانية.", pendNone: "الكل كمّل التسجيل.",
+    joined: "سجّل", seen: "آخر ظهور", never: "ما ظهر للحين", online: "متصل الحين", agoM: "قبل %s دقيقة", agoH: "قبل %s ساعة", agoD: "قبل %s يوم", resendDone: "انرسل مرة ثانية.",
     helpT: "طلبات استعادة كلمة السر", helpEmpty: "ما فيه طلبات مفتوحة.", viaEmail: "عن طريق الإيميل", viaWa: "عن طريق الواتساب",
     noAccount: "ما فيه حساب شريك بهالإيميل", done: "تم", makeLink: "أنشئ رابط استعادة",
     editContact: "تعديل البيانات", contactSaved: "انحفظت البيانات.",
@@ -787,6 +795,30 @@
   }
   function money(v) { return Number(v || 0).toLocaleString(EN ? "en-US" : "ar-SA") + (EN ? " SAR" : " ر.س"); }
   function date(v) { return v ? new Date(v).toLocaleDateString(EN ? "en-GB" : "ar-SA") : "—"; }
+  // date and time in Riyadh, Gregorian, western digits: «19 ديسمبر 2026، 11:05 م»
+  function dtime(v) { return v ? new Date(v).toLocaleString(EN ? "en-GB" : "ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : "—"; }
+  function ago(v) {
+    if (!v) return T.never;
+    var m = Math.max(0, Math.round((Date.now() - new Date(v)) / 60000));
+    if (m < 3) return T.online;
+    if (EN) return m < 60 ? fmt(T.agoM, m) : m < 1440 ? fmt(T.agoH, Math.round(m / 60)) : m < 10080 ? fmt(T.agoD, Math.round(m / 1440)) : dtime(v);
+    function ar(n, one, two, few, many) { return "قبل " + (n === 1 ? one : n === 2 ? two : n + " " + (n <= 10 ? few : many)); }
+    return m < 60 ? ar(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة") : m < 1440 ? ar(Math.round(m / 60), "ساعة", "ساعتين", "ساعات", "ساعة")
+      : m < 10080 ? ar(Math.round(m / 1440), "يوم", "يومين", "أيام", "يوم") : dtime(v);
+  }
+  function lastSeen(st) { if (!st) return null; return [st.last_seen, st.last_visit, st.last_sign_in].filter(Boolean).sort().pop() || null; }
+  function isOnline(st) { var t = lastSeen(st); return !!t && Date.now() - new Date(t) < 3 * 60000; }
+  // a Saudi mobile in one shape: Arabic digits to 0-9, no spaces or signs, +966 / 00966 / 966 to 0
+  function normPhone(v) {
+    var d = String(v || "").replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; }).replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; }).replace(/\D/g, "");
+    if (/^00966/.test(d)) d = "0" + d.slice(5); else if (/^966/.test(d)) d = "0" + d.slice(3);
+    if (/^5\d{8}$/.test(d)) d = "0" + d;
+    return d;
+  }
+  function phoneOk(v) { return /^05\d{8}$/.test(v); }
+  var TYPO = { "jmail.com": "gmail.com", "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com",
+    "gmail.con": "gmail.com", "gmail.cm": "gmail.com", "gmaill.com": "gmail.com", "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.co": "hotmail.com", "outlok.com": "outlook.com",
+    "outlook.co": "outlook.com", "yaho.com": "yahoo.com", "yahoo.co": "yahoo.com", "icloud.co": "icloud.com", "iclod.com": "icloud.com" };
   function tabs(names, keys, onPick) {
     var bar = h('<div class="acc-tabs acc-tabs--wide" role="tablist">' + keys.map(function (k, i) {
       return '<button type="button" role="tab" data-k="' + k + '" aria-pressed="' + (i === 0) + '">' + names[k] + "</button>";
@@ -857,7 +889,7 @@
       '<fieldset class="acc-fieldset acc-kind"><legend>' + T.kindQ + '</legend><label class="acc-terms"><input type="radio" name="kind" value="customer"' + (BUYER ? " checked" : "") + "><span>" + T.kindBuyer + "</span></label>" +
       '<label class="acc-terms"><input type="radio" name="kind" value="partner"' + (BUYER ? "" : " checked") + "><span>" + T.kindPartner + "</span></label></fieldset>" +
       field(T.name, '<input name="full_name" required maxlength="80">', "full_name") +
-      field(T.phone, '<input name="phone" type="tel" required maxlength="15">', "phone") + field(T.email, '<input name="email" type="email" required autocomplete="email">', "email") +
+      field(T.phone, '<input name="phone" type="tel" inputmode="tel" dir="ltr" required maxlength="24" autocomplete="tel">', "phone") + field(T.email, '<input name="email" type="email" required autocomplete="email">', "email") +
       field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="new-password">', "password") +
       '<p class="acc-sub acc-terms-buyer" style="margin:0">' + (EN ? 'By creating an account you agree to the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/terms/">terms of use</a> and the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/privacy/">privacy policy</a>.'
         : 'بإنشاء الحساب أنت توافق على <a class="acc-link" style="margin:0" target="_blank" href="/policies/terms/">شروط الاستخدام</a> و<a class="acc-link" style="margin:0" target="_blank" href="/policies/privacy/">سياسة الخصوصية</a>.') + "</p>" +
@@ -897,8 +929,10 @@
     }
     fin.email.addEventListener("input", forgotHref); forgotHref();
     fin.onsubmit = function (e) {
-      e.preventDefault(); var n = fin.querySelector(".acc-note");
+      e.preventDefault(); var n = fin.querySelector(".acc-note"), sbtn = fin.querySelector('button[type="submit"]');
+      if (sbtn.disabled) return; sbtn.disabled = true;
       sb.auth.signInWithPassword({ email: fin.email.value.trim(), password: fin.password.value }).then(function (r) {
+        sbtn.disabled = false;
         if (r.error && /not confirmed/i.test(r.error.message)) {
           msg(n, T.notConfirmed, true);
           var rb = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.resend + "</button>");
@@ -913,10 +947,29 @@
       });
     };
     box.querySelector('[data-f="up"]').onsubmit = function (e) {
-      e.preventDefault(); var f = e.target, n = f.querySelector(".acc-note");
-      sb.auth.signUp({ email: f.email.value.trim(), password: f.password.value,
-        options: { data: { full_name: f.full_name.value.trim(), phone: f.phone.value.trim(), kind: f.kind.value === "customer" ? "customer" : "partner" }, emailRedirectTo: location.origin + location.pathname } })
-        .then(function (r) { if (r.error) return msg(n, fail(r.error), true); msg(n, T.regDone); f.reset(); });
+      e.preventDefault(); var f = e.target, n = f.querySelector(".acc-note"), btn = f.querySelector('button[type="submit"]');
+      if (btn.disabled) return;                       // a double tap used to send two sign-ups; the second failed and looked like an error
+      var buyer = f.kind.value === "customer", ph = normPhone(f.phone.value), em = f.email.value.trim().toLowerCase();
+      f.phone.value = ph;
+      if ((!buyer || ph) && !phoneOk(ph)) { f.phone.focus(); return msg(n, T.phoneBad, true); }
+      var dom = em.split("@")[1] || "";
+      if (TYPO[dom]) { f.email.focus(); return msg(n, fmt(T.emailTypo, dom, TYPO[dom]), true); }
+      var vid = ""; try { vid = localStorage.getItem("infa_vid") || ""; } catch (x) {}
+      btn.disabled = true; n.hidden = true;
+      sb.auth.signUp({ email: em, password: f.password.value,
+        options: { data: { full_name: f.full_name.value.trim(), phone: ph, kind: buyer ? "customer" : "partner", vid: vid.slice(0, 40) }, emailRedirectTo: location.origin + location.pathname } })
+        .then(function (r) {
+          btn.disabled = false;
+          if (r.error) return msg(n, fail(r.error), true);
+          msg(n, fmt(T.regSent, em)); f.reset(); kindSync();
+          var rb = h('<button type="button" class="infa-btn infa-btn--ghost" disabled>' + T.resend + "</button>"); n.after(rb);
+          setTimeout(function () { rb.disabled = false; }, 61000);
+          rb.onclick = function () {
+            rb.disabled = true;
+            sb.auth.resend({ type: "signup", email: em, options: { emailRedirectTo: location.origin + location.pathname } })
+              .then(function (x) { msg(n, x.error ? fail(x.error) : T.resent, !!x.error); if (x.error) rb.disabled = false; else rb.remove(); });
+          };
+        });
     };
   }
 
@@ -1324,7 +1377,7 @@
   function profileForm(onSent) {
     var so = profile.socials || {};
     var f = h('<form class="acc-card acc-form">' +
-      '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" maxlength="15"'), "phone") + "</div>" +
+      '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" dir="ltr" maxlength="24"'), "phone") + "</div>" +
       '<div class="acc-2">' + field(T.brandAr, input("brand_ar", profile.brand_ar, ' maxlength="40"'), "brand_ar") + field(T.brandEn, input("brand_en", profile.brand_en, ' dir="ltr" maxlength="40"'), "brand_en") + "</div>" +
       '<div class="acc-2">' + field(T.bioAr, area("bio_ar", "", ' maxlength="400" rows="3"'), "bio") + field(T.bioEn, area("bio_en", "", ' dir="ltr" maxlength="400" rows="3"'), "bio_en") + "</div>" +
       field(T.handle, input("handle", "", ' dir="ltr" maxlength="30" placeholder="@"'), "handle") +
@@ -1342,7 +1395,7 @@
       var socials = {}; SOCIALS.forEach(function (s) { var v = f["s_" + s[0]].value.trim(); if (v) socials[s[0]] = v; });
       var payload = { socials: socials };
       ["brand_ar", "brand_en", "bio_ar", "bio_en", "handle"].forEach(function (k) { if (f[k].value.trim()) payload[k] = f[k].value.trim(); });
-      sb.from("profiles").update({ full_name: f.full_name.value.trim(), phone: f.phone.value.trim() }).eq("id", me.id).then(function () {
+      sb.from("profiles").update({ full_name: f.full_name.value.trim(), phone: normPhone(f.phone.value) }).eq("id", me.id).then(function () {
         return upload(f.logo.files, "partner-logos", "logo");
       }).then(function (logo) {
         if (logo.length) payload.logo_path = logo[0];
@@ -1365,13 +1418,13 @@
     var a = h('<form class="acc-card acc-form"><h3 class="acc-h3">' + T.contactT + "</h3>" +
       '<div class="acc-avatar-row">' + (pic ? '<img class="acc-avatar acc-avatar--lg" src="' + esc(pic) + '" alt="">' : '<span class="acc-avatar acc-avatar--lg acc-avatar--empty"></span>') +
       field(T.avatar, dropzone("avatar", "image/png,image/jpeg,image/webp", false, T.addAvatar), "avatar") + "</div>" +
-      '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' required maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" required maxlength="15"'), "phone") + "</div>" +
+      '<div class="acc-2">' + field(T.name, input("full_name", profile.full_name, ' required maxlength="80"'), "full_name") + field(T.phone, input("phone", profile.phone, ' type="tel" dir="ltr" required maxlength="24"'), "phone") + "</div>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.saveChanges + '</button><p class="acc-note" hidden></p></form>');
     wireDrops(a);
     a.onsubmit = function (e) {
       e.preventDefault(); var n = a.querySelector(".acc-note"), btn = a.querySelector("button[type=submit]"); btn.disabled = true; msg(n, T.loading);
       upload(a.avatar.files, "partner-logos", "avatar").then(function (paths) {
-        var upd = { full_name: a.full_name.value.trim(), phone: a.phone.value.trim() };
+        var upd = { full_name: a.full_name.value.trim(), phone: normPhone(a.phone.value) };
         if (paths.length) upd.avatar_path = paths[0];
         return sb.from("profiles").update(upd).eq("id", me.id).select("*").single();
       }).then(function (r) {
@@ -1455,9 +1508,11 @@
         sb.from("order_private").select("*"),
         sb.from("banned_identities").select("*").order("created_at", { ascending: false }),
         sb.from("password_help").select("*").eq("status", "open").order("created_at", { ascending: false }),
+        sb.rpc("admin_people_status"),
       ]).then(function (r) {
         D = { people: r[0].data || [], products: r[1].data || [], stats: r[2].data || [], queue: r[3].data || [],
-              orders: r[4].data || [], priv: r[5].data || [], bans: r[6].data || [], help: r[7].data || [] };
+              orders: r[4].data || [], priv: r[5].data || [], bans: r[6].data || [], help: r[7].data || [], status: {} };
+        (r[8] && r[8].data || []).forEach(function (x) { D.status[x.id] = x; });
         PEOPLE = D.people;
       });
     }
@@ -1574,7 +1629,7 @@
           } }));
           if (!q) body.appendChild(linkForm(D, function () { reload("products"); }));
         }
-        if (k === "partners") body.appendChild(partners(Object.assign({}, D, { people: V.people, help: V.help, openFile: function (p) { partnerFile(p); } }), function () { reload("partners"); }));
+        if (k === "partners") body.appendChild(partners(Object.assign({}, D, { status: D.status, people: V.people, help: V.help, openFile: function (p) { partnerFile(p); } }), function () { reload("partners"); }));
         if (k === "bans") body.appendChild(bans(Object.assign({}, D, { bans: V.bans }), function () { reload("bans"); }));
         if (k === "visits") body.appendChild(visitsView(D));
         if (k === "stats") body.appendChild(statsReport(D));
@@ -1870,7 +1925,38 @@
     "Africa/Cairo": "EG", "Asia/Amman": "JO", "Asia/Baghdad": "IQ", "Asia/Beirut": "LB", "Asia/Damascus": "SY", "Asia/Aden": "YE", "Africa/Khartoum": "SD",
     "Africa/Casablanca": "MA", "Africa/Algiers": "DZ", "Africa/Tunis": "TN", "Africa/Tripoli": "LY", "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Europe/Istanbul": "TR",
     "Europe/London": "GB", "Europe/Berlin": "DE", "Europe/Paris": "FR", "Asia/Karachi": "PK", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dhaka": "BD",
-    "Asia/Manila": "PH", "Asia/Jakarta": "ID", "Africa/Addis_Ababa": "ET", "Africa/Nairobi": "KE" };
+    "Asia/Manila": "PH", "Asia/Jakarta": "ID", "Africa/Addis_Ababa": "ET", "Africa/Nairobi": "KE",
+    "Europe/Madrid": "ES", "Europe/Rome": "IT", "Europe/Amsterdam": "NL", "Europe/Brussels": "BE", "Europe/Vienna": "AT", "Europe/Zurich": "CH", "Europe/Stockholm": "SE", "Europe/Dublin": "IE",
+    "Europe/Moscow": "RU", "Europe/Athens": "GR", "Asia/Nicosia": "CY", "Asia/Tehran": "IR", "Asia/Kabul": "AF", "Asia/Tashkent": "UZ", "Asia/Baku": "AZ",
+    "Asia/Shanghai": "CN", "Asia/Hong_Kong": "HK", "Asia/Tokyo": "JP", "Asia/Seoul": "KR", "Asia/Singapore": "SG", "Asia/Kuala_Lumpur": "MY", "Asia/Bangkok": "TH", "Asia/Colombo": "LK", "Asia/Kathmandu": "NP",
+    "Africa/Lagos": "NG", "Africa/Johannesburg": "ZA", "Africa/Mogadishu": "SO", "Africa/Djibouti": "DJ", "Africa/Nouakchott": "MR",
+    "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US", "America/Phoenix": "US", "America/Detroit": "US", "America/Toronto": "CA", "America/Vancouver": "CA",
+    "America/Mexico_City": "MX", "America/Sao_Paulo": "BR", "America/Argentina/Buenos_Aires": "AR", "America/Bogota": "CO", "America/Lima": "PE", "America/Santiago": "CL",
+    "Australia/Sydney": "AU", "Australia/Melbourne": "AU", "Australia/Perth": "AU", "Pacific/Auckland": "NZ" };
+  var GCC = ["SA", "AE", "KW", "QA", "BH", "OM"];
+  function regionName(cc) { try { return new Intl.DisplayNames([EN ? "en" : "ar"], { type: "region" }).of(cc); } catch (e) { return cc; } }
+  // one row per country (several time zones can be one country); the six Gulf countries always show, even at 0
+  function countryRows(rows) {
+    var m = {}, add = function (k, n) { m[k] = (m[k] || 0) + n; };
+    GCC.forEach(function (cc) { m[regionName(cc)] = 0; });
+    (rows || []).forEach(function (r) { add(countryName(r.k), Number(r.n || 0)); });
+    var gcc = GCC.map(regionName);
+    return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; })
+      .sort(function (a, b) { return (b.n - a.n) || (gcc.indexOf(a.k) > -1 ? -1 : 0) - (gcc.indexOf(b.k) > -1 ? -1 : 0); });
+  }
+  var SOUTH = /^America\/(Sao_Paulo|Argentina|Buenos_Aires|Bogota|Lima|Santiago|Caracas|La_Paz|Montevideo|Asuncion|Guayaquil|Cayenne|Paramaribo|Guyana|Belem|Fortaleza|Recife|Manaus|Bahia|Cuiaba|Porto_Velho|Rio_Branco|Boa_Vista|Maceio|Araguaina|Campo_Grande|Santarem|Noronha|Punta_Arenas)/;
+  var CONT = EN ? { as: "Asia", af: "Africa", eu: "Europe", na: "North America", sa: "South America", oc: "Australia and Oceania", an: "Antarctica", x: "Unknown" }
+               : { as: "آسيا", af: "أفريقيا", eu: "أوروبا", na: "أمريكا الشمالية", sa: "أمريكا الجنوبية", oc: "أستراليا وأوقيانوسيا", an: "القارة القطبية الجنوبية", x: "غير معروف" };
+  function continentRows(rows) {
+    var m = {};
+    (rows || []).forEach(function (r) {
+      var tz = String(r.k || ""), c = /^Asia\/|^Indian\//.test(tz) ? "as" : /^Africa\//.test(tz) ? "af" : /^Europe\/|^Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)/.test(tz) ? "eu"
+        : SOUTH.test(tz) ? "sa" : /^America\/|^US\/|^Canada\//.test(tz) ? "na" : /^Australia\/|^Pacific\//.test(tz) ? "oc" : /^Antarctica\//.test(tz) ? "an" : "x";
+      m[c] = (m[c] || 0) + Number(r.n || 0);
+    });
+    return Object.keys(CONT).filter(function (c) { return (c !== "x" && c !== "an") || m[c]; }).map(function (c) { return { k: CONT[c], n: m[c] || 0 }; }).sort(function (a, b) { return b.n - a.n; });
+  }
+  function same(k) { return k; }
   function countryName(tz) {
     var cc = TZC[tz]; if (!cc) return tz ? (/^America\//.test(tz) ? (EN ? "Americas" : "الأمريكتين") : tz.split("/").pop().replace(/_/g, " ")) : "—";
     try { return new Intl.DisplayNames([EN ? "en" : "ar"], { type: "region" }).of(cc); } catch (e) { return cc; }
@@ -1908,7 +1994,7 @@
   }
   function bars(title, rows, label) {
     if (!rows || !rows.length) return "";
-    var max = Math.max.apply(null, rows.map(function (r) { return r.n; }));
+    var max = Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.n; })));
     return '<div class="acc-card acc-vbox"><h3 class="acc-h3">' + title + "</h3>" + rows.map(function (r) {
       return '<div class="acc-vrow"><span class="acc-vrow__k" title="' + esc(r.k || "") + '">' + esc(label(r.k)) + '</span><span class="acc-vrow__bar"><i style="width:' +
         Math.max(3, Math.round(r.n / max * 100)) + '%"></i></span><b>' + r.n.toLocaleString(EN ? "en-US" : "ar-SA") + "</b></div>";
@@ -1938,7 +2024,7 @@
             return '<span title="' + esc(d.day + " · " + d.views + " / " + d.visitors) + '"><i style="height:' + Math.max(2, Math.round(d.views / max * 100)) + '%"></i></span>';
           }).join("") + "</div></div>" +
           '<div class="acc-vgrid">' + bars(T.vT.groups, groups(v.sources), function (k) { return T.vT.g[k] || k; }) + bars(T.vT.sources, v.sources, srcName) + bars(T.vT.pages, v.pages, pageName) +
-          bars(T.vT.countries, v.countries, countryName) + bars(T.vT.devices, v.devices, function (k) { return T.vT.dev[k] || k || "—"; }) +
+          bars(T.vT.countries, countryRows(v.countries), same) + bars(T.vT.continents, continentRows(v.countries), same) + bars(T.vT.devices, v.devices, function (k) { return T.vT.dev[k] || k || "—"; }) +
           bars(T.vT.langs, v.langs, function (k) { return k || "—"; }) + "</div>";
       });
     }
@@ -1982,7 +2068,7 @@
           return '<span><em>' + nf(m.visitors) + '</em><i style="height:' + Math.max(3, Math.round(m.visitors / mmax * 100)) + '%"></i><small>' + m.m.slice(5) + "/" + m.m.slice(2, 4) + "</small></span>";
         }).join("") + "</div></div>" : "") +
         '<div class="acc-vgrid">' + bars(T.vT.groups, groups(v.sources), function (k) { return T.vT.g[k] || k; }) + bars(T.vT.sources, (v.sources || []).slice(0, 10), srcName) +
-        bars(T.vT.devices, v.devices, function (k) { return T.vT.dev[k] || k || "—"; }) + bars(T.vT.countries, v.countries, countryName) +
+        bars(T.vT.devices, v.devices, function (k) { return T.vT.dev[k] || k || "—"; }) + bars(T.vT.countries, countryRows(v.countries), same) + bars(T.vT.continents, continentRows(v.countries), same) +
         bars(T.sT.topProducts, top, function (k) { return k; }) + "</div>" +
         '<p class="acc-report__foot">' + T.sT.foot + "</p>";
       summary = [T.sT.title + " — " + day(d.generated_at), "",
@@ -2129,6 +2215,34 @@
       acts.appendChild(ok); hul.appendChild(li);
     });
     wrap.appendChild(hl);
+    // partners who created an account but never opened the confirmation link
+    var ST = D.status || {}, haveSt = Object.keys(ST).length > 0;
+    function seenLine(p) {
+      var st = ST[p.id]; if (!st) return "";
+      var on = isOnline(st);
+      return '<span class="acc-seen">' + T.joined + " " + esc(dtime(p.created_at)) + " · " + T.seen + " " +
+        (on ? '<i class="acc-live" aria-hidden="true"></i><b>' + T.online + "</b>" : esc(ago(lastSeen(st)))) + "</span>";
+    }
+    if (haveSt) {
+      var pend = D.people.filter(function (p) { return p.role === "partner" && ST[p.id] && !ST[p.id].confirmed_at; });
+      var pc = h('<div class="acc-card acc-pend" style="margin-bottom:16px"><h3 class="acc-h3">' + T.pendT + ' <span class="acc-count">' + pend.length + "</span></h3>" +
+        (pend.length ? '<p class="acc-guide" style="margin:4px 0 10px">' + T.pendG + '</p><ul class="acc-list"></ul>' : '<p class="acc-sub" style="margin:4px 0 0">' + T.pendNone + "</p>") + "</div>");
+      var pul = pc.querySelector("ul");
+      pend.forEach(function (p) {
+        var li = h('<li class="acc-req"><div><b>' + esc(p.full_name || "—") + (isOnline(ST[p.id]) ? ' <i class="acc-live" title="' + T.online + '"></i>' : "") + "</b><small>" +
+          [p.email ? '<bdi dir="ltr">' + esc(p.email) + "</bdi>" : "", p.phone ? '<bdi dir="ltr">' + esc(p.phone) + "</bdi>" : ""].filter(Boolean).join(" · ") + "</small>" + seenLine(p) +
+          '</div><div class="acc-actions"></div><p class="acc-note" hidden></p></li>');
+        var rb = h('<button type="button" class="infa-btn infa-btn--ghost">' + T.resend + "</button>"), n = li.querySelector(".acc-note");
+        rb.onclick = function () {
+          rb.disabled = true;
+          sb.auth.resend({ type: "signup", email: p.email, options: { emailRedirectTo: location.origin + "/account/" } })
+            .then(function (x) { msg(n, x.error ? fail(x.error) : T.resendDone, !!x.error); rb.disabled = false; });
+        };
+        if (p.email) li.querySelector(".acc-actions").appendChild(rb);
+        pul.appendChild(li);
+      });
+      wrap.appendChild(pc);
+    }
     wrap.appendChild(h(guide("partners")));
     var list = h('<ul class="acc-list acc-ptn"></ul>'); wrap.appendChild(list);
     var IC = {
@@ -2140,12 +2254,12 @@
       del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
     };
     function pbtn(icon, label, cls) { return h('<button type="button" class="acc-pbtn' + (cls ? " " + cls : "") + '" title="' + esc(label) + '">' + IC[icon] + "<span>" + label + "</span></button>"); }
-    D.people.filter(function (p) { return p.role === "partner"; }).forEach(function (p) {
+    D.people.filter(function (p) { return p.role === "partner" && !(ST[p.id] && !ST[p.id].confirmed_at); }).forEach(function (p) {
       var so = p.socials || {};
       var li = h('<li class="acc-req acc-prow' + (p.active ? "" : " is-off") + '"><div class="acc-prow__who"><span class="acc-prow__av" aria-hidden="true">' + esc((p.brand_ar || p.full_name || "؟").trim().charAt(0)) + "</span>" +
         '<div class="acc-prow__txt"><b>' + esc(p.brand_ar || p.full_name || "—") + ' <i class="acc-dot ' + (p.active ? "is-on" : "") + '" title="' + (p.active ? T.active : T.inactive) + '"></i><em>' + (p.active ? T.active : T.inactive) + "</em></b>" +
         "<small>" + [p.brand_ar ? p.full_name : "", p.phone ? '<bdi dir="ltr">' + esc(p.phone) + "</bdi>" : "", p.email ? '<bdi dir="ltr">' + esc(p.email) + "</bdi>" : ""].filter(Boolean).map(function (x) { return x.charAt(0) === "<" ? x : esc(x); }).join(" · ") +
-        (Object.keys(so).length ? " · " + esc(Object.keys(so).map(function (k) { return k + ": " + so[k]; }).join(" · ")) : "") + "</small></div></div>" +
+        (Object.keys(so).length ? " · " + esc(Object.keys(so).map(function (k) { return k + ": " + so[k]; }).join(" · ")) : "") + "</small>" + seenLine(p) + "</div></div>" +
         '<div class="acc-actions acc-prow__acts"></div><p class="acc-note" hidden></p></li>');
       var acts = li.querySelector(".acc-actions"), n = li.querySelector(".acc-note");
       var tog = pbtn(p.active ? "pause" : "play", p.active ? T.suspend : T.activate, p.active ? "" : "acc-pbtn--go");
@@ -2210,6 +2324,7 @@
   var changeHash = (location.hash.match(/[#&]email_change=([^&]+)/) || [])[1] || null;
   var flash = null;   // a message shown once on the next screen
   var linkError = /error_code=otp_expired|error=access_denied/.test(location.hash);
+  var beat = null;
   function start() {
     if (resetHash || recovering) return renderNewPassword(resetHash);
     root.innerHTML = '<p class="acc-msg">' + T.loading + "</p>";
@@ -2220,6 +2335,7 @@
         if (linkError) { linkError = false; history.replaceState(null, "", location.pathname); msg(root.querySelector('[data-f="in"] .acc-note'), T.linkBad, true); }
         return;
       }
+      if (!beat) { sb.rpc("touch_seen").then(function () {}, function () {}); beat = setInterval(function () { if (!document.hidden) sb.rpc("touch_seen").then(function () {}, function () {}); }, 60000); }
       return sb.from("profiles").select("*").eq("id", me.id).single().then(function (p) {
         profile = p.data || { full_name: "", role: "partner", active: false };
         try { localStorage.setItem("infa_name", profile.full_name || ""); localStorage.setItem("infa_role", profile.role || ""); } catch (e) {}   // the site assistant greets them by name
