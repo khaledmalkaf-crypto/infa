@@ -1011,16 +1011,10 @@ function bookingForm() {
       waField('Mobile', phone),
       waField('Email', email),
       WA_LINE,
-      waField('Project status', val('stage')),
-      waField('Project field', val('field')),
-      WA_LINE,
       waField('Preferred days', days.join(', ')),
       waField('Preferred time', times.join(', ')),
       waField('Meeting type', val('mode')),
     ];
-    const details = val('details');
-    if (details) lines.push(WA_LINE, '*About the project:*', plain(details));
-
     openWhatsApp(lines);
   });
 }
@@ -1108,5 +1102,5 @@ if (document.readyState === 'loading') {
 <script>window.INFA_SB={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="/shop-themes.js"></script>
-<script src="/account/app.js?v=98fd3f6f11"></script>
+<script src="/account/app.js?v=b6a86b3895"></script>
 </body></html>

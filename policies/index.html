@@ -799,16 +799,10 @@ function bookingForm() {
       waField('الجوال', phone),
       waField('الإيميل', email),
       WA_LINE,
-      waField('وضع المشروع', val('stage')),
-      waField('مجال المشروع', val('field')),
-      WA_LINE,
       waField('الأيام المناسبة', days.join('، ')),
       waField('الوقت المناسب', times.join('، ')),
       waField('طريقة الاجتماع', val('mode')),
     ];
-    const details = val('details');
-    if (details) lines.push(WA_LINE, '*نبذة عن المشروع:*', plain(details));
-
     openWhatsApp(lines);
   });
 }

@@ -531,7 +531,7 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
         <h2 class="infa-title">كل اللي يحتاجه ابتكارك، في مكان واحد</h2>
         <p class="infa-lead">من القطعة الميكانيكية لين التطبيق اللي يتحكم فيها. فريق واحد يفهم الصورة كاملة.</p>
       </div>
-      <div class="infa-bento">
+      <div class="infa-bento" id="infa-services">
         <a class="infa-card infa-card--w8 infa-card--tall" href="https://infa-ksa.com/ar/prototyping-riyadh/page-2100812474" data-reveal>
           <div class="infa-photo"><img src="/images/infa/team-bench.webp" alt="تصنيع النماذج الأولية" loading="lazy"></div>
           <span class="infa-card__ico">🛠️</span>
@@ -880,17 +880,8 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
   
   
 <section class="infa-sec infa-sec--ink" id="infa-book">
-  <div class="infa-wrap infa-book">
-    <div class="infa-book__info" data-reveal>
-      <span class="infa-eyebrow">احجز موعدك</span>
-      <h2 class="infa-title">خلنا نجلس ونسمع فكرتك</h2>
-      <p class="infa-lead">اختر الأيام والأوقات اللي تناسبك، وعبّي بياناتك. لما تضغط «أرسل» تنفتح لك محادثة واتساب جاهزة فيها كل التفاصيل، وفريق خدمة العملاء يؤكد معك الموعد.</p>
-      <div class="infa-book__contacts">
-        <a href="https://wa.me/966595833167" target="_blank" rel="noopener"><i>💬</i>0595833167</a>
-        <a href="#infa-book"><i>📍</i>الرياض · جلسات حضورية وعن بُعد</a>
-      </div>
-      <div class="infa-photo"><img src="/images/infa/team-lab.webp" alt="فريق معمل مصنع الابتكار" loading="lazy"></div>
-    </div>
+  <div class="infa-wrap infa-book" style="display:block;max-width:720px">
+    <p class="infa-book__where" data-reveal style="margin:0 0 16px;text-align:center;font-weight:700;font-size:15px;color:var(--ink-2,#5b6478)"><i>📍</i> الرياض · جلسات حضورية وعن بُعد</p>
 
     <form class="infa-form" id="infa-booking" novalidate data-reveal data-delay="100">
       <div class="infa-form__row">
@@ -898,31 +889,6 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
         <label class="f">الجوال <span>*</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
       </div>
       <label class="f">البريد الإلكتروني <span>*</span><input type="email" name="email" autocomplete="email" placeholder="name@example.com" dir="ltr"></label>
-      <div class="infa-form__row">
-        <label class="f">وين وصلت بمشروعك؟
-          <select name="stage">
-            <option>💡 عندي فكرة</option>
-            <option>📦 عندي مشروع جاهز</option>
-            <option>📜 عندي نموذج وأبي ملكية فكرية أو مستثمر</option>
-            <option>🎓 مشروع طلابي</option>
-            <option>📚 أبي ورشة أو دورة</option>
-            <option>🏢 مشروع لجهة أو شركة</option>
-          </select>
-        </label>
-        <label class="f">مجال المشروع
-          <select name="field">
-            <option>⚙️ ميكانيكي</option>
-            <option>🕹️ إلكتروني وبرمجي</option>
-            <option>🎨 تصميم منتج</option>
-            <option>🩺 طبي</option>
-            <option>📱 تطبيق جوال أو برنامج</option>
-            <option>📡 إنترنت الأشياء</option>
-            <option>🧠 ذكاء اصطناعي</option>
-            <option>🤔 ما أدري، ساعدوني</option>
-          </select>
-        </label>
-      </div>
-
       <span class="f" style="display:block;margin-top:16px;font-weight:700;font-size:14px">الأيام المناسبة <span style="color:#c0392b">*</span></span>
       <div class="infa-pills">
         
@@ -954,10 +920,6 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
           <option>📞 مكالمة هاتفية</option>
         </select>
       </label>
-      <label class="f">نبذة عن مشروعك (اختياري)
-        <textarea name="details" placeholder="اكتب جوهر الفكرة بشكل مختصر، بدون تفاصيل سرية"></textarea>
-      </label>
-
       <p class="infa-form__err" role="alert"></p>
       <button class="infa-btn infa-btn--amber" type="submit">أرسل وحدد موعدي عبر الواتساب ←</button>
       <p class="infa-form__note">🔒 بياناتك تنرسل لنا على الواتساب فقط، وما تنحفظ في أي مكان ثاني.</p>
@@ -1359,16 +1321,10 @@ function bookingForm() {
       waField('الجوال', phone),
       waField('الإيميل', email),
       WA_LINE,
-      waField('وضع المشروع', val('stage')),
-      waField('مجال المشروع', val('field')),
-      WA_LINE,
       waField('الأيام المناسبة', days.join('، ')),
       waField('الوقت المناسب', times.join('، ')),
       waField('طريقة الاجتماع', val('mode')),
     ];
-    const details = val('details');
-    if (details) lines.push(WA_LINE, '*نبذة عن المشروع:*', plain(details));
-
     openWhatsApp(lines);
   });
 }

@@ -802,16 +802,10 @@ function bookingForm() {
       waField('Mobile', phone),
       waField('Email', email),
       WA_LINE,
-      waField('Project status', val('stage')),
-      waField('Project field', val('field')),
-      WA_LINE,
       waField('Preferred days', days.join(', ')),
       waField('Preferred time', times.join(', ')),
       waField('Meeting type', val('mode')),
     ];
-    const details = val('details');
-    if (details) lines.push(WA_LINE, '*About the project:*', plain(details));
-
     openWhatsApp(lines);
   });
 }

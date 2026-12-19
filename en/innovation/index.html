@@ -545,7 +545,7 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
         <h2 class="infa-title">Everything your innovation needs, in one place</h2>
         <p class="infa-lead">From the mechanical part to the app that controls it. One team that understands the whole picture.</p>
       </div>
-      <div class="infa-bento">
+      <div class="infa-bento" id="infa-services">
         <a class="infa-card infa-card--w8 infa-card--tall" href="https://infa-ksa.com/ar/prototyping-riyadh/page-2100812474" data-reveal>
           <div class="infa-photo"><img src="/images/infa/team-bench.webp" alt="Prototype manufacturing" loading="lazy"></div>
           <span class="infa-card__ico">🛠️</span>
@@ -894,17 +894,8 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
   
   
 <section class="infa-sec infa-sec--ink" id="infa-book">
-  <div class="infa-wrap infa-book">
-    <div class="infa-book__info" data-reveal>
-      <span class="infa-eyebrow">Book your meeting</span>
-      <h2 class="infa-title">Let's sit down and hear your idea</h2>
-      <p class="infa-lead">Pick the days and times that suit you and fill in your details. When you press «Send», a ready WhatsApp chat opens with all the details, and our customer team confirms the meeting with you.</p>
-      <div class="infa-book__contacts">
-        <a href="https://wa.me/966595833167" target="_blank" rel="noopener"><i>💬</i>0595833167</a>
-        <a href="#infa-book"><i>📍</i>Riyadh · In-person and remote sessions</a>
-      </div>
-      <div class="infa-photo"><img src="/images/infa/team-lab.webp" alt="The INFA Innovation Lab team" loading="lazy"></div>
-    </div>
+  <div class="infa-wrap infa-book" style="display:block;max-width:720px">
+    <p class="infa-book__where" data-reveal style="margin:0 0 16px;text-align:center;font-weight:700;font-size:15px;color:var(--ink-2,#5b6478)"><i>📍</i> Riyadh · In-person and remote sessions</p>
 
     <form class="infa-form" id="infa-booking" novalidate data-reveal data-delay="100">
       <div class="infa-form__row">
@@ -912,31 +903,6 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
         <label class="f">Mobile <span>*</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
       </div>
       <label class="f">Email <span>*</span><input type="email" name="email" autocomplete="email" placeholder="name@example.com" dir="ltr"></label>
-      <div class="infa-form__row">
-        <label class="f">Where are you with your project?
-          <select name="stage">
-            <option>💡 I have an idea</option>
-            <option>📦 I have a ready project</option>
-            <option>📜 I have a prototype and want IP protection or an investor</option>
-            <option>🎓 Student project</option>
-            <option>📚 I want a workshop or course</option>
-            <option>🏢 Project for an organisation or company</option>
-          </select>
-        </label>
-        <label class="f">Project field
-          <select name="field">
-            <option>⚙️ Mechanical</option>
-            <option>🕹️ Electronics and software</option>
-            <option>🎨 Product design</option>
-            <option>🩺 Medical</option>
-            <option>📱 Mobile app or software</option>
-            <option>📡 Internet of Things</option>
-            <option>🧠 Artificial intelligence</option>
-            <option>🤔 Not sure, help me</option>
-          </select>
-        </label>
-      </div>
-
       <span class="f" style="display:block;margin-top:16px;font-weight:700;font-size:14px">Preferred days <span style="color:#c0392b">*</span></span>
       <div class="infa-pills">
         
@@ -968,10 +934,6 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
           <option>📞 Phone call</option>
         </select>
       </label>
-      <label class="f">About your project (optional)
-        <textarea name="details" placeholder="Describe the core of the idea briefly, without confidential details"></textarea>
-      </label>
-
       <p class="infa-form__err" role="alert"></p>
       <button class="infa-btn infa-btn--amber" type="submit">Send and book my meeting on WhatsApp →</button>
       <p class="infa-form__note">🔒 Your details are sent to us on WhatsApp only, and are not stored anywhere else.</p>
@@ -1373,16 +1335,10 @@ function bookingForm() {
       waField('Mobile', phone),
       waField('Email', email),
       WA_LINE,
-      waField('Project status', val('stage')),
-      waField('Project field', val('field')),
-      WA_LINE,
       waField('Preferred days', days.join(', ')),
       waField('Preferred time', times.join(', ')),
       waField('Meeting type', val('mode')),
     ];
-    const details = val('details');
-    if (details) lines.push(WA_LINE, '*About the project:*', plain(details));
-
     openWhatsApp(lines);
   });
 }
