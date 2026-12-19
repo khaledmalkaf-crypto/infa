@@ -403,7 +403,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 .plan__head{text-align:center;margin-bottom:28px}
 .plan__head h2{font-size:clamp(26px,3vw,38px);margin:0 0 6px;color:var(--ink);font-weight:700}
 .plan__head p{margin:0;color:var(--mute)}
-.plan__grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.plan__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .dr{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:16px 10px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:center;transition:border-color .2s,transform .2s}
 .dr:hover{border-color:var(--amber);transform:translateY(-2px)}
 .dr svg{width:28px;height:28px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -414,6 +414,10 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 .idea{padding:clamp(30px,4vw,48px) 0 0;text-align:center;background:var(--paper)}
 .idea h2{margin:0 0 6px;font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--ink)}
 .idea p{margin:0 auto;max-width:560px;color:var(--mute);font-size:16px;line-height:1.9}
+.idea__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;max-width:640px;padding:0;list-style:none}
+.idea__chips a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);color:var(--mute);font-size:12.5px;text-decoration:none;transition:border-color .15s,color .15s}
+.idea__chips a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.idea__chips a:hover{border-style:solid;border-color:var(--amber);color:var(--ink)}
 .gx__launch{position:absolute;inset-inline:12px;bottom:12px;display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-radius:16px;background:rgba(10,22,60,.82);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .gx__launch[hidden]{display:none}
 .gx__launch-t{font-size:15px;font-weight:700}
@@ -457,7 +461,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <div class="infa-promise">
       <div data-reveal><span class="e">🧪</span><b>1. A complete prototype</b><p>A prototype that works with all its features and its final look, ready to present and demo in front of any panel or investor.</p></div>
       <div data-reveal data-delay="100"><span class="e">📜</span><b>2. Patent and intellectual property</b><p>We draft and prepare your full application: the technical description, the drawings and the claims, then file it for you with the Saudi Authority for Intellectual Property (SAIP) through your account, follow up on it and respond to examination notes until a decision is issued. You have two options depending on your budget: a specialist IP law firm we work with, or an experienced IP procedures specialist at a lower cost.</p></div>
-      <div data-reveal data-delay="200"><span class="e">🤝</span><b>3. We find you an investor</b><p>Once the prototype is complete and you've secured the intellectual property, we present your innovation to the investors registered with us according to their field, and arrange the meeting with them. If an agreement is reached through us, we take a brokerage fee, and who pays it is agreed in advance.</p></div>
+      <div data-reveal data-delay="200"><span class="e">🤝</span><b>3. We find you an investor</b><p>بعد ما يكتمل النموذج وتحصل على الملكية الفكرية، نعرض ابتكارك على المستثمرين المسجلين عندنا حسب مجالهم، ونرتب لك اللقاء معهم. والتفاصيل نتفق عليها معك قبل أي خطوة.</p></div>
     </div>
 
     <div class="infa-guarantee infa-ip__note" data-reveal><span style="font-size:26px">🔒</span><p><b>Your idea is protected at every step:</b> a non-disclosure agreement before you share any details with us, and we never show your innovation to any investor before they sign a non-disclosure agreement.</p></div>
@@ -611,7 +615,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     </div>
 
     <div class="infa-ksa__foot" data-reveal data-delay="100">
-      <p><b>⏳ Where are we now?</b> We're currently in talks with the factories, and the official announcement is coming soon. If we connect you with a factory and manufacturing goes ahead through us, we take a brokerage fee, and who pays it is agreed in advance. Register your interest now to be among the first we contact.</p>
+      <p><b>⏳ Where are we now?</b> نحن الآن في مرحلة التفاهمات مع المصانع، والإعلان الرسمي قريب بإذن الله. سجّل اهتمامك من الحين وتكون من أول من نتواصل معهم.</p>
       <div class="infa-ksa__cta">
         <a class="infa-btn infa-btn--amber" href="https://wa.me/966595833167?text=%E3%80%90Local%20manufacturing%20interest%E3%80%91%20Hello%2C%20I%27d%20like%20to%20register%20my%20interest%20in%20manufacturing%20products%20at%20scale%20within%20the%20Kingdom." target="_blank" rel="noopener">Register your interest <i>→</i></a>
         <a class="infa-btn infa-btn--ghost" href="#infa-book">Book a meeting</a>
@@ -733,7 +737,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735">Get your innovation investor-ready</a>
     <a href="mailto:alkaf@lab.infa-ksa.com">Contact management:<br><bdi dir="ltr" style="white-space:nowrap">alkaf@lab.infa-ksa.com</bdi></a>
   </div>
-</div><div class="site-foot__copy"><nav class="site-foot__pol"><a href="/en/policies/privacy/">Privacy policy</a><a href="/en/policies/terms/">Terms and conditions</a><a href="/en/policies/returns/">Returns and exchanges</a><a href="/en/policies/shipping/">Shipping and pickup</a><a href="/en/policies/innovators/">Innovation services agreement</a><a href="/en/policies/partners/">Partnership agreement</a></nav>
+</div><div class="site-foot__copy"><nav class="site-foot__pol"><a href="/en/policies/privacy/">Privacy policy</a><a href="/en/policies/terms/">Terms and conditions</a><a href="/en/policies/returns/">Returns and exchanges</a><a href="/en/policies/shipping/">Shipping and pickup</a></nav>
   <span>© INFA Innovation Lab. All rights reserved.</span> <span class="site-foot__fl">Freelance document No. <bdi dir="ltr">FL-740951207</bdi></span></div></footer>
 <a class="wa-float" href="https://wa.me/966595833167" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <script>(function(){try{var c={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"},p=location.pathname;

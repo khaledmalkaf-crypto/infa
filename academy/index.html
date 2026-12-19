@@ -389,7 +389,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 .plan__head{text-align:center;margin-bottom:28px}
 .plan__head h2{font-size:clamp(26px,3vw,38px);margin:0 0 6px;color:var(--ink);font-weight:700}
 .plan__head p{margin:0;color:var(--mute)}
-.plan__grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.plan__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .dr{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:16px 10px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:center;transition:border-color .2s,transform .2s}
 .dr:hover{border-color:var(--amber);transform:translateY(-2px)}
 .dr svg{width:28px;height:28px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -400,6 +400,10 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 .idea{padding:clamp(30px,4vw,48px) 0 0;text-align:center;background:var(--paper)}
 .idea h2{margin:0 0 6px;font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--ink)}
 .idea p{margin:0 auto;max-width:560px;color:var(--mute);font-size:16px;line-height:1.9}
+.idea__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;max-width:640px;padding:0;list-style:none}
+.idea__chips a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);color:var(--mute);font-size:12.5px;text-decoration:none;transition:border-color .15s,color .15s}
+.idea__chips a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.idea__chips a:hover{border-style:solid;border-color:var(--amber);color:var(--ink)}
 .gx__launch{position:absolute;inset-inline:12px;bottom:12px;display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-radius:16px;background:rgba(10,22,60,.82);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .gx__launch[hidden]{display:none}
 .gx__launch-t{font-size:15px;font-weight:700}
@@ -614,7 +618,7 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
     <a href="https://infa-ksa.com/ar/investor-ready-innovation/page-1337090735">جهّز ابتكارك للمستثمر</a>
     <a href="mailto:alkaf@lab.infa-ksa.com">تواصل مع الإدارة:<br><bdi dir="ltr" style="white-space:nowrap">alkaf@lab.infa-ksa.com</bdi></a>
   </div>
-</div><div class="site-foot__copy"><nav class="site-foot__pol"><a href="/policies/privacy/">سياسة الخصوصية</a><a href="/policies/terms/">الشروط والأحكام</a><a href="/policies/returns/">الاستبدال والاسترجاع</a><a href="/policies/shipping/">الشحن والاستلام</a><a href="/policies/innovators/">اتفاقية خدمات الابتكار</a><a href="/policies/partners/">اتفاقية الشراكة</a></nav>
+</div><div class="site-foot__copy"><nav class="site-foot__pol"><a href="/policies/privacy/">سياسة الخصوصية</a><a href="/policies/terms/">الشروط والأحكام</a><a href="/policies/returns/">الاستبدال والاسترجاع</a><a href="/policies/shipping/">الشحن والاستلام</a></nav>
   <span>© معمل مصنع الابتكار. جميع الحقوق محفوظة.</span> <span class="site-foot__fl">وثيقة العمل الحر رقم <bdi dir="ltr">FL-740951207</bdi></span></div></footer>
 <a class="wa-float" href="https://wa.me/966595833167" aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <script>(function(){try{var c={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"},p=location.pathname;

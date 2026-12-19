@@ -12,6 +12,7 @@
   var T = EN ? {
     dockGuide: "Partner guide (PDF)", dockTerms: "Terms", dockAfter: "After the sale", dockMoney: "My money", dockT: "Partner help",
     partnerRulesH: "What you need to know as a partner", partnerRulesLink: "Read the full partnership agreement",
+    agreeH: "Partnership agreement", agreeErr: "We couldn't open the agreement. Check your connection and try again.", termsAgree: "I have read the partnership agreement and accept it.",
     partnerRules: ["Your price + the platform fee (usually 20 SAR per piece, negotiable) = the price customers pay.",
       "If you make it: send it to INFA within the making time; INFA ships it to the customer. You never ship to customers directly.",
       "If INFA makes it for you: tell us in advance so we stock the parts; parts, labour and profit are deducted from each sale.",
@@ -29,7 +30,7 @@
     kindQ: "Account type", kindBuyer: "Buyer (I buy and review products)", kindPartner: "Partner (I sell my products here)",
     buyerHi: "Your buyer account is ready. You can now write a review and add up to two photos on any product you bought.", toStore: "Go to the store", backTo: "Back to the product",
     signin: "Sign in", register: "Create an account", email: "Email", password: "Password", name: "Full name", phone: "Mobile",
-    signout: "Sign out", welcome: "Welcome", loading: "Loading…", save: "Save", send: "Send for approval", cancel: "Cancel",
+    signout: "Sign out", close: "Close", welcome: "Welcome", loading: "Loading…", save: "Save", send: "Send for approval", cancel: "Cancel",
     forgot: "Forgot your password? Message us on WhatsApp", newPass: "Choose a new password", setPass: "Save the new password",
     passSaved: "Your password was changed. You are signed in.", banned: "We can't create an account with this email or mobile number. Please contact us.",
     regDone: "Your account was created. We sent a confirmation link to your email: open it and your account is activated right away.",
@@ -96,6 +97,7 @@
   } : {
     dockGuide: "دليل الشريك (PDF)", dockTerms: "الشروط", dockAfter: "ما بعد البيع", dockMoney: "فلوسي وحسابي", dockT: "مساعدة الشريك",
     partnerRulesH: "أهم اللي يخصك كشريك", partnerRulesLink: "اقرأ اتفاقية الشراكة كاملة",
+    agreeH: "اتفاقية الشراكة", agreeErr: "ما قدرنا نفتح الاتفاقية. تأكد من الإنترنت وجرّب مرة ثانية.", termsAgree: "وقرأت اتفاقية الشراكة وأوافق عليها.",
     partnerRules: ["سعرك + رسوم المنصة (عادة 20 ر.س للقطعة، وتقبل التفاوض) = السعر اللي يدفعه العميل.",
       "إذا أنت تصنعه: ترسله للمعمل خلال مدة التصنيع، والمعمل يوصله للعميل. وما تشحن للعميل مباشرة.",
       "إذا المعمل يصنعه عنك: بلّغنا مسبقاً عشان نوفّر القطع، وتنخصم من كل بيعة تكلفة القطع وأجرة الصنع والربح.",
@@ -113,7 +115,7 @@
     kindQ: "نوع الحساب", kindBuyer: "مشتري (أشتري وأقيّم المنتجات)", kindPartner: "شريك (أبيع منتجاتي في المعمل)",
     buyerHi: "حساب المشتري جاهز. تقدر الحين تكتب رأيك وتضيف صورتين لأي منتج اشتريته.", toStore: "روح للمتجر", backTo: "ارجع للمنتج",
     signin: "تسجيل الدخول", register: "إنشاء حساب", email: "البريد الإلكتروني", password: "كلمة المرور", name: "الاسم الكامل", phone: "الجوال",
-    signout: "تسجيل الخروج", welcome: "أهلاً", loading: "جاري التحميل…", save: "حفظ", send: "أرسل للموافقة", cancel: "إلغاء",
+    signout: "تسجيل الخروج", close: "إغلاق", welcome: "أهلاً", loading: "جاري التحميل…", save: "حفظ", send: "أرسل للموافقة", cancel: "إلغاء",
     forgot: "نسيت كلمة السر؟ تواصل معنا على الواتساب", newPass: "اختر كلمة سر جديدة", setPass: "احفظ كلمة السر الجديدة",
     passSaved: "تغيّرت كلمة السر، وأنت داخل حسابك الحين.", banned: "ما نقدر ننشئ حساب بهذا الإيميل أو الرقم. تواصل معنا.",
     regDone: "انشأ حسابك. أرسلنا رابط تأكيد على إيميلك، افتحه ويتفعّل حسابك على طول.",
@@ -746,6 +748,7 @@
 
   var BUYER = /[?&]buyer=1/.test(location.search);
   var root = document.getElementById("acc");
+  if (root) root.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-agree]"); if (a) { e.preventDefault(); showAgreement(); } });
   var cfg = window.INFA_SB || {};
   if (!root) return;
   if (!cfg.url || !cfg.key || !window.supabase) { root.innerHTML = '<p class="acc-msg">' + T.notReady + "</p>"; return; }
@@ -856,8 +859,8 @@
       field(T.password, '<input name="password" type="password" required minlength="8" autocomplete="new-password">', "password") +
       '<p class="acc-sub acc-terms-buyer" style="margin:0">' + (EN ? 'By creating an account you agree to the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/terms/">terms of use</a> and the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/privacy/">privacy policy</a>.'
         : 'بإنشاء الحساب أنت توافق على <a class="acc-link" style="margin:0" target="_blank" href="/policies/terms/">شروط الاستخدام</a> و<a class="acc-link" style="margin:0" target="_blank" href="/policies/privacy/">سياسة الخصوصية</a>.') + "</p>" +
-      '<p class="acc-sub acc-terms-partner" style="margin:0">' + (EN ? 'By creating an account you agree to the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/partners/">partnership agreement</a> and the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/privacy/">privacy policy</a>.'
-        : 'بإنشاء الحساب أنت توافق على <a class="acc-link" style="margin:0" target="_blank" href="/policies/partners/">اتفاقية الشراكة</a> و<a class="acc-link" style="margin:0" target="_blank" href="/policies/privacy/">سياسة الخصوصية</a>.') + "</p>" +
+      '<p class="acc-sub acc-terms-partner" style="margin:0">' + (EN ? 'By creating an account you agree to the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/terms/">terms of use</a> and the <a class="acc-link" style="margin:0" target="_blank" href="/en/policies/privacy/">privacy policy</a>. The full partnership agreement opens inside your account, and you accept it before your first product.'
+        : 'بإنشاء الحساب أنت توافق على <a class="acc-link" style="margin:0" target="_blank" href="/policies/terms/">شروط الاستخدام</a> و<a class="acc-link" style="margin:0" target="_blank" href="/policies/privacy/">سياسة الخصوصية</a>. واتفاقية الشراكة كاملة تطلع لك داخل حسابك، وتوافق عليها قبل أول منتج.') + "</p>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.register + '</button><p class="acc-note" hidden></p></form></div>');
     root.appendChild(box);
     box.querySelectorAll(".acc-tabs button").forEach(function (b) {
@@ -984,15 +987,32 @@
     var L = EN ? "/en" : "", ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>"; };
     var el = h('<nav class="acc-dock" aria-label="' + T.dockT + '">' +
       '<a href="/guides/infa-partner-guide.pdf" download="INFA-partner-guide.pdf" target="_blank" rel="noopener">' + ic('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>') + "<span>" + T.dockGuide + "</span></a>" +
-      '<a href="' + L + '/policies/partners/" target="_blank" rel="noopener">' + ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>') + "<span>" + T.dockTerms + "</span></a>" +
+      '<button type="button" data-agree>' + ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>') + "<span>" + T.dockTerms + "</span></button>" +
       '<a href="' + L + '/policies/returns/" target="_blank" rel="noopener">' + ic('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>') + "<span>" + T.dockAfter + "</span></a>" +
-      '<button type="button">' + ic('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>') + "<span>" + T.dockMoney + "</span></button></nav>");
-    el.querySelector("button").onclick = onMoney;
+      '<button type="button" data-money>' + ic('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>') + "<span>" + T.dockMoney + "</span></button></nav>");
+    el.querySelector("[data-money]").onclick = onMoney;
+    el.querySelector("[data-agree]").onclick = showAgreement;
     return el;
   }
   function rulesBox(items, title, href, linkText) {
-    return h('<details class="acc-card acc-rules"><summary><b>' + title + "</b></summary><ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
-      '</ul><a class="acc-link" target="_blank" rel="noopener" href="' + href + '">' + linkText + "</a></details>");
+    var el = h('<details class="acc-card acc-rules"><summary><b>' + title + "</b></summary><ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+      '</ul><a class="acc-link" target="_blank" rel="noopener" href="' + (typeof href === "string" ? href : "#") + '">' + linkText + "</a></details>");
+    if (typeof href === "function") el.querySelector(".acc-link").onclick = function (e) { e.preventDefault(); href(); };
+    return el;
+  }
+  // the partnership agreement is not a public page: it opens here, for signed-in partners only
+  function showAgreement() {
+    var d = document.getElementById("acc-agree");
+    if (!d) {
+      d = h('<dialog id="acc-agree" class="acc-agree"><div class="acc-agree__bar"><b>' + T.agreeH + '</b><button type="button" class="acc-agree__x" aria-label="' + T.close + '">×</button></div><div class="acc-agree__body pol"><p class="acc-sub">' + T.loading + "</p></div></dialog>");
+      (root.closest(".infa") || document.body).appendChild(d);
+      d.querySelector(".acc-agree__x").onclick = function () { d.close(); };
+      d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+      fetch("/account/partner-agreement" + (EN ? ".en" : "") + ".html", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (t) { d.querySelector(".acc-agree__body").innerHTML = t; })
+        .catch(function () { d.querySelector(".acc-agree__body").innerHTML = '<p class="acc-sub">' + T.agreeErr + "</p>"; });
+    }
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   }
 
   // ---------------------------------------------------------------- buyer
@@ -1009,7 +1029,7 @@
     var body = h('<div class="acc-body"></div>'), cur = "products", q = "", timer;
     var bar = tabs(T.tabs, ["products", "orders", "submit", "profile", "requests", "settings"], function (k) { cur = k; show(k); });
     var fb = searchBox(T.findOwn);
-    root.appendChild(rulesBox(T.partnerRules, T.partnerRulesH, (EN ? "/en" : "") + "/policies/partners/", T.partnerRulesLink));
+    root.appendChild(rulesBox(T.partnerRules, T.partnerRulesH, showAgreement, T.partnerRulesLink));
     root.appendChild(bar); root.appendChild(fb.el); root.appendChild(body);
     root.appendChild(dock(function () { var b = bar.querySelector('[data-k="orders"]'); if (b) { b.click(); bar.scrollIntoView({ behavior: "smooth", block: "start" }); } }));
     fb.input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { q = fb.input.value.trim(); if (["products", "orders", "requests"].indexOf(cur) < 0) cur = "products"; show(cur); }, 200); });
@@ -1247,7 +1267,7 @@
       '<div class="acc-2">' + field(T.ipT, select("ip", [["", T.ipNone], ["patent", T.ipPatent], ["design", T.ipDesign]], ""), "ip") +
       field(T.ipNo, input("ip_no", "", ' dir="ltr" maxlength="40"')) + "</div>" +
       field(T.files, dropzone("files", "", true, T.addFiles), "files") +
-      contactWarn() + '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + "</span></label>" +
+      contactWarn() + '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + " " + T.termsAgree + ' <a href="#" class="acc-link" data-agree style="margin:0">' + T.partnerRulesLink + "</a></span></label>" +
       '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
     var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el); wireDrops(f); f.querySelector(".acc-lead-slot").replaceWith(leadPicker({ lead_max: 3, lead_min: 1, lead_unit: "day" })); splitLine(f, function () { return f.price.value; });
     var autoPrice = true, FEE = 20;
