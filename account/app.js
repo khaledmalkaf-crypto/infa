@@ -565,7 +565,7 @@
   var T5 = EN ? {
     addImgs: "Tap here to add photos", addFiles: "Tap here to add files", addLogo: "Tap here to add the logo", addAvatar: "Tap here to add your picture",
     dropSub: "or drag and drop them here", removeFile: "Remove", collection: "Section",
-    cols: { inventors: "Inventors' innovations", creators: "Celebrity & creator editions", artists: "Rare art pieces by artists", digital: "Software, apps & games for sale", infa: "Lab products" },
+    cols: { inventors: "Inventors' innovations", students: "Educational projects for students and schools", creators: "Celebrity & creator editions", artists: "Rare art pieces by artists", digital: "Software, apps & games for sale", infa: "Lab products" },
     handle: "Public account name (optional)",
     noEdit: "Published products can't be changed from here. To change one, tell INFA and they will update it for you.", askEdit: "Ask INFA on WhatsApp",
     thTitle: "My store's look", thGuide: "Choose how your store page looks to customers: a ready look, your own colours, or a background photo. It changes as soon as you save.",
@@ -593,7 +593,7 @@
   } : {
     addImgs: "اضغط هنا وأضف الصور", addFiles: "اضغط هنا وأضف الملفات", addLogo: "اضغط هنا وأضف الشعار", addAvatar: "اضغط هنا وأضف صورتك",
     dropSub: "أو اسحبها وأفلتها هنا", removeFile: "شيل", collection: "القسم",
-    cols: { inventors: "ابتكارات مبتكرين", creators: "إصدارات المشاهير والمؤثرين", artists: "منتجات فنية نادرة لفنانين", digital: "برامج وتطبيقات وألعاب للبيع", infa: "منتجات المعمل" },
+    cols: { inventors: "ابتكارات مبتكرين", students: "مشاريع تعليمية للطلاب والمدارس", creators: "إصدارات المشاهير والمؤثرين", artists: "منتجات فنية نادرة لفنانين", digital: "برامج وتطبيقات وألعاب للبيع", infa: "منتجات المعمل" },
     handle: "اسم الحساب الظاهر للعملاء (اختياري)",
     noEdit: "المنتجات المنشورة ما تتعدّل من هنا. إذا تبي تعدّل منتج منشور، بلّغ المعمل ويعدّله لك.", askEdit: "اطلب التعديل على الواتساب",
     thTitle: "مظهر متجري", thGuide: "اختر شكل صفحة متجرك اللي يشوفها الزبون: شكل جاهز، أو ألوان من اختيارك، أو صورة خلفية. يتغير على طول بعد الحفظ.",
@@ -625,7 +625,7 @@
   HINT.collection = EN ? ["r", "", "", "where customers find it in the store"] : ["r", "", "", "المكان اللي يلقاه فيه العميل في المتجر"];
   function fmt(t) { var a = [].slice.call(arguments, 1), i = 0; return String(t).replace(/%s/g, function () { return a[i++]; }); }
   function colSelect(val, withInfa) {
-    var keys = ["inventors", "creators", "artists", "digital"];
+    var keys = ["inventors", "students", "creators", "artists", "digital"];
     return select("collection", keys.map(function (k) { return [k, T.cols[k]]; }), val || "inventors");
   }
   // a confirmation window for anything that matters (and a box to tick when there's an extra choice)
