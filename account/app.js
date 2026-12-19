@@ -625,7 +625,7 @@
   HINT.collection = EN ? ["r", "", "", "where customers find it in the store"] : ["r", "", "", "المكان اللي يلقاه فيه العميل في المتجر"];
   function fmt(t) { var a = [].slice.call(arguments, 1), i = 0; return String(t).replace(/%s/g, function () { return a[i++]; }); }
   function colSelect(val, withInfa) {
-    var keys = ["inventors", "students", "creators", "artists", "digital"];
+    var keys = ["inventors", "students", "digital"];
     return select("collection", keys.map(function (k) { return [k, T.cols[k]]; }), val || "inventors");
   }
   // a confirmation window for anything that matters (and a box to tick when there's an extra choice)
