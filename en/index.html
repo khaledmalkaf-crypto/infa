@@ -461,15 +461,22 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
 .plan__head{text-align:center;margin-bottom:28px}
 .plan__head h2{font-size:clamp(26px,3vw,38px);margin:0 0 6px;color:var(--ink);font-weight:700}
 .plan__head p{margin:0;color:var(--mute)}
-.plan__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.dr{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .25s,transform .25s}
+.plan__grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.dr{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:16px 10px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:center;transition:border-color .2s,transform .2s}
 .dr:hover{border-color:var(--amber);transform:translateY(-2px)}
-.dr svg{width:30px;height:30px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
-.dr b{font-size:17px;font-weight:700;line-height:1.5;padding-inline-end:18px}.dr span{font-size:14.5px;line-height:1.8;color:var(--mute)}
-.dr i{position:absolute;top:22px;inset-inline-end:22px;font-style:normal;color:var(--mute);transition:transform .25s}
-.dr:hover i{transform:translateX(-4px);color:var(--amber)}
-@media(max-width:900px){.plan__grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.plan__grid{grid-template-columns:1fr}.dr{padding:18px}}
+.dr svg{width:28px;height:28px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dr b{font-size:14px;font-weight:700;line-height:1.55}
+.plan{padding-block:clamp(36px,5vw,60px)!important}.plan__head{margin-bottom:20px}
+@media(max-width:1000px){.plan__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.plan__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dr{flex-direction:row;justify-content:flex-start;text-align:start;padding:12px 12px}.dr svg{width:24px;height:24px}.dr b{font-size:13.5px}}
+.idea{padding:clamp(30px,4vw,48px) 0 0;text-align:center;background:var(--paper)}
+.idea h2{margin:0 0 6px;font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--ink)}
+.idea p{margin:0 auto;max-width:560px;color:var(--mute);font-size:16px;line-height:1.9}
+.gx__launch{position:absolute;inset-inline:12px;bottom:12px;display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-radius:16px;background:rgba(10,22,60,.82);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gx__launch[hidden]{display:none}
+.gx__launch-t{font-size:15px;font-weight:700}
+.gx__launch-c{font-size:13.5px;opacity:.92;font-variant-numeric:tabular-nums}.gx__launch-c b{font-weight:700;color:#9db8ff}
+.gx__launch-p{font-size:13.5px;line-height:1.7;opacity:.95}.gx__launch-p a{color:#9db8ff;font-weight:700;text-decoration:none;white-space:nowrap}
 .about{padding-top:0}.about__in{max-width:820px;text-align:center}.about__in p{color:var(--mute);font-size:16px;line-height:2;margin:0}.about__in b{color:var(--ink)}
 /* ---------- simple pages (factories, partners) ---------- */
 .sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:8px 0 10px}
@@ -500,7 +507,12 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
       <a class="gx__all" href="/en/store/">The whole store ←</a>
     </div>
     <figure class="gx__stage" aria-live="polite">
-      <div class="gx__frame"><img class="gx__img" src="/images/store/wooden-desk-organizer-mxe799c7-1.jpeg" alt="صينية (تلال) الخشبية"><span class="gx__ip" hidden>★ <b></b></span></div>
+      <div class="gx__frame"><img class="gx__img" src="/images/store/wooden-desk-organizer-mxe799c7-1.jpeg" alt="صينية (تلال) الخشبية"><span class="gx__ip" hidden>★ <b></b></span>
+        <div class="gx__launch" >
+          <span class="gx__launch-t">Our store is new: it launched on 19 December 2026</span>
+          <span class="gx__launch-c" data-since="2026-12-19T00:00:00+03:00"><b>0</b> days and<b>00:00:00</b> since launch</span>
+          <span class="gx__launch-p">and we're waiting for the first innovation you list, partner. <a href="/en/account/">Be the first partner →</a></span>
+        </div></div>
       <figcaption class="gx__cap">
         <span class="gx__brand">NABI lab</span>
         <b class="gx__name">صينية (تلال) الخشبية</b>
@@ -517,18 +529,21 @@ var l=document.querySelector('.site-head__lang');if(l){var p=location.pathname,e
   
   <a class="gx__down" href="#plan" aria-label="Scroll to the options">What do you plan to do today? <i>↓</i></a>
 </section>
-<script>window.GX=[{"n": "صينية (تلال) الخشبية", "t": "منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل", "p": 270, "img": "/images/store/wooden-desk-organizer-mxe799c7-1.jpeg", "ip": "", "ipn": "", "s": "Made to order", "st": "made", "b": "NABI lab", "u": "/store/wooden-desk-organizer/", "k": ""}];</script><section class="pz" aria-label="Be our partner"><div class="infa-wrap">
+<script>window.GX=[{"n": "صينية (تلال) الخشبية", "t": "منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل", "p": 270, "img": "/images/store/wooden-desk-organizer-mxe799c7-1.jpeg", "ip": "", "ipn": "", "s": "Made to order", "st": "made", "b": "NABI lab", "u": "/store/wooden-desk-organizer/", "l": 1, "k": ""}];</script><section class="pz" aria-label="Be our partner"><div class="infa-wrap">
   <div class="pz__box">
     <div class="pz__txt"><b>Be our partner</b><span>Show your innovations</span>
       <strong>Your invention exists... and the market is waiting.</strong>
-      <p>Don't wait for someone else to decide when your innovation sees the light. Show it in our store at your own price, and let the views and orders prove it has a market, to customers and investors.</p>
-      <p>No capital and no warehouse: you can make it to order, and we sell, ship and handle the warranty.</p></div>
+      <p>A small tech market of rare ideas: show anything you design, program and build yourself. A 3D printer, a robot arm, a familiar device with your own design, a graduation project, or a tech display model like a space-style car for a school lab or events. Engineer, programmer or student, and not sure where to sell it? This is the place. You don't need a patent to list; and if you have a patent or industrial design, your product gets a gold star and reaches investors.</p>
+      <p>List it at your own price, and let the views and requests prove it has a market, to customers and investors. No capital and no warehouse: you can make it to order, and we sell, ship and handle the warranty.</p></div>
     <div class="pz__act"><a class="infa-btn infa-btn--amber" href="/en/account/">Start today: create a partner account <i>→</i></a><a class="pz__more" href="/en/partners/">How the partnership works</a>
       <small>For tech products: robots, electronics, programmed devices, or any innovation protected by a patent or industrial design.</small></div>
   </div>
 </div></section><section class="infa-sec plan" id="plan"><div class="infa-wrap">
   <div class="plan__head"><h2>What do you plan to do today?</h2><p>Choose your door; your first step starts here.</p></div>
-  <div class="plan__grid"><a class="dr" href="/en/partners/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Put your product up for sale today</b><span>Be our partner: you set your price, and we sell, ship and handle the warranty.</span><i>→</i></a><a class="dr" href="/en/innovation/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><b>Test the demand for your idea at the lowest cost</b><span>A quick prototype you show people, so you know before you spend on manufacturing.</span><i>→</i></a><a class="dr" href="/en/innovation/#infa-services"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><b>Start manufacturing with us</b><span>Design, electronics, programming, 3D printing and CNC, under one roof.</span><i>→</i></a><a class="dr" href="/en/investors/#infa-ip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><b>Protect your invention before someone beats you to it</b><span>We draft the patent application, file it and follow it up to the decision.</span><i>→</i></a><a class="dr" href="/en/investors/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Find your next innovation and invest in it</b><span>Innovations with tested prototypes and intellectual property, under an NDA.</span><i>→</i></a><a class="dr" href="/en/factories/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V6h6v15H3z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg><b>Is your factory looking for a new product?</b><span>Ready innovations you manufacture, with a share of the profits for the inventor.</span><i>→</i></a><a class="dr" href="/en/store/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg><b>Own a piece no one else has</b><span>Rare tech devices, hand-built and programmed; some are patent-protected.</span><i>→</i></a><a class="dr" href="/en/academy/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><b>Build your first robot with your own hands</b><span>Hands-on workshops and courses where you leave with a real project.</span><i>→</i></a></div>
+  <div class="plan__grid"><a class="dr" href="/en/partners/" title="Be our partner: you set your price, and we sell, ship and handle the warranty."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Put your product up for sale today</b></a><a class="dr" href="/en/innovation/" title="A quick prototype you show people, so you know before you spend on manufacturing."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><b>Test the demand for your idea at the lowest cost</b></a><a class="dr" href="/en/innovation/#infa-services" title="Design, electronics, programming, 3D printing and CNC, under one roof."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><b>Start manufacturing with us</b></a><a class="dr" href="/en/investors/#infa-ip" title="We draft the patent application, file it and follow it up to the decision."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg><b>Protect your invention before someone beats you to it</b></a><a class="dr" href="/en/investors/" title="Innovations with tested prototypes and intellectual property, under an NDA."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Find your next innovation and invest in it</b></a><a class="dr" href="/en/factories/" title="Ready innovations you manufacture, with a share of the profits for the inventor."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V6h6v15H3z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg><b>Is your factory looking for a new product?</b></a><a class="dr" href="/en/store/" title="Rare tech devices, hand-built and programmed; some are patent-protected."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg><b>Own a piece no one else has</b></a><a class="dr" href="/en/academy/" title="Hands-on workshops and courses where you leave with a real project."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><b>Build your first robot with your own hands</b></a></div>
+</div></section><section class="idea" aria-label="Is your product still an idea?"><div class="infa-wrap">
+  <h2>Is your product still an idea?</h2>
+  <p>Let's turn it into a product, and see its market with us. Pick the stage you've reached below and book your meeting.</p>
 </div></section><section class="infa-sec about"><div class="infa-wrap about__in">
   <p><b>INFA Innovation Lab</b> A team of programmers, engineers and designers in Riyadh, with field experts as part of our team. We turn ideas into real products, protect innovations and bring them to investors and factories, and our store shows innovative products made by the lab and its partners.</p>
 </div></section>
@@ -632,6 +647,7 @@ function show(i){var d=D[i];if(!d)return;cur=i;
  q('.gx__brand').textContent=d.b;q('.gx__name').textContent=d.n;q('.gx__tag').textContent=d.t;
  q('.gx__price').innerHTML=d.p+'<small>SAR</small>';q('.gx__st').textContent=d.s;
  var ip=q('.gx__ip');ip.hidden=!d.ip;ip.querySelector('b').textContent=d.ipn;
+ var la=q('.gx__launch');if(la)la.hidden=!d.l;
  q('[data-a=buy]').href=d.u;
  var own=q('[data-a=own]'),inv=q('[data-a=inv]');own.hidden=inv.hidden=!d.ip;
  own.href=msg('Buying an innovation',d,'Hello, I\'d like to buy this whole innovation from its owner.');
@@ -646,7 +662,11 @@ g.addEventListener('mouseenter',stop);g.addEventListener('mouseleave',play);
  [].forEach.call(g.querySelectorAll('.gx__lens button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
  var k=b.dataset.k;picks.forEach(function(p){p.hidden=!!k&&(' '+p.dataset.k+' ').indexOf(' '+k+' ')<0;});
  var v=visible();if(v.length)show(+v[0].dataset.i);play();});});
-show(0);play();})();</script></div></main>
+show(0);play();
+var lc=q('.gx__launch-c');if(lc){var t0=Date.parse(lc.dataset.since),b=lc.querySelectorAll('b'),z=function(n){return(n<10?'0':'')+n;};
+ var tick=function(){var s=Math.max(0,Math.floor((Date.now()-t0)/1000)),dd=Math.floor(s/86400);s%=86400;
+  b[0].textContent=dd;b[1].textContent=z(Math.floor(s/3600))+':'+z(Math.floor(s%3600/60))+':'+z(s%60);};tick();setInterval(tick,1000);}
+})();</script></div></main>
 <script>
 /* old links like lab.infa-ksa.com/#infa-paths now live on the section pages */
 (function(){var m={"infa-services": "/innovation/", "infa-paths": "/innovation/", "infa-experts": "/innovation/", "infa-faq": "/innovation/", "infa-lab": "/innovation/", "infa-ip": "/investors/", "infa-investors": "/investors/", "infa-ksa": "/investors/", "infa-book": "/"},h=location.hash.slice(1);if(h&&!document.getElementById(h)&&m[h]&&m[h]!=='/'){location.replace(m[h]+'#'+h);}})();
