@@ -1958,6 +1958,7 @@
   }
   function same(k) { return k; }
   function countryName(tz) {
+    if (!tz || /^(Etc\/|UTC|GMT|Universal|Zulu)/.test(tz)) return EN ? "Unknown" : "غير معروف";
     var cc = TZC[tz]; if (!cc) return tz ? (/^America\//.test(tz) ? (EN ? "Americas" : "الأمريكتين") : tz.split("/").pop().replace(/_/g, " ")) : "—";
     try { return new Intl.DisplayNames([EN ? "en" : "ar"], { type: "region" }).of(cc); } catch (e) { return cc; }
   }
