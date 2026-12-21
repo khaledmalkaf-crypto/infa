@@ -42,6 +42,7 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
 .site-head__in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:24px}
 .site-head__logo img{height:22px;display:block}
 .site-head__logo{display:flex;align-items:center;gap:10px;direction:ltr}
+.site-head__name{display:flex;flex-direction:column;align-items:center;gap:3px}.site-head__name small{font-size:10.5px;line-height:1;font-weight:700;letter-spacing:.34em;margin-right:-.34em;color:#9a5f0a}[data-theme="dark"] .site-head__name small{color:#f3b552}
 .site-head__logo img.site-head__mark{height:40px;width:auto;border-radius:7px;filter:none!important}
 .site-head nav{display:flex;gap:22px;margin-inline-start:auto;font:600 15px 'IBM Plex Sans Arabic'}
 .site-head nav a{color:#1d1d1f;text-decoration:none;opacity:.8;transition:opacity .2s}
@@ -71,6 +72,7 @@ body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background
 .site-head nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:6px;padding:8px 0 6px}
 .site-head.is-open nav{display:flex}.site-head nav a{font-size:17px;padding:12px 14px;border-radius:14px;opacity:1;background:#fff}
 .site-head nav a.is-here{box-shadow:inset -3px 0 0 #e39b2d}.site-head__inv,.site-head__cta{text-align:center}.site-foot__in{grid-template-columns:1fr}}
+@media(max-width:860px){.site-head__name small{font-size:9px;letter-spacing:.28em;margin-right:-.28em}}
 @media(max-width:380px){.site-head__logo img{height:17px}.site-head__logo img.site-head__mark{height:32px}.site-head__logo{gap:7px}}
 .infa-ip .infa-promise{grid-template-columns:repeat(3,1fr)}
 .infa-ip__note,.infa-ip__cta{margin-top:22px;justify-content:center}
@@ -392,7 +394,7 @@ html[lang=en] .ph h1,html[lang=en] .lh h1{letter-spacing:-.01em}
 </head>
 <body>
 <header class="site-head"><div class="site-head__in">
-  <a class="site-head__logo" href="/en/"><img class="site-head__mark" src="/logo-lab.webp" alt="" width="53" height="40"><img src="/logo.png" alt="INFA Innovation Lab"></a>
+  <a class="site-head__logo" href="/en/"><img class="site-head__mark" src="/logo-lab.webp" alt="" width="53" height="40"><span class="site-head__name"><img src="/logo.png" alt="INFA Innovation Lab"><small lang="en">SINCE 2007</small></span></a>
   <div class="site-head__tools">
     <a class="site-head__lang site-head__search" href="/en/search/" aria-label="Search the site" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></a>
     <a class="site-head__lang" href="/" hreflang="ar" lang="ar" title="العربية">ع</a>
