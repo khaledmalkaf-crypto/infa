@@ -383,7 +383,7 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
     <span class="lh__eye">Innovation store</span>
     <h1>Real innovations,<br>made in <em>Saudi</em></h1>
     <p>New and rare tech products: robots, drones and smart devices, made, assembled and programmed by hand in our lab and by our partners; some are protected by a documented patent.</p>
-    <div class="lh__since"><b>+18</b><span><strong>years of experience</strong><i>Our experience goes back to 2007</i></span></div>
+    <div class="lh__since"><b id="lh-years">+18</b><script>document.getElementById("lh-years").textContent="+"+Math.max(18,new Date().getFullYear()-2008)</script><span><strong>years of experience</strong><i>Our experience goes back to 2007</i></span></div>
   </div>
 </section>
 <style>
