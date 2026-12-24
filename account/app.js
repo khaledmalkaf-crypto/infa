@@ -31,6 +31,7 @@
     kindQ: "Account type", kindBuyer: "Buyer (I buy and review products)", kindPartner: "Partner (I sell my products here)",
     buyerHi: "Your buyer account is ready. You can now write a review and add up to two photos on any product you bought.", toStore: "Go to the store", backTo: "Back to the product",
     signin: "Sign in", register: "Create an account", email: "Email", password: "Password", name: "Full name", phone: "Mobile",
+    adm: { guide: "Same form as the partners, without approval: what you add here goes live in the store within about a minute.", owner: "Whose product is it?", payout: "The owner's share per piece (SAR) — leave empty for the lab's own products", send: "Publish in the store now", done: "Published. It shows in the store within about a minute.", needPrice: "Write the sale price.", stepPrice: "4. Price" },
     signout: "Sign out", close: "Close", welcome: "Welcome", loading: "Loading…", save: "Save", send: "Send for approval", cancel: "Cancel",
     forgot: "Forgot your password? Message us on WhatsApp", newPass: "Choose a new password", setPass: "Save the new password",
     passSaved: "Your password was changed. You are signed in.", banned: "We can't create an account with this email or mobile number. Please contact us.",
@@ -69,7 +70,7 @@
     images: "Product photos", files: "Design files (3D, drawings, PCB…) — private", needOne: "A new product needs at least a name and one photo.",
     sent: "Sent for approval.", tellInfa: "Tell INFA on WhatsApp", uploadFail: "A file could not be uploaded:", tooBig: "is larger than 50 MB",
     noteFromAdmin: "Note from INFA:", error: "Something went wrong:",
-    admin: "Admin", aTabs: { queue: "Waiting for you", stats: "Statistics", orders: "Orders", products: "Products", partners: "Partners", visits: "Visitors", reviews: "Reviews", bans: "Ban list" },
+    admin: "Admin", aTabs: { queue: "Waiting for you", add: "Add a product", stats: "Statistics", orders: "Orders", products: "Products", partners: "Partners", visits: "Visitors", reviews: "Reviews", bans: "Ban list" },
     sT: { now: "Visits right now", h1: "Last hour", h6: "Last 6 hours", h12: "Last 12 hours", h24: "Last 24 hours", visitors: "visitors", views: "page views",
           title: "INFA Innovation Lab platform in numbers", main: "Key numbers", visitorsAll: "Visitors (all time)", since: "since %s", pageViews: "Page views",
           visitors30: "Visitors, last 30 days", visitors7: "Visitors, last 7 days", sales: "Sales (orders)", last30: "%s in the last 30 days", pieces: "Pieces sold",
@@ -121,6 +122,7 @@
     kindQ: "نوع الحساب", kindBuyer: "مشتري (أشتري وأقيّم المنتجات)", kindPartner: "شريك (أبيع منتجاتي في المعمل)",
     buyerHi: "حساب المشتري جاهز. تقدر الحين تكتب رأيك وتضيف صورتين لأي منتج اشتريته.", toStore: "روح للمتجر", backTo: "ارجع للمنتج",
     signin: "تسجيل الدخول", register: "إنشاء حساب", email: "البريد الإلكتروني", password: "كلمة المرور", name: "الاسم الكامل", phone: "الجوال",
+    adm: { guide: "نفس نموذج الشركاء بدون موافقة: اللي تضيفه هنا ينزل في المتجر خلال دقيقة تقريباً.", owner: "المنتج لمين؟", payout: "نصيب صاحب المنتج للقطعة (ر.س): اتركه فاضي إذا المنتج للمعمل", send: "انشر في المتجر الحين", done: "انتشر. يطلع في المتجر خلال دقيقة تقريباً.", needPrice: "اكتب سعر البيع.", stepPrice: "٤. السعر" },
     signout: "تسجيل الخروج", close: "إغلاق", welcome: "أهلاً", loading: "جاري التحميل…", save: "حفظ", send: "أرسل للموافقة", cancel: "إلغاء",
     forgot: "نسيت كلمة السر؟ تواصل معنا على الواتساب", newPass: "اختر كلمة سر جديدة", setPass: "احفظ كلمة السر الجديدة",
     passSaved: "تغيّرت كلمة السر، وأنت داخل حسابك الحين.", banned: "ما نقدر ننشئ حساب بهذا الإيميل أو الرقم. تواصل معنا.",
@@ -159,7 +161,7 @@
     images: "صور المنتج", files: "ملفات التصميم (3D، رسومات، PCB…) — خاصة", needOne: "للمنتج الجديد لازم اسم وصورة وحدة على الأقل.",
     sent: "انرسل للموافقة.", tellInfa: "بلّغ المعمل على الواتساب", uploadFail: "ما قدرنا نرفع ملف:", tooBig: "أكبر من 50 ميجا",
     noteFromAdmin: "ملاحظة من INFA:", error: "صار خطأ:",
-    admin: "الإدارة", aTabs: { queue: "بانتظارك", stats: "الإحصائيات", orders: "الطلبات", products: "المنتجات", partners: "الشركاء", visits: "الزوار", reviews: "آراء العملاء", bans: "قائمة الحظر" },
+    admin: "الإدارة", aTabs: { queue: "بانتظارك", add: "أضف منتج", stats: "الإحصائيات", orders: "الطلبات", products: "المنتجات", partners: "الشركاء", visits: "الزوار", reviews: "آراء العملاء", bans: "قائمة الحظر" },
     sT: { now: "الزيارات الحين", h1: "آخر ساعة", h6: "آخر 6 ساعات", h12: "آخر 12 ساعة", h24: "آخر 24 ساعة", visitors: "زائر", views: "مشاهدة",
           title: "منصة معمل مصنع الابتكار بالأرقام", main: "الأرقام الرئيسية", visitorsAll: "إجمالي الزوار", since: "من %s", pageViews: "مشاهدات الصفحات",
           visitors30: "زوار آخر 30 يوم", visitors7: "زوار آخر 7 أيام", sales: "المبيعات (طلبات)", last30: "%s في آخر 30 يوم", pieces: "القطع المباعة",
@@ -1336,10 +1338,12 @@
   }
   function alertNote(where, text) { var n = h('<p class="acc-note is-bad"></p>'); n.textContent = text; where.appendChild(n); }
 
-  function productForm(products, onSent) {
+  function productForm(products, onSent, asAdmin) {
+    var A = asAdmin ? T.adm : null;
     var f = h('<form class="acc-card acc-form">' +
       '<input type="hidden" name="slug" value="">' +
-      (products.length ? '<div class="acc-guide">' + T.noEdit + ' <a class="acc-link" target="_blank" rel="noopener" href="' + waLink(WA, [EN ? "【Product change】" : "【طلب تعديل منتج】",
+      (A ? '<div class="acc-guide">' + A.guide + '</div><label>' + A.owner + '<div class="acc-owner-slot"></div></label>' : "") +
+      (!A && products.length ? '<div class="acc-guide">' + T.noEdit + ' <a class="acc-link" target="_blank" rel="noopener" href="' + waLink(WA, [EN ? "【Product change】" : "【طلب تعديل منتج】",
         (EN ? "*Partner:* " : "*الشريك:* ") + (profile.brand_ar || profile.full_name), EN ? "I'd like to change one of my published products:" : "أبي أعدّل على منتجي المنشور:"]) + '">' + T.askEdit + "</a></div>" : "") +
       // the essentials first, in five short steps; everything else sits folded under «تفاصيل إضافية»
       '<h3 class="acc-step">' + T.stepWhat + "</h3>" +
@@ -1351,8 +1355,8 @@
       '<div class="acc-2">' + field(T.howMade, select("fulfillment", [["partner", T.made.partner], ["infa", T.made.infa], ["stock", T.made.stock]], "partner"), "how") +
       field(T.leadDays, '<div class="acc-lead-slot"></div>', "lead") + "</div>" +
       '<div class="acc-stockrow" hidden>' + field(T.stockQty, input("stock_qty", "", ' type="number" min="0"'), "stock") + "</div>" +
-      '<h3 class="acc-step">' + T.stepPrice + "</h3>" +
-      '<div class="acc-2">' + field(T.payoutMine, input("payout_per_unit", "", ' type="number" min="0" step="0.01"'), "payout") +
+      '<h3 class="acc-step">' + (A ? A.stepPrice : T.stepPrice) + "</h3>" +
+      '<div class="acc-2">' + field(A ? A.payout : T.payoutMine, input("payout_per_unit", "", ' type="number" min="0" step="0.01"'), "payout") +
       field(T.price, input("price", "", ' type="number" min="0" step="1"'), "price") + "</div>" +
       '<h3 class="acc-step">' + T.stepIp + "</h3>" +
       field(T.ipT, select("ip", ipOpts(), ""), "ip") +
@@ -1368,8 +1372,9 @@
       '<div class="acc-specs-slot"></div>' +
       field(T.video, input("video", "", ' type="url" dir="ltr" maxlength="200" placeholder="https://youtu.be/…"'), "video") +
       field(T.files, dropzone("files", "", true, T.addFiles), "files") + "</details>" +
-      contactWarn() + '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + " " + T.termsAgree + ' <a href="#" class="acc-link" data-agree style="margin:0">' + T.partnerRulesLink + "</a></span></label>" +
-      '<button class="infa-btn infa-btn--amber" type="submit">' + T.send + '</button><p class="acc-note" hidden></p></form>');
+      (A ? "" : contactWarn() + '<label class="acc-terms"><input type="checkbox" name="terms" required><span>' + T.terms + " " + T.termsAgree + ' <a href="#" class="acc-link" data-agree style="margin:0">' + T.partnerRulesLink + "</a></span></label>") +
+      '<button class="infa-btn infa-btn--amber" type="submit">' + (A ? A.send : T.send) + '</button><p class="acc-note" hidden></p></form>');
+    if (A) f.querySelector(".acc-owner-slot").replaceWith(ownerPicker("infa"));
     var specs = specBuilder(); f.querySelector(".acc-specs-slot").replaceWith(specs.el); wireDrops(f); f.querySelector(".acc-lead-slot").replaceWith(leadPicker({ lead_max: 3, lead_min: 1, lead_unit: "day" })); splitLine(f, function () { return f.price.value; });
     var autoPrice = true, FEE = 20;
     f.price.addEventListener("input", function () { autoPrice = !f.price.value; });
@@ -1383,14 +1388,15 @@
     f.onsubmit = function (e) {
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
-      if (!f.terms.checked) return msg(n, T.termsNeed, true);
+      if (!A && !f.terms.checked) return msg(n, T.termsNeed, true);
+      if (A && !(parseInt(f.price.value, 10) > 0)) return msg(n, A.needPrice, true);
       if (hasAd(f)) return msg(n, T.noAds, true);
       if (hasContact(f)) return msg(n, T.noContact, true);
       var isNew = !f.slug.value;
       if (isNew && (!f.name_ar.value.trim() || !f.images.files.length)) return msg(n, T.needOne, true);
       var deals = dealsRead(f);
       if (!f.ip.value && deals.some(function (d) { return d === "sell_ip" || d === "license"; })) return msg(n, T.dealNeedsIp, true);
-      if (f.ip.value && !f.ip_proof.files.length) return msg(n, T.proofNeed, true);
+      if (!A && f.ip.value && !f.ip_proof.files.length) return msg(n, T.proofNeed, true);
       btn.disabled = true; msg(n, T.loading);
       var fa = lines(f.feat_ar.value), fe = lines(f.feat_en.value), payload = {};
       ["name_ar", "name_en", "tagline_ar", "tagline_en", "story_ar", "story_en", "keywords_ar", "keywords_en", "fulfillment", "collection", "video", "ip", "ip_no"].forEach(function (k) {
@@ -1399,7 +1405,7 @@
       ["price", "stock_qty"].forEach(function (k) { if (f[k].value !== "") payload[k] = parseInt(f[k].value, 10); }); leadOut(f, payload);
       if (f.payout_per_unit.value !== "") payload.payout_per_unit = parseFloat(f.payout_per_unit.value);
       if (fa.length) payload.features = fa.map(function (a, i) { return { ar: a, en: fe[i] || "" }; });
-      payload.terms_accepted_at = new Date().toISOString();
+      if (!A) payload.terms_accepted_at = new Date().toISOString();
       if (deals.length) payload.deals = deals;
       if (f.collection.value === "digital") payload.sale_type = f.sale_type.value;
       var sr = specs.read(); if (sr.length) { payload.spec_rows = sr; payload.specs = specsOut(sr); }
@@ -1410,8 +1416,15 @@
         if (proof.length) payload.ip_proof = proof;
         return upload(f.files.files, "partner-files", "files");
       }).then(function (files) {
-        return sb.from("change_requests").insert({ owner_id: me.id, slug: f.slug.value || null, kind: isNew ? "new" : "edit", payload: payload, files: files });
+        var ins = sb.from("change_requests").insert({ owner_id: me.id, slug: f.slug.value || null, kind: isNew ? "new" : "edit", payload: payload, files: files });
+        if (!A) return ins;
+        var owner = f.querySelector('select[name="owner_id"]').value || "infa";
+        return ins.select("id").single().then(function (r) {
+          if (r.error) throw r.error;
+          return call("publish-product", { request_id: r.data.id, publish: true, overrides: { owner_id: owner } });
+        }).then(function () { msg(n, A.done); f.reset(); onSent(); return { admin: true }; });
       }).then(function (r) {
+        if (r && r.admin) return;
         if (r.error) throw r.error;
         msg(n, T.sent); onSent();
         var label = payload.name_ar || f.slug.options[f.slug.selectedIndex].text;
@@ -1516,7 +1529,7 @@
   function renderAdmin() {
     root.innerHTML = ""; root.appendChild(header());
     var body = h('<div class="acc-body"></div>'), cur = "queue", q = "";
-    var bar = tabs(T.aTabs, ["queue", "stats", "orders", "products", "partners", "visits", "reviews", "bans"], function (k) { cur = k; show(k); });
+    var bar = tabs(T.aTabs, ["queue", "add", "stats", "orders", "products", "partners", "visits", "reviews", "bans"], function (k) { cur = k; show(k); });
     var fb = searchBox(T.find);
     root.appendChild(bar); root.appendChild(fb.el); root.appendChild(body);
     var D = null;
@@ -1658,6 +1671,7 @@
           if (!V.queue.length) body.innerHTML = '<p class="acc-msg">' + (q ? T.findNone : T.queueEmpty) + "</p>";
           V.queue.forEach(function (r) { body.appendChild(reviewCard(r, person(r.owner_id), function () { reload("queue"); })); });
         }
+        if (k === "add") body.appendChild(productForm([], function () { reload("products"); }, true));
         if (k === "orders") body.appendChild(adminOrders(Object.assign({}, D, { orders: V.orders }), who, person, function () { reload("orders"); }));
         if (k === "products") {
           body.appendChild(editBar());
