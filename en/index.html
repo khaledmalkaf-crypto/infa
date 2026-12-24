@@ -537,7 +537,7 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
   
   <a class="gx__down" href="#plan" aria-label="Scroll to the options">What do you plan to do today? <i>↓</i></a>
 </section>
-<script>window.GX=[{"n": "صينية (تلال) الخشبية", "t": "منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل", "p": 270, "img": "/images/store/wooden-desk-organizer-mxe799c7-1.jpeg", "ip": "", "ipn": "", "s": "Made to order", "st": "made", "b": "NABI lab", "u": "/store/wooden-desk-organizer/", "l": 1, "k": "diy"}];</script><section class="pz" aria-label="Be our partner"><div class="infa-wrap">
+<script>window.GX=[{"n": "صينية (تلال) الخشبية", "t": "منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل", "p": 270, "pp": "", "img": "/images/store/wooden-desk-organizer-mxe799c7-1.jpeg", "ip": "", "ipn": "", "s": "Made to order", "st": "made", "b": "NABI lab", "u": "/store/wooden-desk-organizer/", "l": 1, "k": "diy"}];</script><section class="pz" aria-label="Be our partner"><div class="infa-wrap">
   <div class="pz__box">
     <div class="pz__txt"><b>Be our partner</b><span>Show your innovations</span>
       <strong>Your invention exists...!</strong>
@@ -568,7 +568,7 @@ function show(i){var d=D[i];if(!d)return;cur=i;
  img.classList.add('is-out');
  setTimeout(function(){img.src=d.img;img.alt=d.n;img.onload=function(){img.classList.remove('is-out');};if(img.complete)img.classList.remove('is-out');},220);
  q('.gx__brand').textContent=d.b;q('.gx__name').textContent=d.n;q('.gx__tag').textContent=d.t;
- q('.gx__price').innerHTML=d.p+'<small>SAR</small>';q('.gx__st').textContent=d.s;
+ q('.gx__price').innerHTML=d.p+'<small>SAR</small>'+(d.pp?'<small>'+d.pp+'</small>':'');q('.gx__st').textContent=d.s;
  var ip=q('.gx__ip');ip.hidden=!d.ip;ip.querySelector('b').textContent=d.ipn;
  var la=q('.gx__launch');if(la)la.hidden=!d.l;
  q('[data-a=buy]').href=d.u;

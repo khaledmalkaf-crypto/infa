@@ -57,7 +57,11 @@
     whichProduct: "Product", newProduct: "A new product", nameAr: "Product name (Arabic)", nameEn: "Product name (English)",
     tagAr: "Short description (Arabic)", tagEn: "Short description (English)", storyAr: "Product story (Arabic)", storyEn: "Product story (English)",
     featAr: "Features (Arabic), one per line", featEn: "Features (English), one per line", price: "Price for customers (SAR) = your price + platform fee", feeNote: "Filled in for you: your price + the platform fee (usually 20 SAR per piece, negotiable with the management).",
-    video: "YouTube video link (optional)", ipT: "Intellectual property protection", ipNone: "None", ipPatent: "Patented", ipDesign: "Registered design (industrial design)", ipNo: "Patent / design number — private, for INFA to check", kwAr: "Search words (Arabic), separated by commas", kwEn: "Search words (English), separated by commas",
+    video: "YouTube video link (optional)", ipT: "Intellectual property protection", ipNone: "None", ipPatent: "Patented", ipPending: "Patent filed, under examination", ipDesign: "Registered design (industrial design)", ipCopy: "Software or system protected by copyright", ipProof: "A copy of the certificate or filing (private, for INFA to check)",
+    dealsT: "What else do you offer, besides selling it by the piece?", deal: { sell_ip: "I sell the idea and its IP outright (the buyer owns all rights)", license: "I license it: someone makes or uses it for a share to me, and I keep ownership", partner: "I'm looking for a partner to fund or make it with me for a share", factory: "I have the funding and I'm looking for a national factory to make it" },
+    saleT: "How the software is sold", sale: { once: "A permanent copy: download link + activation number (serial)", month: "Monthly subscription", year: "Yearly subscription" },
+    dealNeedsIp: "Selling the IP or licensing needs proof of ownership: choose its type in «Intellectual property protection» and upload the certificate.", proofNeed: "Upload a copy of the certificate or filing so INFA can check the ownership.",
+     ipNo: "Patent / design number — private, for INFA to check", kwAr: "Search words (Arabic), separated by commas", kwEn: "Search words (English), separated by commas",
     howMade: "Who makes it", made: { partner: "I make it when there is an order", infa: "INFA makes it when there is an order", stock: "INFA keeps stock of it" },
     leadDays: "How long it takes to make", leadFrom: "from", leadTo: "to", leadCustom: "Another time…", leadU: { day: "days", week: "weeks", month: "months" }, stockQty: "Stock quantity", payoutPer: "Partner's share per piece (SAR) — private", payoutMine: "Your price per piece (SAR) — what reaches you",
     splitP: "Sale price %s → partner %s · INFA %s", splitNoPrice: "Enter the sale price to see each side's share.", splitOver: "The partner's share is higher than the price.",
@@ -143,7 +147,11 @@
     whichProduct: "المنتج", newProduct: "منتج جديد", nameAr: "اسم المنتج (عربي)", nameEn: "اسم المنتج (إنجليزي)",
     tagAr: "وصف قصير (عربي)", tagEn: "وصف قصير (إنجليزي)", storyAr: "قصة المنتج (عربي)", storyEn: "قصة المنتج (إنجليزي)",
     featAr: "المميزات (عربي)، كل ميزة في سطر", featEn: "المميزات (إنجليزي)، كل ميزة في سطر", price: "سعر البيع للعميل (ر.س) = سعرك + رسوم المنصة", feeNote: "ينحسب لك تلقائياً: سعرك + رسوم المنصة (عادة 20 ر.س للقطعة، وتقدر تتفاوض عليها مع الإدارة).",
-    video: "رابط فيديو يوتيوب (اختياري)", ipT: "حماية الملكية الفكرية", ipNone: "بدون", ipPatent: "حاصل على براءة اختراع", ipDesign: "تصميم مسجّل (نموذج صناعي)", ipNo: "رقم البراءة أو التصميم — خاص بالمعمل للتحقق", kwAr: "كلمات البحث (عربي)، تفصل بينها بفاصلة", kwEn: "كلمات البحث (إنجليزي)، تفصل بينها بفاصلة",
+    video: "رابط فيديو يوتيوب (اختياري)", ipT: "حماية الملكية الفكرية", ipNone: "بدون", ipPatent: "حاصل على براءة اختراع", ipPending: "طلب براءة اختراع مقدَّم وتحت الفحص", ipDesign: "تصميم مسجّل (نموذج صناعي)", ipCopy: "برنامج أو نظام محمي بحق المؤلف", ipProof: "صورة الشهادة أو الطلب (خاصة بالمعمل للتحقق)",
+    dealsT: "وش تعرض غير البيع بالقطعة؟", deal: { sell_ip: "أبيع الفكرة والملكية كاملة (المشتري يملك كل الحقوق)", license: "أعطي ترخيص: أحد يصنّعه أو يستخدمه مقابل نسبة لي، والملكية تبقى لي", partner: "أبحث عن شريك يموّل أو يصنّع معي مقابل نسبة", factory: "عندي التمويل وأبحث عن مصنع وطني يصنّعه" },
+    saleT: "طريقة بيع البرنامج", sale: { once: "نسخة دائمة: رابط تحميل + رقم تفعيل (سيريال)", month: "اشتراك شهري", year: "اشتراك سنوي" },
+    dealNeedsIp: "بيع الملكية أو الترخيص يحتاج إثبات ملكية: اختر نوعها في «حماية الملكية الفكرية» وارفع صورة الشهادة.", proofNeed: "ارفع صورة الشهادة أو الطلب عشان يتحقق المعمل من الملكية.",
+     ipNo: "رقم البراءة أو التصميم — خاص بالمعمل للتحقق", kwAr: "كلمات البحث (عربي)، تفصل بينها بفاصلة", kwEn: "كلمات البحث (إنجليزي)، تفصل بينها بفاصلة",
     howMade: "مين يصنعه", made: { partner: "أنا أصنعه لما يجي طلب", infa: "المعمل يصنعه لما يجي طلب", stock: "مخزون احتياطي عند المعمل" },
     leadDays: "مدة التصنيع", leadFrom: "من", leadTo: "إلى", leadCustom: "مدة ثانية…", leadU: { day: "أيام", week: "أسابيع", month: "أشهر" }, stockQty: "عدد القطع في المخزون", payoutPer: "نصيب الشريك من كل قطعة (ر.س) — خاص", payoutMine: "سعرك أنت للقطعة (ر.س): اللي يوصلك",
     splitP: "سعر البيع %s ← للشريك %s · للمعمل %s", splitNoPrice: "اكتب سعر البيع عشان يطلع لك نصيب كل طرف.", splitOver: "نصيب الشريك أكبر من سعر البيع.",
@@ -270,6 +278,8 @@
     tag: ["o", "Teaches children coding through play", "the card shows the name only.", "one line, up to 120 characters"],
     story: ["o", "How the idea started, how it's made and who it suits", "the page has no story section.", "100-1500 characters"],
     feat: ["o", "Rechargeable battery (new line) Controlled by phone", "the page has no features list.", "3-6 lines, up to 80 characters each"],
+    deals: ["o", "", "it is offered for sale by the piece only.", "pick one or more; all contact goes through INFA.", "Your product page shows an «Opportunities with this product» box; an interested investor, factory or partner contacts INFA and we arrange it with you. Selling the IP and licensing need proof of ownership and are done with a written contract through INFA; the brokerage fee is agreed beforehand."],
+    sale: ["o", "", "it is sold as a permanent copy.", "for software, apps, games and systems.", "Permanent copy: after payment we send the customer the download link and the activation number you give us. Subscription: the price becomes monthly or yearly, and you give us the login or activation details for each subscriber."],
     ip: ["o", "", "no mark is shown.", "only if your product is protected by the Saudi Authority for Intellectual Property", "Patent = how it works is protected; registered design = its look. Add the number and upload a copy of the certificate in «Design files». INFA checks it, then a gold mark shows on your photos. The number is never shown."],
     video: ["o", "https://youtu.be/…", "the page shows photos only.", "one YouTube link (video or Short)", "It shows as the last tile after the photos and plays on our page; it loads only when tapped, so the page stays fast."],
     kw: ["o", "robot, coding, kids, gift", "customers find it by name only.", "5-10 words, up to 200 characters"],
@@ -298,6 +308,8 @@
     tag: ["o", "روبوت صغير تبرمجه من جوالك وتتعلم معه البرمجة", "تطلع بطاقة المنتج بالاسم فقط، وما يأثر على النشر.", "سطر واحد من 40 إلى 90 حرف، والمختصر أفضل (الحد الأقصى 120).", "يظهر تحت الاسم في بطاقة المتجر وصفحة المنتج. جملة توصل الفكرة بسرعة تشد العميل وتشتغل كتسويق للمنتج."],
     story: ["o", "كيف بدت الفكرة، وكيف انصنع، ولمين يناسب", "صفحة المنتج تطلع بدون قصة، وما يأثر على النشر.", "الأفضل من 300 إلى 800 حرف (المسموح من 100 إلى 1500)، وهنا الأطول أفضل إذا كان مفيد.", "القصة تبني ثقة وتخلي منتجك مختلف: مصدر الإلهام، الخامات، طريقة الصنع، ولمين يناسب. بدون أرقام تواصل أو روابط."],
     feat: ["o", "يتبرمج بالسحب والإفلات من الجوال", "صفحة المنتج تطلع بدون قائمة مميزات.", "من 3 إلى 6 أسطر، كل ميزة في سطر من 20 إلى 60 حرف، والمختصر أفضل.", "العميل يقرأ المميزات بسرعة قبل ما يقرر. ابدأ كل سطر بالفائدة نفسها، مثل «حافة مرفوعة تحمي الأغراض من السقوط»."],
+    deals: ["o", "", "ينعرض للبيع بالقطعة فقط.", "اختر واحد أو أكثر، وكل التواصل يكون عن طريق المعمل.", "يطلع في صفحة منتجك صندوق «فرص مع هذا المنتج»، ويتواصل المهتم (مستثمر أو مصنع أو شريك) مع المعمل، وإحنا نرتب معك. بيع الملكية والترخيص يحتاجون إثبات ملكية، ويتم بعقد مكتوب عن طريق المعمل، وعمولة الوساطة نتفق عليها قبل."],
+    sale: ["o", "", "يُباع كنسخة دائمة.", "للبرامج والتطبيقات والألعاب والأنظمة.", "النسخة الدائمة: بعد الدفع نرسل للعميل رابط التحميل ورقم التفعيل اللي تعطينا إياه. والاشتراك: السعر يصير شهري أو سنوي، وتعطينا بيانات الدخول أو التفعيل لكل مشترك."],
     ip: ["o", "", "ما يطلع أي وسم.", "بس إذا منتجك محمي في الهيئة السعودية للملكية الفكرية.", "براءة الاختراع تحمي طريقة عمل المنتج، والتصميم المسجّل (النموذج الصناعي) يحمي شكله. اكتب الرقم وارفع صورة الشهادة في «ملفات التصميم». بعد ما يتحقق المعمل، يطلع وسم ذهبي على صور منتجك. والرقم ما ينعرض لأحد."],
     video: ["o", "https://youtu.be/…", "صفحة المنتج تطلع بالصور فقط.", "رابط واحد من يوتيوب (فيديو عادي أو Shorts).", "يظهر آخر مربع بعد الصور ويشتغل داخل صفحة المنتج بدون ما يطلع العميل لليوتيوب، وما يتحمّل إلا إذا ضغط عليه عشان الصفحة تبقى خفيفة."],
     kw: ["o", "روبوت، برمجة، اردوينو، تعليمي", "العميل يلقاه بالاسم فقط.", "من 5 إلى 10 كلمات بينها فاصلة (الحد الأقصى 200 حرف).", "الكلمات اللي يكتبها الناس في البحث. أضف المرادفات والاستخدامات مثل: هدية، مدخل، مكتب."],
@@ -581,7 +593,7 @@
     dropSub: "or drag and drop them here", removeFile: "Remove", collection: "Section",
     cols: { inventors: "Inventors' innovations", students: "Educational projects for students and schools", creators: "Celebrity & creator editions", artists: "Rare art pieces by artists", digital: "Software, apps & games for sale", infa: "Lab products" },
     handle: "Public account name (optional)",
-    stepWhat: "1. What is it?", stepPics: "2. Photos", stepMake: "3. Who makes it, and how long", stepPrice: "4. Your price", stepIp: "5. Protected? (optional)",
+    stepWhat: "1. What is it?", stepPics: "2. Photos", stepMake: "3. Who makes it, and how long", stepPrice: "4. Your price", stepIp: "5. Ownership and offers (optional)",
     moreT: "More details (optional): English, story, features, specifications, video, design files", salePrice: "The customer pays",
     noEdit: "Published products can't be changed from here. To change one, tell INFA and they will update it for you.", askEdit: "Ask INFA on WhatsApp",
     thTitle: "My store's look", thGuide: "Choose how your store page looks to customers: a ready look, your own colours, or a background photo. It changes as soon as you save.",
@@ -611,7 +623,7 @@
     dropSub: "أو اسحبها وأفلتها هنا", removeFile: "شيل", collection: "القسم",
     cols: { inventors: "ابتكارات مبتكرين", students: "مشاريع تعليمية للطلاب والمدارس", creators: "إصدارات المشاهير والمؤثرين", artists: "منتجات فنية نادرة لفنانين", digital: "برامج وتطبيقات وألعاب للبيع", infa: "منتجات المعمل" },
     handle: "اسم الحساب الظاهر للعملاء (اختياري)",
-    stepWhat: "١. وش المنتج؟", stepPics: "٢. الصور", stepMake: "٣. مين يصنعه وكم ياخذ وقت", stepPrice: "٤. سعرك", stepIp: "٥. محمي؟ (اختياري)",
+    stepWhat: "١. وش المنتج؟", stepPics: "٢. الصور", stepMake: "٣. مين يصنعه وكم ياخذ وقت", stepPrice: "٤. سعرك", stepIp: "٥. الملكية والعروض (اختياري)",
     moreT: "تفاصيل إضافية (اختيارية): إنجليزي، قصة، مميزات، مواصفات، فيديو، ملفات تصميم", salePrice: "العميل يدفع",
     noEdit: "المنتجات المنشورة ما تتعدّل من هنا. إذا تبي تعدّل منتج منشور، بلّغ المعمل ويعدّله لك.", askEdit: "اطلب التعديل على الواتساب",
     thTitle: "مظهر متجري", thGuide: "اختر شكل صفحة متجرك اللي يشوفها الزبون: شكل جاهز، أو ألوان من اختيارك، أو صورة خلفية. يتغير على طول بعد الحفظ.",
@@ -795,6 +807,15 @@
   function field(label, html, key) { return "<label>" + label + html + (key ? hint(key) : "") + "</label>"; }
   function input(name, val, extra) { return '<input name="' + name + '" value="' + esc(val == null ? "" : val) + '"' + (extra || "") + ">"; }
   function area(name, val, extra) { extra = extra || ""; return '<textarea name="' + name + '"' + (/rows=/.test(extra) ? "" : ' rows="2"') + extra + ">" + esc(val || "") + "</textarea>"; }
+  // ownership types and offers (sell the IP, license, find a partner, find a factory); software: once / subscription
+  function ipOpts() { return [["", T.ipNone], ["patent", T.ipPatent], ["pending", T.ipPending], ["design", T.ipDesign], ["copyright", T.ipCopy]]; }
+  function saleOpts() { return [["once", T.sale.once], ["month", T.sale.month], ["year", T.sale.year]]; }
+  var DEALS = ["sell_ip", "license", "partner", "factory"];
+  function dealsBox(on) {
+    return '<fieldset class="acc-fieldset acc-deals"><legend>' + T.dealsT + "</legend>" + hint("deals") +
+      DEALS.map(function (k) { return '<label class="acc-terms"><input type="checkbox" name="d_' + k + '"' + (on.indexOf(k) >= 0 ? " checked" : "") + "><span>" + T.deal[k] + "</span></label>"; }).join("") + "</fieldset>";
+  }
+  function dealsRead(f) { return DEALS.filter(function (k) { return f["d_" + k] && f["d_" + k].checked; }); }
   function select(name, opts, val) {
     return '<select name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
   }
@@ -850,7 +871,7 @@
   // photos: at most 1600 px (logos and avatars 600 px) and re-saved as WebP, so the site stays fast
   function shrink(file, folder) {
     if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return Promise.resolve(file);
-    var max = folder === "images" ? 1600 : 600;
+    var max = folder === "images" ? 1600 : folder === "proof" ? 2400 : 600;   // a certificate must stay readable
     return createImageBitmap(file).then(function (bmp) {
       var k = Math.min(1, max / Math.max(bmp.width, bmp.height));
       if (k === 1 && file.size < 350000) return file;
@@ -1334,8 +1355,11 @@
       '<div class="acc-2">' + field(T.payoutMine, input("payout_per_unit", "", ' type="number" min="0" step="0.01"'), "payout") +
       field(T.price, input("price", "", ' type="number" min="0" step="1"'), "price") + "</div>" +
       '<h3 class="acc-step">' + T.stepIp + "</h3>" +
-      '<div class="acc-2">' + field(T.ipT, select("ip", [["", T.ipNone], ["patent", T.ipPatent], ["design", T.ipDesign]], ""), "ip") +
-      '<div class="acc-iprow" hidden>' + field(T.ipNo, input("ip_no", "", ' dir="ltr" maxlength="40"')) + "</div></div>" +
+      field(T.ipT, select("ip", ipOpts(), ""), "ip") +
+      '<div class="acc-iprow" hidden><div class="acc-2">' + field(T.ipNo, input("ip_no", "", ' dir="ltr" maxlength="40"')) +
+      field(T.ipProof, dropzone("ip_proof", "image/jpeg,image/png,image/webp,application/pdf", true, T.addFiles)) + "</div></div>" +
+      dealsBox([]) +
+      '<div class="acc-salerow" hidden>' + field(T.saleT, select("sale_type", saleOpts(), "once"), "sale") + "</div>" +
       '<details class="acc-extra"><summary>' + T.moreT + "</summary>" +
       '<div class="acc-2">' + field(T.nameEn, input("name_en", "", ' dir="ltr" maxlength="60"'), "name_en") + field(T.tagEn, area("tagline_en", "", ' dir="ltr" maxlength="120"'), "tag_en") + "</div>" +
       '<div class="acc-2">' + field(T.storyAr, area("story_ar", "", ' maxlength="1500" rows="4"'), "story") + field(T.storyEn, area("story_en", "", ' dir="ltr" maxlength="1500" rows="4"'), "story_en") + "</div>" +
@@ -1354,8 +1378,8 @@
       if (autoPrice && v > 0) { f.price.value = Math.round(v + FEE); f.price.dispatchEvent(new Event("change", { bubbles: true })); }
     });
     f.price.closest("label").appendChild(h('<small class="acc-sub">' + T.feeNote + "</small>"));
-    function showRows() { f.querySelector(".acc-stockrow").hidden = f.fulfillment.value !== "stock"; f.querySelector(".acc-iprow").hidden = !f.ip.value; }
-    f.fulfillment.addEventListener("change", showRows); f.ip.addEventListener("change", showRows); f.addEventListener("reset", function () { setTimeout(showRows, 0); });
+    function showRows() { f.querySelector(".acc-stockrow").hidden = f.fulfillment.value !== "stock"; f.querySelector(".acc-iprow").hidden = !f.ip.value; f.querySelector(".acc-salerow").hidden = f.collection.value !== "digital"; }
+    f.fulfillment.addEventListener("change", showRows); f.ip.addEventListener("change", showRows); f.collection.addEventListener("change", showRows); f.addEventListener("reset", function () { setTimeout(showRows, 0); });
     f.onsubmit = function (e) {
       e.preventDefault();
       var n = f.querySelector(".acc-note"), btn = f.querySelector("button[type=submit]");
@@ -1364,6 +1388,9 @@
       if (hasContact(f)) return msg(n, T.noContact, true);
       var isNew = !f.slug.value;
       if (isNew && (!f.name_ar.value.trim() || !f.images.files.length)) return msg(n, T.needOne, true);
+      var deals = dealsRead(f);
+      if (!f.ip.value && deals.some(function (d) { return d === "sell_ip" || d === "license"; })) return msg(n, T.dealNeedsIp, true);
+      if (f.ip.value && !f.ip_proof.files.length) return msg(n, T.proofNeed, true);
       btn.disabled = true; msg(n, T.loading);
       var fa = lines(f.feat_ar.value), fe = lines(f.feat_en.value), payload = {};
       ["name_ar", "name_en", "tagline_ar", "tagline_en", "story_ar", "story_en", "keywords_ar", "keywords_en", "fulfillment", "collection", "video", "ip", "ip_no"].forEach(function (k) {
@@ -1373,9 +1400,14 @@
       if (f.payout_per_unit.value !== "") payload.payout_per_unit = parseFloat(f.payout_per_unit.value);
       if (fa.length) payload.features = fa.map(function (a, i) { return { ar: a, en: fe[i] || "" }; });
       payload.terms_accepted_at = new Date().toISOString();
+      if (deals.length) payload.deals = deals;
+      if (f.collection.value === "digital") payload.sale_type = f.sale_type.value;
       var sr = specs.read(); if (sr.length) { payload.spec_rows = sr; payload.specs = specsOut(sr); }
       upload(f.images.files, "partner-files", "images").then(function (imgs) {
         if (imgs.length) payload.images = imgs.map(function (p) { return { path: p, alt_ar: payload.name_ar || "", alt_en: payload.name_en || "" }; });
+        return upload(f.ip_proof.files, "partner-files", "proof");
+      }).then(function (proof) {
+        if (proof.length) payload.ip_proof = proof;
         return upload(f.files.files, "partner-files", "files");
       }).then(function (files) {
         return sb.from("change_requests").insert({ owner_id: me.id, slug: f.slug.value || null, kind: isNew ? "new" : "edit", payload: payload, files: files });
@@ -1753,8 +1785,10 @@
         field(T.featEn, area("feat_en", (pl.features || []).map(function (x) { return x.en; }).join("\n"), ' dir="ltr" rows="4"'), "a_feat") + "</div>" +
         '<div class="acc-2">' + field(T.kwAr, input("keywords_ar", pl.keywords_ar, ' maxlength="200"'), "a_kw") + field(T.kwEn, input("keywords_en", pl.keywords_en, ' dir="ltr" maxlength="200"'), "a_kw") + "</div>" +
         field(T.video, input("video", pl.video, ' type="url" dir="ltr" maxlength="200" placeholder="https://youtu.be/…"'), "a_video") +
-        '<div class="acc-2">' + field(T.ipT, select("ip", [["", T.ipNone], ["patent", T.ipPatent], ["design", T.ipDesign]], pl.ip || ""), "a_ip") +
+        '<div class="acc-2">' + field(T.ipT, select("ip", ipOpts(), pl.ip || ""), "a_ip") +
         field(T.ipNo, '<p class="acc-sub" dir="ltr" style="margin:0">' + esc(pl.ip_no || "—") + "</p>") + "</div>" +
+        '<div class="acc-files" data-s="proof"></div>' + dealsBox(pl.deals || []) +
+        field(T.saleT, select("sale_type", [["", "—"]].concat(saleOpts()), pl.sale_type || ""), "sale") +
         '<div class="acc-specs-slot"></div>' +
         '<div class="acc-2">' + field(T.price, input("price", pl.price, ' type="number" min="0"'), "a_price") +
         field(T.howMade, select("fulfillment", [["partner", T.madeA.partner], ["infa", T.madeA.infa], ["stock", T.madeA.stock]], pl.fulfillment || "partner"), "a_how") + "</div>" +
@@ -1799,6 +1833,11 @@
         card.querySelector('[data-s="img"]').appendChild(box);
       });
     });
+    (pl.ip_proof || []).forEach(function (p) {
+      sb.storage.from("partner-files").createSignedUrl(p, 3600).then(function (s) {
+        if (s.data) card.querySelector('[data-s="proof"]').appendChild(h('<a class="acc-link" href="' + s.data.signedUrl + '" target="_blank" rel="noopener">' + T.ipProof + ": " + esc(p.split("/").pop()) + "</a>"));
+      });
+    });
     (r.files || []).forEach(function (p) {
       sb.storage.from("partner-files").createSignedUrl(p, 3600).then(function (s) {
         if (s.data) card.querySelector('[data-s="fil"]').appendChild(h('<a class="acc-link" href="' + s.data.signedUrl + '" target="_blank" rel="noopener">' + esc(p.split("/").pop()) + "</a>"));
@@ -1813,6 +1852,7 @@
       if (isProfile && f.show_socials) o.show_socials = f.show_socials.checked;
       if (!isProfile) {
         if (f.owner_id) o.owner_id = f.owner_id.value || "infa";
+        o.deals = dealsRead(f); if (f.sale_type) o.sale_type = f.sale_type.value;
         ["price", "stock_qty"].forEach(function (k) { if (f[k].value !== "") o[k] = parseInt(f[k].value, 10); }); leadOut(f, o);
         if (f.payout_per_unit.value !== "") o.payout_per_unit = parseFloat(f.payout_per_unit.value);
         if (specs) { var sr = specs.read(); o.spec_rows = sr; if (sr.length || pl.spec_rows || pl.dims) o.specs = specsOut(sr); }
