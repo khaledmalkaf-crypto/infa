@@ -80,6 +80,7 @@ collections:
       - { name: story_ar, label: "قصة المنتج (عربي)", widget: text, required: false }
       - { name: story_en, label: "قصة المنتج (English)", widget: text, required: false }
       - { name: ip, label: "الحماية (بعد التحقق من الشهادة)", widget: select, required: false, options: [{ label: "بدون", value: "" }, { label: "حاصل على براءة اختراع", value: "patent" }, { label: "تصميم مسجّل (نموذج صناعي)", value: "design" }] }
+      - { name: demo, label: "منتج تجريبي (تطلع على صورته علامة حمراء: منتج تجريبي لحين إضافة منتج حقيقي)", widget: boolean, required: false, default: false }
       - { name: video, label: "رابط فيديو يوتيوب (اختياري، يظهر آخر شي بعد الصور ويشتغل داخل الموقع)", widget: string, required: false }
       - name: images
         label: "الصور (الأولى هي الصورة الرئيسية)"
