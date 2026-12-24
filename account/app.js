@@ -218,6 +218,7 @@
     passT: "Change password", passChanged: "Your password was changed.", contactT: "Name and mobile",
     phoneBad: "Write the full mobile number: 10 digits starting with 05, for example 0551234567.", emailTypo: "Your email ends with %s. Did you mean %s? Fix it, then press Create an account again.",
     regSent: "Your account was created. We sent a confirmation link to %s. Open it and your account is activated. Not there? Check spam or junk, or send it again in a minute.",
+    ptnT: "Partners", nProd: ["no products", "1 product", "2 products", "%s products", "%s products"],
     trashT: "Trash", trashG: "Accounts you put aside. If they open the confirmation link later, they come back by themselves.", toTrash: "Move to trash", fromTrash: "Bring back",
     delUser: "Delete for good", qDelUser: "Delete «%s»'s account for good? It can't be undone, but they can sign up again with the same email and mobile.",
     pendT: "Didn't finish signing up", pendG: "They created an account but haven't opened the confirmation link, so they can't sign in yet. Check the email for typos; you can send the link again.", pendNone: "Everyone finished signing up.",
@@ -241,6 +242,7 @@
     passT: "تغيير كلمة السر", passChanged: "تغيّرت كلمة السر.", contactT: "الاسم والجوال",
     phoneBad: "اكتب رقم الجوال كامل: 10 أرقام يبدأ بـ 05، مثل 0551234567.", emailTypo: "إيميلك ينتهي بـ %s، تقصد %s؟ صحّحه وبعدين اضغط «إنشاء حساب» مرة ثانية.",
     regSent: "انشأ حسابك. أرسلنا رابط التأكيد إلى %s، افتحه ويتفعّل حسابك. ما وصلك؟ شوف الرسائل المزعجة (Spam)، أو أرسله مرة ثانية بعد دقيقة.",
+    ptnT: "الشركاء", nProd: ["ما عنده منتجات", "منتج واحد", "منتجين", "%s منتجات", "%s منتج"],
     trashT: "سلة المهملات", trashG: "حسابات حطيتها على جنب. إذا فتحوا رابط التأكيد بعدين، يرجعون للقائمة لحالهم.", toTrash: "انقل لسلة المهملات", fromTrash: "رجّعه",
     delUser: "احذف نهائياً", qDelUser: "تحذف حساب «%s» نهائياً؟ ما تقدر تتراجع، بس يقدر يسجّل من جديد بنفس الإيميل والجوال.",
     pendT: "ما كمّلوا التسجيل", pendG: "سوّوا حساب بس ما فتحوا رابط التأكيد، فما يقدرون يدخلون للحين. تأكد إن الإيميل مكتوب صح، وتقدر ترسل لهم الرابط مرة ثانية.", pendNone: "الكل كمّل التسجيل.",
@@ -2287,6 +2289,10 @@
       wrap.appendChild(pc);
     }
     wrap.appendChild(h(guide("partners")));
+    var ptns = D.people.filter(function (p) { return p.role === "partner" && !(ST[p.id] && !ST[p.id].confirmed_at); })
+      .sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
+    function nProd(n) { var f = T.nProd; return n === 0 ? f[0] : n === 1 ? f[1] : n === 2 ? f[2] : fmt(n <= 10 ? f[3] : f[4], n); }
+    wrap.appendChild(h('<h3 class="acc-h3" style="margin:6px 0 10px">' + T.ptnT + ' <span class="acc-count">' + ptns.length + "</span></h3>"));
     var list = h('<ul class="acc-list acc-ptn"></ul>'); wrap.appendChild(list);
     var IC = {
       file: '<svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5M8 13h8M8 17h6"/></svg>',
@@ -2297,11 +2303,10 @@
       del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
     };
     function pbtn(icon, label, cls) { return h('<button type="button" class="acc-pbtn' + (cls ? " " + cls : "") + '" title="' + esc(label) + '">' + IC[icon] + "<span>" + label + "</span></button>"); }
-    D.people.filter(function (p) { return p.role === "partner" && !(ST[p.id] && !ST[p.id].confirmed_at); })
-      .sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); }).forEach(function (p) {
-      var so = p.socials || {};
+    ptns.forEach(function (p) {
+      var so = p.socials || {}, np = (D.products || []).filter(function (x) { return x.owner_id === p.id; }).length;
       var li = h('<li class="acc-req acc-prow' + (p.active ? "" : " is-off") + '"><div class="acc-prow__who"><span class="acc-prow__av" aria-hidden="true">' + esc((p.brand_ar || p.full_name || "؟").trim().charAt(0)) + "</span>" +
-        '<div class="acc-prow__txt"><b>' + esc(p.brand_ar || p.full_name || "—") + ' <i class="acc-dot ' + (p.active ? "is-on" : "") + '" title="' + (p.active ? T.active : T.inactive) + '"></i><em>' + (p.active ? T.active : T.inactive) + "</em></b>" +
+        '<div class="acc-prow__txt"><b>' + esc(p.brand_ar || p.full_name || "—") + ' <i class="acc-dot ' + (p.active ? "is-on" : "") + '" title="' + (p.active ? T.active : T.inactive) + '"></i><em>' + (p.active ? T.active : T.inactive) + '</em> <span class="acc-np' + (np ? "" : " is-zero") + '">' + nProd(np) + "</span></b>" +
         "<small>" + [p.brand_ar ? p.full_name : "", p.phone ? '<bdi dir="ltr">' + esc(p.phone) + "</bdi>" : "", p.email ? '<bdi dir="ltr">' + esc(p.email) + "</bdi>" : ""].filter(Boolean).map(function (x) { return x.charAt(0) === "<" ? x : esc(x); }).join(" · ") +
         (Object.keys(so).length ? " · " + esc(Object.keys(so).map(function (k) { return k + ": " + so[k]; }).join(" · ")) : "") + "</small>" + seenLine(p) + "</div></div>" +
         '<div class="acc-actions acc-prow__acts"></div><p class="acc-note" hidden></p></li>');
