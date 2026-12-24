@@ -591,7 +591,7 @@
   var T5 = EN ? {
     addImgs: "Tap here to add photos", addFiles: "Tap here to add files", addLogo: "Tap here to add the logo", addAvatar: "Tap here to add your picture",
     dropSub: "or drag and drop them here", removeFile: "Remove", collection: "Section",
-    cols: { inventors: "Inventors' innovations", students: "Educational projects for students and schools", creators: "Celebrity & creator editions", artists: "Rare art pieces by artists", digital: "Software, apps & games for sale", infa: "Lab products" },
+    cols: { systems: "Complete tech systems", inventors: "Inventors' innovations", students: "Educational projects for students and schools", creators: "Celebrity & creator editions", artists: "Rare art pieces by artists", digital: "Software, apps & games for sale", infa: "Lab products" },
     handle: "Public account name (optional)",
     stepWhat: "1. What is it?", stepPics: "2. Photos", stepMake: "3. Who makes it, and how long", stepPrice: "4. Your price", stepIp: "5. Ownership and offers (optional)",
     moreT: "More details (optional): English, story, features, specifications, video, design files", salePrice: "The customer pays",
@@ -621,7 +621,7 @@
   } : {
     addImgs: "اضغط هنا وأضف الصور", addFiles: "اضغط هنا وأضف الملفات", addLogo: "اضغط هنا وأضف الشعار", addAvatar: "اضغط هنا وأضف صورتك",
     dropSub: "أو اسحبها وأفلتها هنا", removeFile: "شيل", collection: "القسم",
-    cols: { inventors: "ابتكارات مبتكرين", students: "مشاريع تعليمية للطلاب والمدارس", creators: "إصدارات المشاهير والمؤثرين", artists: "منتجات فنية نادرة لفنانين", digital: "برامج وتطبيقات وألعاب للبيع", infa: "منتجات المعمل" },
+    cols: { systems: "أنظمة تقنية متكاملة", inventors: "ابتكارات مبتكرين", students: "مشاريع تعليمية للطلاب والمدارس", creators: "إصدارات المشاهير والمؤثرين", artists: "منتجات فنية نادرة لفنانين", digital: "برامج وتطبيقات وألعاب للبيع", infa: "منتجات المعمل" },
     handle: "اسم الحساب الظاهر للعملاء (اختياري)",
     stepWhat: "١. وش المنتج؟", stepPics: "٢. الصور", stepMake: "٣. مين يصنعه وكم ياخذ وقت", stepPrice: "٤. سعرك", stepIp: "٥. الملكية والعروض (اختياري)",
     moreT: "تفاصيل إضافية (اختيارية): إنجليزي، قصة، مميزات، مواصفات، فيديو، ملفات تصميم", salePrice: "العميل يدفع",
@@ -655,7 +655,7 @@
   HINT.collection = EN ? ["r", "", "", "where customers find it in the store"] : ["r", "", "", "المكان اللي يلقاه فيه العميل في المتجر"];
   function fmt(t) { var a = [].slice.call(arguments, 1), i = 0; return String(t).replace(/%s/g, function () { return a[i++]; }); }
   function colSelect(val, withInfa) {
-    var keys = ["inventors", "students", "digital"];
+    var keys = ["inventors", "students", "digital", "systems"];
     return select("collection", keys.map(function (k) { return [k, T.cols[k]]; }), val || "inventors");
   }
   // a confirmation window for anything that matters (and a box to tick when there's an extra choice)
