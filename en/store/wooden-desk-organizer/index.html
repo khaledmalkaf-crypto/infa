@@ -404,7 +404,7 @@ a.addEventListener('click',function(){h.classList.remove('is-open');b.setAttribu
 b.addEventListener('click',function(){var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 <script>(function(){var m=document.querySelector('.site-head__mode');if(m)m.addEventListener('click',function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('infa-theme',n);}catch(e){}});
 var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute('data-fixed')){var p=location.pathname,en=p.indexOf('/en/')===0||p==='/en';l.setAttribute('href',(en?(p.slice(3)||'/'):'/en'+p)+location.hash);}})();</script>
-<main><div class="infa">
+<main><div class="infa st-shop" data-shop="p-f38ad433">
 <section class="infa-sec st-hero"><div class="infa-wrap">
   <nav class="st-crumb"><a href="/en/store/">Lab store</a> › Inventors' innovations</nav>
   <div class="st-prod">
@@ -525,7 +525,12 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
   window.INFA_PRODUCT='wooden-desk-organizer';
   buy.addEventListener('click', function(){ if(window.INFA_TRACK) window.INFA_TRACK.order(qty); });
 })();
-</script></main>
+</script>
+<script src="/shop-themes.js"></script>
+<script>window.addEventListener('load',function(){ var el=document.querySelector('.st-shop'), c=window.INFA_SB; if(!el||!c||!window.INFA_SHOP) return;
+  fetch(c.url+'/rest/v1/rpc/store_theme',{method:'POST',headers:{'Content-Type':'application/json',apikey:c.key,Authorization:'Bearer '+c.key},body:JSON.stringify({p_slug:el.dataset.shop})})
+    .then(function(r){ return r.ok?r.json():{}; }).then(function(t){ INFA_SHOP.apply(el,t||{},c); }).catch(function(){});
+});</script></main>
 <footer class="site-foot"><div class="site-foot__in">
   <div><h4>INFA Innovation Lab</h4><p>Engineers, programmers and designers in Riyadh, with experts across many fields on our own team. We turn your idea into a real product, from research and development to manufacturing, and help you protect your innovation and reach an investor.</p>
     <div class="site-foot__soc"><span>Follow us</span><a href="https://www.tiktok.com/@lab_infa" target="_blank" rel="noopener" aria-label="TikTok @lab_infa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg></a><a href="https://x.com/Lab_INFA_ksa" target="_blank" rel="noopener" aria-label="X @Lab_INFA_ksa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a></div></div>

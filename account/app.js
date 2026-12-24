@@ -324,7 +324,7 @@
     brand_en: ["o", "D Robotics", "يُستخدم الاسم العربي.", "من 3 إلى 25 حرف (الحد الأقصى 40).", ""],
     bio: ["o", "مين أنت ووش تصنع وليش", "صفحة علامتك تطلع بدون وصف، وما يأثر على النشر.", "الأفضل من 100 إلى 250 حرف (المسموح من 50 إلى 400).", "تعريف قصير يعطي الثقة. جملتين عن شغلك وأسلوبك تفرق مع العميل، بدون إعلان لمتجر أو منصة بيع ثانية."],
     logo: ["o", "صورة مربعة PNG بخلفية شفافة", "يظهر أول حرف من اسمك بدل الشعار.", "مربعة، أقل من 2 ميجا، وواضحة وهي صغيرة.", "يظهر صغير على صور منتجاتك وكبير في صفحة علامتك."],
-    socials: ["o", "@yourname", "ما يصير شي.", "اسم الحساب فقط.", "ما تظهر للعملاء إلا إذا قرر المعمل عرضها في صفحة متجرك (للفنانين والمشاهير اللي عندهم منتج خاص فيهم). وممنوع تكتبها في أي مكان ثاني."],
+    socials: ["o", "@yourname", "ما يصير شي.", "اسم الحساب فقط.", "خاصة بالمعمل وما تظهر للعملاء أبداً. وممنوع تكتبها في أي مكان ثاني."],
     avatar: ["o", "صورة واضحة لك أو لشعارك", "يظهر أول حرف من اسمك بدل الصورة.", "صورة مربعة أقل من 2 ميجا.", "إذا ما عندك شعار معتمد، تُستخدم هالصورة كشعار على منتجاتك."],
     newEmail: ["r", "name@gmail.com", "", "إيميل صحيح.", "يوصلك عليه رابط تأكيد قبل ما يتغير."]
   };
@@ -596,7 +596,7 @@
     stepWhat: "1. What is it?", stepPics: "2. Photos", stepMake: "3. Who makes it, and how long", stepPrice: "4. Your price", stepIp: "5. Ownership and offers (optional)",
     moreT: "More details (optional): English, story, features, specifications, video, design files", salePrice: "The customer pays",
     noEdit: "Published products can't be changed from here. To change one, tell INFA and they will update it for you.", askEdit: "Ask INFA on WhatsApp",
-    thTitle: "My store's look", thGuide: "Choose how your store page looks to customers: a ready look, your own colours, or a background photo. It changes as soon as you save.",
+    thTitle: "My store's look", thGuide: "Choose the colours of your product pages: a ready look or your own colours. Customers see the change as soon as you save.",
     thDefault: "The site's look", thBg: "Background colour", thAccent: "Accent colour (buttons and prices)", thPhoto: "Background photo", thNoPhoto: "Remove the photo",
     thPreview: "Preview of your store", thSave: "Save the look", thOpen: "Open my store", thSaved: "Saved. Customers see the new look now.", thUploading: "Uploading the photo…",
     thTooBig: "The photo is too large (2 MB at most).",
@@ -626,7 +626,7 @@
     stepWhat: "١. وش المنتج؟", stepPics: "٢. الصور", stepMake: "٣. مين يصنعه وكم ياخذ وقت", stepPrice: "٤. سعرك", stepIp: "٥. الملكية والعروض (اختياري)",
     moreT: "تفاصيل إضافية (اختيارية): إنجليزي، قصة، مميزات، مواصفات، فيديو، ملفات تصميم", salePrice: "العميل يدفع",
     noEdit: "المنتجات المنشورة ما تتعدّل من هنا. إذا تبي تعدّل منتج منشور، بلّغ المعمل ويعدّله لك.", askEdit: "اطلب التعديل على الواتساب",
-    thTitle: "مظهر متجري", thGuide: "اختر شكل صفحة متجرك اللي يشوفها الزبون: شكل جاهز، أو ألوان من اختيارك، أو صورة خلفية. يتغير على طول بعد الحفظ.",
+    thTitle: "مظهر متجري", thGuide: "اختر ألوان صفحات منتجاتك: شكل جاهز أو ألوان من اختيارك. يتغير على طول بعد ما تحفظ.",
     thDefault: "شكل الموقع", thBg: "لون الخلفية", thAccent: "اللون المميز (الأزرار والأسعار)", thPhoto: "صورة خلفية", thNoPhoto: "شيل الصورة",
     thPreview: "معاينة متجرك", thSave: "احفظ المظهر", thOpen: "افتح متجري", thSaved: "انحفظ. الزبائن يشوفون الشكل الجديد الحين.", thUploading: "جاري رفع الصورة…",
     thTooBig: "الصورة كبيرة (الحد 2 ميجا).",
@@ -650,8 +650,8 @@
     joined: "سجّل في", ev: { joined: "أنشأ الحساب", req: "أرسل طلب", decided: "انحسم طلب", product: "انضاف منتج", order: "انسجّل طلب شراء", paid: "انحوّل مستحق", help: "طلب استعادة كلمة السر" }
   };
   Object.keys(T5).forEach(function (k) { T[k] = T5[k]; });
-  HINT.handle = EN ? ["o", "@yourname", "only your brand name shows on your product photos.", "shown on your product photos and brand page; up to 30 characters"]
-                   : ["o", "@yourname", "يطلع اسم علامتك بس على صور منتجاتك.", "يطلع على صور منتجاتك وصفحة علامتك، لين 30 حرف"];
+  HINT.handle = EN ? ["o", "@yourname", "it is for INFA only and never shown to visitors.", "for INFA only, never shown to visitors; up to 30 characters"]
+                   : ["o", "@yourname", "خاص بالمعمل وما يطلع للزوار.", "خاص بالمعمل، ما يطلع للزوار، لين 30 حرف"];
   HINT.collection = EN ? ["r", "", "", "where customers find it in the store"] : ["r", "", "", "المكان اللي يلقاه فيه العميل في المتجر"];
   function fmt(t) { var a = [].slice.call(arguments, 1), i = 0; return String(t).replace(/%s/g, function () { return a[i++]; }); }
   function colSelect(val, withInfa) {
@@ -1705,12 +1705,11 @@
       '<div class="acc-sws">' + sw + "</div>" +
       '<div class="acc-2 acc-theme__custom"><label>' + T.thBg + '<input type="color" name="bg" value="' + (cur.bg || "#f6f6f4") + '"></label><label>' + T.thAccent +
       '<input type="color" name="accent" value="' + (cur.accent || "#2563eb") + '"></label></div>' +
-      '<div class="acc-theme__img"><label class="infa-btn infa-btn--ghost">' + T.thPhoto + '<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>' +
+      '<div class="acc-theme__img" hidden><label class="infa-btn infa-btn--ghost">' + T.thPhoto + '<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>' +
       '<button type="button" class="infa-btn infa-btn--ghost" data-a="noimg" hidden>' + T.thNoPhoto + "</button></div>" +
       '<div class="acc-theme__pv"><div class="acc-theme__shop"><div class="acc-theme__hero"><b>' + esc(person.brand_ar || person.full_name || "—") + "</b><small>" + T.thPreview + "</small></div>" +
       '<div class="acc-theme__cards"><div><i></i><span></span><b>120 ' + (EN ? "SAR" : "ر.س") + '</b></div><div><i></i><span></span><b>85 ' + (EN ? "SAR" : "ر.س") + "</b></div></div></div></div>" +
       '<div class="acc-actions"><button type="button" class="infa-btn infa-btn--amber" data-a="save">' + T.thSave + "</button>" +
-      (person.maker_slug ? '<a class="infa-btn infa-btn--ghost" target="_blank" rel="noopener" href="/store/maker/' + esc(person.maker_slug) + '/">' + T.thOpen + "</a>" : "") +
       '</div><p class="acc-note" hidden></p></div>');
     var shop = el.querySelector(".acc-theme__shop"), note = el.querySelector(".acc-note"), custom = el.querySelector(".acc-theme__custom");
     var file = el.querySelector('input[type="file"]'), noimg = el.querySelector('[data-a="noimg"]');
@@ -1739,6 +1738,7 @@
     noimg.onclick = function () { delete cur.image; paint(); };
     el.querySelector('[data-a="save"]').onclick = function () {
       var b = this; b.disabled = true;
+      delete cur.image;
       sb.rpc("set_store_theme", asAdmin ? { p_theme: cur, p_user: person.id } : { p_theme: cur }).then(function (r) {
         b.disabled = false; if (r.error) return msg(note, fail(r.error), true);
         person.store_theme = r.data; msg(note, T.thSaved);

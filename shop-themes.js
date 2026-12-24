@@ -37,7 +37,7 @@
   }
   // put the look on an element (the store page wrapper, or the portal preview)
   function apply(el, t, cfg) {
-    var p = palette(t), img = imageUrl(cfg, t && t.image);
+    var p = palette(t), img = "";  // colours only: background photos are switched off (Dec 2026)
     el.classList.toggle("is-themed", !!(p || img));
     if (!p && !img) { el.removeAttribute("style"); return; }
     p = p || { bg: "", onbg: "", card: "", ink: "", mute: "", line: "", accent: "" };
