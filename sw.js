@@ -1,5 +1,5 @@
-/* INFA Lab app: fresh pages first, saved copies only when offline. Version d5e3562bb8 */
-const V = 'infa-d5e3562bb8', CORE = ['/', '/offline.html', '/app.css', '/logo-lab.webp', '/logo.png', '/icon-192.png', '/shop-themes.js'];
+/* INFA Lab app: fresh pages first, saved copies only when offline. Version 7d49d324aa */
+const V = 'infa-7d49d324aa', CORE = ['/', '/offline.html', '/app.css', '/logo-lab.webp', '/logo.png', '/icon-192.png', '/shop-themes.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
