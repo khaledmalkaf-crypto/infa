@@ -388,7 +388,7 @@ html[lang=en] .ph h1,html[lang=en] .lh h1{letter-spacing:-.01em}
     <a href="/en/factories/">For factories</a>
     <a href="/en/partners/">Sell your products</a>
     <a href="/en/academy/">Courses</a>
-    <a class="site-head__cta" href="/en/#infa-book">Book a meeting</a>
+    <a class="site-head__cta" href="/en/journey/#infa-book">Book a meeting</a>
   </nav>
 </div></header>
 <script>(function(){var h=document.querySelector('.site-head'),b=h&&h.querySelector('.site-head__menu');if(!b)return;
@@ -902,7 +902,7 @@ if (document.readyState === 'loading') {
   function badges(){
     var best=null, max=0;
     cards().forEach(function(c){ var s=stats[c.dataset.slug]; var n=s? Number(s.sold)+Number(s.requests):0; if(n>max){max=n;best=c;} });
-    cards().forEach(function(c){ flag(c,'',''); if(c===best) flag(c,'is-best','Best-selling'); else if(days(c)<=30) flag(c,'is-new','New'); });
+    cards().forEach(function(c){ flag(c,'',''); });   // no extra flags on the cards: the store stays simple
   }
   function sort(){
     if(!grid||!sel) return;

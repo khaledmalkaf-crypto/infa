@@ -374,7 +374,7 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
     <a href="/factories/">للمصانع</a>
     <a href="/partners/">بِع منتجاتك</a>
     <a href="/academy/">الدورات</a>
-    <a class="site-head__cta" href="/#infa-book">احجز موعد</a>
+    <a class="site-head__cta" href="/journey/#infa-book">احجز موعد</a>
   </nav>
 </div></header>
 <script>(function(){var h=document.querySelector('.site-head'),b=h&&h.querySelector('.site-head__menu');if(!b)return;
@@ -995,7 +995,7 @@ if (document.readyState === 'loading') {
   function badges(){
     var best=null, max=0;
     cards().forEach(function(c){ var s=stats[c.dataset.slug]; var n=s? Number(s.sold)+Number(s.requests):0; if(n>max){max=n;best=c;} });
-    cards().forEach(function(c){ flag(c,'',''); if(c===best) flag(c,'is-best','الأكثر مبيعاً'); else if(days(c)<=30) flag(c,'is-new','جديد'); });
+    cards().forEach(function(c){ flag(c,'',''); });   // no extra flags on the cards: the store stays simple
   }
   function sort(){
     if(!grid||!sel) return;

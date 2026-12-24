@@ -542,6 +542,9 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
 .acc-lead{display:grid;gap:8px}.acc-lead__own{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.acc-lead__own[hidden]{display:none}.acc-lead__own input{width:90px!important}.acc-lead__own select{width:auto!important}.acc-lead__own span{font-size:14px;color:var(--ink-2)}
 .acc-split{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink)}.acc-split:empty{display:none}.acc-split.is-bad{border-color:#c0392b;color:#c0392b}.acc-modal__box.is-danger{border-top:4px solid #c0392b}
 .acc-btn-danger{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}
+.acc-del-ghost{color:#c0392b!important;border-color:rgba(192,57,43,.45)!important}
+.acc-trash{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.acc-trash>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--mute);list-style:none}.acc-trash>summary::-webkit-details-marker{display:none}
+.acc-trash>summary::before{content:"▸ ";}.acc-trash[open]>summary::before{content:"▾ "}.acc-count--mute{background:var(--mute)!important}
 .acc-card__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acc-card__acts:empty{display:none}
 .acc-editbar{margin-bottom:16px}.acc-editbar select{min-width:240px}
 .acc-back{margin-bottom:14px}
@@ -567,6 +570,10 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
 .acc-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:640px){.acc-3{grid-template-columns:1fr}}
 .acc-hint__s > b{font-weight:700;font-size:11px;padding:0 6px;border-radius:999px;margin-inline-end:2px}
+.acc-step{margin:18px 0 2px;font-size:15px;font-weight:800;color:var(--ink)}.acc-form .acc-step:first-of-type{margin-top:4px}
+.acc-extra{margin:14px 0 4px;border:1px dashed var(--line);border-radius:14px;padding:10px 14px}.acc-extra[open]{padding-bottom:14px}
+.acc-extra>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink-2,var(--ink));list-style:none}.acc-extra>summary::-webkit-details-marker{display:none}
+.acc-extra>summary::before{content:"+ ";color:#e39b2d;font-weight:800}.acc-extra[open]>summary::before{content:"− "}.acc-extra>summary~*{margin-top:12px}
 .acc-more{display:inline}.acc-more summary{display:inline;cursor:pointer;color:var(--blue,#3d6df2);font-weight:700;font-size:11.5px;margin-inline-start:6px;list-style:none;white-space:nowrap}
 .acc-more summary::-webkit-details-marker{display:none}.acc-more summary::after{content:" ▾"}.acc-more[open] summary::after{content:" ▴"}
 .acc-more ul{list-style:none;margin:6px 0 2px;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:grid;gap:4px}
@@ -608,7 +615,7 @@ html[lang=en] .ph h1,html[lang=en] .lh h1{letter-spacing:-.01em}
     <a href="/en/factories/">For factories</a>
     <a href="/en/partners/">Sell your products</a>
     <a href="/en/academy/">Courses</a>
-    <a class="site-head__cta" href="/en/#infa-book">Book a meeting</a>
+    <a class="site-head__cta" href="/en/journey/#infa-book">Book a meeting</a>
   </nav>
 </div></header>
 <script>(function(){var h=document.querySelector('.site-head'),b=h&&h.querySelector('.site-head__menu');if(!b)return;
@@ -1104,5 +1111,5 @@ if (document.readyState === 'loading') {
 <script>window.INFA_SB={"url": "https://oewfhvfcezhkcpxqybzf.supabase.co", "key": "sb_publishable_5C2oTh-zLMWD8j-4av2wRw_lpRXh9UW"};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="/shop-themes.js"></script>
-<script src="/account/app.js?v=b6a86b3895"></script>
+<script src="/account/app.js?v=3f74833a64"></script>
 </body></html>

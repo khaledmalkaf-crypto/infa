@@ -374,7 +374,7 @@ html[data-theme=dark] .st-join{background:#0c1838;color:#e8edf7;box-shadow:inset
     <a href="/factories/">للمصانع</a>
     <a href="/partners/">بِع منتجاتك</a>
     <a href="/academy/">الدورات</a>
-    <a class="site-head__cta" href="/#infa-book">احجز موعد</a>
+    <a class="site-head__cta" href="/journey/#infa-book">احجز موعد</a>
   </nav>
 </div></header>
 <script>(function(){var h=document.querySelector('.site-head'),b=h&&h.querySelector('.site-head__menu');if(!b)return;
@@ -393,11 +393,9 @@ var l=document.querySelector('.site-head__lang[hreflang]');if(l&&!l.hasAttribute
 <a class="st-card" href="/store/wooden-desk-organizer/" data-col="inventors" data-slug="wooden-desk-organizer" data-added="2026-12-08" data-price="270" data-status="made" data-ip="" data-maker="p-f38ad433" data-search="صينية (تلال) الخشبية منظم للمدخل والمكتب من الخشب الطبيعي بتموجات منحوته تشبه كثبان الرمل خشب، طبيعة، زينة، منظم، طاولة، مدخل، صاله، مكتب، فخم، تزيين، ابتكارات مبتكرين NABI lab" data-reveal>
   <div class="st-card__img"><img src="/images/store/wooden-desk-organizer-mxe799c7-1.jpeg" alt="صينية (تلال) الخشبية" loading="lazy"><img class="st-card__alt" src="/images/store/wooden-desk-organizer-mxe799px-2.jpeg" alt="" loading="lazy"><span class="st-badge is-made">يُصنع عند الطلب</span><span class="st-wm" aria-hidden="true"><img src="/images/makers/p-f38ad433-mxf3a5fh.jpeg" alt=""><bdi dir="auto">NABI lab</bdi></span></div>
   <div class="st-card__body">
-    <span class="st-card__maker"><img src="/images/makers/p-f38ad433-mxf3a5fh.jpeg" alt="" loading="lazy"><span>NABI lab</span></span>
     <span class="st-card__name">صينية (تلال) الخشبية</span>
     <span class="st-card__rate" hidden></span>
     <span class="st-price">270 <small>ر.س</small></span>
-    <span class="st-card__ship">يُصنع خلال من 2 إلى 4 أيام</span>
   </div>
 </a>
 </div></div></section>
@@ -897,7 +895,7 @@ if (document.readyState === 'loading') {
   function badges(){
     var best=null, max=0;
     cards().forEach(function(c){ var s=stats[c.dataset.slug]; var n=s? Number(s.sold)+Number(s.requests):0; if(n>max){max=n;best=c;} });
-    cards().forEach(function(c){ flag(c,'',''); if(c===best) flag(c,'is-best','الأكثر مبيعاً'); else if(days(c)<=30) flag(c,'is-new','جديد'); });
+    cards().forEach(function(c){ flag(c,'',''); });   // no extra flags on the cards: the store stays simple
   }
   function sort(){
     if(!grid||!sel) return;
